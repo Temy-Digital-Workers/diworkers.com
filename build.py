@@ -61,7 +61,7 @@ def layout(path, title, desc, body, active=""):
 <link rel="apple-touch-icon" href="/assets/img/favicon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Vadodara:wght@400;500;600&family=Montserrat:wght@600;700&display=swap">
-<link rel="stylesheet" href="/assets/css/site.css?v=4">
+<link rel="stylesheet" href="/assets/css/site.css?v=5">
 </head>
 <body>
 <header class="hdr"><div class="wrap"><div class="pill">
@@ -432,7 +432,7 @@ def home():
     body = f"""
 <section class="hero home-hero"><div class="wrap wide hero-grid">
 <div><span class="eyebrow">AI agents for Microsoft 365</span>
-<h1>Describe a job. <em class="r">Get a digital worker that does it.</em></h1>
+<h1>Describe a job.<br><em class="r">Get a digital worker that does it.</em></h1>
 <p class="lead">Temy Digital Workers are AI agents that do back-office jobs in Outlook, Teams and Business Central. A person approves what matters, and every step is on the record.</p>
 <div class="cta"><a class="btn red big" href="{APP}">Start free {ARROW}</a><a class="btn ghost big" href="/contact.html">Talk to us</a></div>
 <div class="trust-line"><span>Free plan to start</span><span>Only a person can approve</span></div></div>
