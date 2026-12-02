@@ -44,40 +44,50 @@
     });
   });
 
-  // live run console
-  var con = document.querySelector('[data-console]');
-  if (con) {
-    var runs = JSON.parse(con.getAttribute('data-console'));
-    var list = con.querySelector('.steps-live'), bar = con.querySelector('.bar i'),
-        nm = con.querySelector('.name'), role = con.querySelector('.role'), av = con.querySelector('.av'),
-        tabs = con.querySelector('.tabs');
-    var cur = 0, i = 0, timer = null;
-    runs.forEach(function (r, k) {
-      var b = document.createElement('button'); b.type = 'button'; b.textContent = r.short;
-      b.addEventListener('click', function () { show(k); }); tabs.appendChild(b);
-    });
-    function show(k) {
-      cur = k; i = 0; var r = runs[k];
-      nm.textContent = r.name; role.textContent = r.role; av.textContent = r.av;
-      [].forEach.call(tabs.children, function (b, j) { b.classList.toggle('on', j === k); });
-      list.innerHTML = r.steps.map(function (s) {
-        return '<li><span class="dot"></span><div><div class="t">' + s[0] + '</div><div class="d">' + s[1] + '</div>' +
-          (s[2] ? '<span class="gate">' + s[2] + '</span>' : '') + '</div></li>';
-      }).join('');
-      tick(); clearInterval(timer); timer = setInterval(tick, 1900);
-    }
-    function tick() {
-      var r = runs[cur], lis = list.children;
-      for (var j = 0; j < lis.length; j++) { lis[j].className = j < i ? 'done' : (j === i ? 'now' : ''); }
-      bar.style.width = Math.min(100, (i / r.steps.length) * 100) + '%';
-      i++;
-      if (i > r.steps.length + 1) { show((cur + 1) % runs.length); }
-    }
-    show(0);
+  // hero video: plays muted in a loop; a click shows the controls and starts it from the beginning
+  var hv = document.querySelector('video[data-hero]'), rb = document.querySelector('[data-replay]');
+  if (hv && rb) {
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches) { hv.removeAttribute('autoplay'); hv.pause(); }
+    var replay = function () {
+      hv.controls = true; hv.loop = false; hv.currentTime = 0; rb.hidden = true;
+      var p = hv.play(); if (p) p.catch(function () {});
+    };
+    hv.addEventListener('click', function (e) { if (!rb.hidden) { e.preventDefault(); replay(); } });
+    rb.addEventListener('click', replay);
+  }
+
+  // other videos: show the clean poster with a play button; controls appear once it starts
+  document.querySelectorAll('.vid video:not([data-hero])').forEach(function (v) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'vid-play';
+    b.setAttribute('aria-label', 'Play: ' + v.getAttribute('aria-label'));
+    v.controls = false; v.parentNode.appendChild(b);
+    var start = function () { if (b.hidden) return; b.hidden = true; v.controls = true; var p = v.play(); if (p) p.catch(function () {}); };
+    b.addEventListener('click', start);
+    v.addEventListener('click', function (e) { if (!b.hidden) { e.preventDefault(); start(); } });
+  });
+
+  // screenshot lightbox
+  var shots = [].slice.call(document.querySelectorAll('[data-gallery] .shot'));
+  if (shots.length && window.HTMLDialogElement) {
+    var d = document.createElement('dialog'), at = 0; d.className = 'lb'; d.setAttribute('aria-label', 'Screenshot');
+    d.innerHTML = '<button class="x" aria-label="Close">&times;</button><button class="prev" aria-label="Previous">&lsaquo;</button>' +
+      '<button class="next" aria-label="Next">&rsaquo;</button><img alt=""><p></p>';
+    document.body.appendChild(d);
+    var go = function (i) {
+      at = (i + shots.length) % shots.length; var im = d.querySelector('img');
+      im.src = shots[at].href; im.alt = shots[at].dataset.cap; d.querySelector('p').textContent = shots[at].dataset.cap;
+    };
+    shots.forEach(function (s, i) { s.addEventListener('click', function (e) { e.preventDefault(); go(i); d.showModal(); }); });
+    d.querySelector('.prev').addEventListener('click', function () { go(at - 1); });
+    d.querySelector('.next').addEventListener('click', function () { go(at + 1); });
+    d.addEventListener('click', function (e) { if (e.target === d || e.target.className === 'x') d.close(); });
+    d.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') go(at - 1); if (e.key === 'ArrowRight') go(at + 1); });
   }
 
   // contact form -> opens the visitor's email app (no data is sent to any server)
   var f = document.querySelector('[data-mailto]');
+  var q = new URLSearchParams(location.search), k = q.get('topic') || q.get('worker');
+  if (f && k) [].forEach.call(f.elements.topic.options, function (o) { if (o.getAttribute('data-k') === k) o.selected = true; });
   if (f) f.addEventListener('submit', function (e) {
     e.preventDefault();
     var v = function (n) { return (f.elements[n] && f.elements[n].value || '').trim(); };

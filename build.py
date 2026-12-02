@@ -1,11 +1,11 @@
 """Builds diworkers.com (Temy Digital Workers) into static html. Run: python build.py ; deploy: sh deploy.sh"""
 import html as H
-import json
 from pathlib import Path
 
 ROOT = Path(__file__).parent
 HELLO = "hello@diworkers.com"
 SUPPORT = "support@diworkers.com"
+APP = "https://app.diworkers.com/"
 LEGAL = "Team Technologies Development Center LLP"
 OFFICE = "Ground Floor, 41 Devonshire Street, London W1G 7AJ, United Kingdom"
 FOOT_LEGAL = (f"Temy Digital Workers is a trading name of {LEGAL}, a limited liability partnership registered in "
@@ -38,7 +38,7 @@ def icon(name, size=24):
 
 ARROW = icon("arrow", 16)
 
-NAV = [("/workers.html", "Workers"), ("/how-it-works.html", "How it works"), ("/trust.html", "Security"),
+NAV = [("/workers.html", "Examples"), ("/how-it-works.html", "How it works"), ("/pricing.html", "Pricing"), ("/trust.html", "Security"),
        ("/partners.html", "Partners"), ("/about.html", "About")]
 
 
@@ -55,19 +55,19 @@ def layout(path, title, desc, body, active=""):
 <meta property="og:description" content="{H.escape(desc)}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://diworkers.com{path}">
-<meta property="og:image" content="https://diworkers.com/assets/video/flow-ap-clerk.jpg">
+<meta property="og:image" content="https://diworkers.com/assets/video/digital-workers-60s.jpg">
 <link rel="canonical" href="https://diworkers.com{path}">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/img/favicon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Vadodara:wght@400;500;600&family=Montserrat:wght@600;700&display=swap">
-<link rel="stylesheet" href="/assets/css/site.css?v=2">
+<link rel="stylesheet" href="/assets/css/site.css?v=4">
 </head>
 <body>
 <header class="hdr"><div class="wrap"><div class="pill">
 <a class="brand" href="/" aria-label="Temy Digital Workers, home"><img src="/assets/img/temy-logo.svg" alt="Temy" width="81" height="24"><span class="sub">Digital<br>Workers</span></a>
-<nav class="nav" aria-label="Main">{nav}</nav>
-<div style="display:flex;align-items:center;gap:8px"><a class="btn red sm cta-top" href="/contact.html">Book a demo</a>
+<nav class="nav" aria-label="Main">{nav}<a class="m-only" href="/contact.html">Talk to us</a><a class="m-only" href="{APP}">Sign in</a><a class="m-only go" href="{APP}">Start free</a></nav>
+<div style="display:flex;align-items:center;gap:8px"><a class="btn ghost sm" href="{APP}">Sign in</a><a class="btn red sm cta-top" href="{APP}">Start free</a>
 <button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button></div>
 </div></div></header>
 <main>
@@ -76,15 +76,15 @@ def layout(path, title, desc, body, active=""):
 <footer><div class="wrap">
 <div class="cols">
 <div><a class="brand" href="/"><img src="/assets/img/temy-logo.svg" alt="Temy" width="81" height="24"><span class="sub">Digital<br>Workers</span></a>
-<p style="margin-top:18px;max-width:340px">AI workers that do back-office jobs end to end, inside the systems you already use, with a person approving every step that matters.</p>
+<p style="margin-top:18px;max-width:340px">AI agents that do back-office jobs in Microsoft 365, with a person approving what matters.</p>
 <a href="mailto:{HELLO}" style="margin-top:14px">{HELLO}</a></div>
-<div><h4>Workers</h4>{"".join(f'<a href="/workers/{w["slug"]}.html">{w["name"]}</a>' for w in WORKERS)}</div>
-<div><h4>Product</h4><a href="/how-it-works.html">How it works</a><a href="/trust.html">Security and data</a><a href="/partners.html">For IT partners</a><a href="/contact.html">Book a demo</a></div>
-<div><h4>Company</h4><a href="/about.html">About</a><a href="/support.html">Support</a><a href="/privacy.html">Privacy policy</a><a href="/terms.html">Terms of service</a></div>
+<div><h4>Example workers</h4>{"".join(f'<a href="/workers/{w["slug"]}.html">{w["name"]}</a>' for w in WORKERS)}</div>
+<div><h4>Product</h4><a href="/how-it-works.html">How it works</a><a href="/pricing.html">Pricing</a><a href="/custom.html">Custom build</a><a href="/trust.html">Security and data</a><a href="/partners.html">For IT partners</a><a href="{APP}">Sign in</a></div>
+<div><h4>Company</h4><a href="/about.html">About</a><a href="/contact.html">Talk to us</a><a href="/support.html">Support</a><a href="/privacy.html">Privacy policy</a><a href="/terms.html">Terms of service</a></div>
 </div>
 <div class="legal">{FOOT_LEGAL}<br>&copy; 2026 {LEGAL}. All rights reserved. Product names and logos of other companies belong to their owners and are shown only to name the systems our workers connect to.</div>
 </div></footer>
-<script src="/assets/js/site.js?v=2" defer></script>
+<script src="/assets/js/site.js?v=4" defer></script>
 </body>
 </html>
 """
@@ -122,9 +122,9 @@ WORKERS = [
     dict(
         slug="ap-clerk", name="AP Clerk", icon="invoice", family="Finance",
         logos=["outlook", "business-central", "quickbooks"],
-        card="Reads supplier invoices from the AP mailbox, codes every line and enters a draft purchase invoice in Business Central or QuickBooks. Asks a person only when it is unsure.",
+        card="Reads supplier invoices from the AP mailbox, codes every line and drafts the purchase invoice in Business Central. Anything new, unsure or over your limit waits for a person.",
         h1='Every supplier invoice, from the inbox <em class="r">to the books</em>.',
-        lead="The AP Clerk picks up bills wherever they arrive, reads them, matches the supplier, codes each line to the right G/L account and enters the invoice in your accounting system. When it is not sure, it stops and asks a person.",
+        lead="The AP Clerk picks up bills wherever they arrive, reads them, matches the supplier, codes each line to the right G/L account and drafts the invoice in your accounting system. When it is not sure, it stops and waits for a person.",
         facts=[("25", "supplier emails in our Business Central test run"), ("17", "entered as draft purchase invoices with no human touch"), ("5 + 3", "sent to a person, plus 2 duplicates and 1 statement stopped")],
         problem="Someone on the team spends hours a week opening PDFs, retyping supplier names, amounts and VAT, choosing an expense account and chasing duplicates. It is slow, it is boring, and the mistakes show up at month end.",
         steps=[
@@ -136,12 +136,12 @@ WORKERS = [
             ("Enters the invoice", "Creates a draft purchase invoice in Business Central with the original PDF attached, checks the VAT total and emails a report.", "script"),
         ],
         case_title="Case: 25 supplier emails into Business Central",
-        case="We emailed 25 UK supplier documents to an AP mailbox and ran the AP Clerk against a Dynamics 365 Business Central company (the CRONUS UK demo). 17 were entered as draft purchase invoices with the right G/L accounts and the PDF attached, with no human touch. 5 went to a person: a blurry phone photo, a vague \"services as agreed\" line, an invoice whose lines did not add up, and 2 new suppliers. It stopped a byte-identical resend and a reused invoice number, and recognised a statement as not an invoice. On 7 drafts Business Central's VAT total differed from the printed one because those suppliers were set up without UK VAT, and the worker flagged each before posting. The same worker also runs on QuickBooks Online, where a 25-invoice run posted 18 bills with no human touch.",
+        case="We emailed 25 UK supplier documents to an AP mailbox and ran the AP Clerk against a Dynamics 365 Business Central company (the CRONUS UK demo). 17 were entered as draft purchase invoices with the right G/L accounts and the PDF attached, with no human touch. 5 went to a person: a blurry phone photo, a vague \"services as agreed\" line, an invoice whose lines did not add up, and 2 new suppliers. It stopped a byte-identical resend and a reused invoice number, and recognised a statement as not an invoice. On 7 drafts Business Central's VAT total differed from the printed one because those suppliers were set up without UK VAT, and the worker flagged each before posting.",
         media=("img", "/assets/img/bc-ap-drafts.jpg", "The 17 draft purchase invoices the AP Clerk entered in Business Central from 25 supplier emails (CRONUS UK demo company)."),
-        video="flow-ap-clerk",
+        video="example-ap-clerk",
         systems=["outlook", "business-central", "quickbooks", "google-chat", "gmail"],
         next_note="Runs on Dynamics 365 Business Central and QuickBooks Online today. Invoices arrive through Outlook, Google Chat or Gmail.",
-        faq=[("Does it post anything without approval?", "Only what you allow. You set the confidence threshold and which suppliers or amounts always need a person. Everything else is posted and reported."),
+        faq=[("Does it post anything without approval?", "In Business Central it creates drafts only; a person reviews and posts them. You set the confidence threshold and which suppliers or amounts must be approved before a draft is made."),
              ("What if the invoice is a bad scan?", "It reads scans and photos, but if a field cannot be read with confidence it asks rather than guesses."),
              ("Can it handle VAT and multiple currencies?", "It reads tax lines and currency from the document and uses the tax codes set up in your accounting system.")],
     ),
@@ -190,11 +190,11 @@ WORKERS = [
     ),
     dict(
         slug="security-operations", name="Security Operations", icon="shield", family="Security",
-        logos=["github", "digitalocean", "google-chat"],
-        card="A team of twelve security workers on one board: threat hunting, alert triage, attack surface, identity and cloud posture, detection engineering and more.",
+        logos=["microsoft-365", "entra", "defender"],
+        card="Security workers on one board: Microsoft 365 and Entra ID controls graded, evidence collected, exploited vulnerabilities and Defender alerts triaged, and a plain-English briefing.",
         h1='A security team of digital workers, <em class="r">on one board</em>.',
-        lead="Twelve specialised workers share one findings board. Each does one job well (enrichment, hunting, triage, posture checks) and the later ones build on what the earlier ones found. A person approves every containment action.",
-        facts=[("12", "security workers on one board"), ("110", "findings on our own infrastructure in the first runs"), ("0", "actions executed without approval")],
+        lead="Specialised workers share one findings board. Each does one job well (enrichment, hunting, triage, posture checks) and the later ones build on what the earlier ones found. A person approves every containment action.",
+        facts=[("13", "security workers on one board"), ("207", "findings on the board on 30 November"), ("0", "actions executed without approval")],
         problem="Small security teams drown in alerts and checklists. The important signal, an exposed bucket, an unpatched exploited CVE, a missing DMARC record, sits in a queue nobody has time to work through.",
         steps=[
             ("Indicator enrichment", "Looks up suspicious IPs, domains and hashes in public threat-intelligence feeds.", "script"),
@@ -205,11 +205,12 @@ WORKERS = [
             ("Daily briefing", "A SOC copilot summarises the whole board every morning.", "ai"),
         ],
         case_title="Case: pointing the team at our own estate",
-        case="We run the security workers against Temy's own infrastructure. In their first runs they raised 110 findings across hunting, triage, attack surface, email identity, cloud posture and endpoint coverage, each with the evidence that produced it. Response actions are proposals only: they are recorded, explained and wait for a person.",
-        media=None, video="flow-threat-hunting", systems=["github", "digitalocean", "google-chat"],
-        next_note="Microsoft 365 identity posture (Entra, MFA, admin roles, Secure Score) runs today through the Compliance Evidence worker. Defender alert triage is next.",
+        case="We run the security workers against Temy's own infrastructure. In their first runs they raised 110 findings across hunting, triage, attack surface, email identity, cloud posture and endpoint coverage, each with the evidence that produced it. By 30 November the board held 207 findings from 13 workers, including Microsoft 365 evidence and Defender alert triage. Response actions are proposals only: they are recorded, explained and wait for a person.",
+        media=("img", "/assets/img/shots/security-board.webp", "The Security Operations board: 207 findings from 13 workers."), video="example-security",
+        systems=["microsoft-365", "entra", "defender", "outlook", "github", "digitalocean", "google-chat"],
+        next_note="Microsoft 365 evidence (Entra ID, Secure Score) and Microsoft Defender alert triage write to the same board. Defender triage leaves its summary as a draft in Outlook.",
         faq=[("Will it block anything on its own?", "No. Containment is always a proposal that an analyst approves."),
-             ("Which workers are in the team?", "Indicator enrichment, threat hunter, detection engineer (Sigma, Elastic, YARA), alert triage, incident investigator, attack surface, identity posture, cloud posture, endpoint coverage gaps, response proposals, SOC copilot and compliance evidence.")],
+             ("Which workers are in the team?", "Indicator enrichment, threat hunter, detection engineer (Sigma, Elastic, YARA), alert triage, incident investigator, attack surface, identity posture, endpoint coverage gaps, response proposals, SOC copilot, compliance evidence, Microsoft 365 evidence and Defender alert triage.")],
     ),
     dict(
         slug="compliance-evidence", name="Compliance Evidence", icon="check", family="Compliance",
@@ -229,7 +230,7 @@ WORKERS = [
         case_title="Case: our own Microsoft 365 tenant",
         case="We pointed the Compliance Evidence worker at our own Microsoft 365 tenant and it graded 19 controls mapped to ISO 27001:2022, SOC 2 and Cyber Essentials, using Microsoft Graph and public DNS only. 8 passed, including enforced MFA, blocked legacy sign-in, and SPF, DKIM and DMARC on our domain. 6 failed with 11 specific gaps, each with the evidence behind it and the change that would close it. 5 more were marked not collected rather than passed, because the worker did not yet have permission to read those systems. On our engineering estate (DigitalOcean, GitHub, Jira and TLS certificates) the same worker grades 31 controls.",
         media=None, video=None, systems=["microsoft-365", "entra", "digitalocean", "github", "jira"],
-        next_note="Intune device compliance, SharePoint sharing, mailbox forwarding and Defender alerts are added as soon as the tenant grants their read permissions.",
+        next_note="Intune device compliance, SharePoint sharing and mailbox forwarding are added as soon as the tenant grants their read permissions.",
         faq=[("Does this replace the auditor?", "No. It replaces the evidence-gathering, so the auditor's time goes on judgement."),
              ("Can we add our own controls?", "Yes. A control is a check plus a rule for grading it.")],
     ),
@@ -278,34 +279,11 @@ WORKERS = [
     ),
 ]
 
-CONSOLE = [
-    dict(short="AP Clerk", name="AP Clerk", role="Finance worker", av="AP", steps=[
-        ["New email in the AP mailbox", "cr-05-wwi.pdf from Wide World Importers"],
-        ["Read and understood", "2 lines, net £1,655.00, VAT £331.00, total £1,986.00"],
-        ["Checked in Business Central", "Known supplier, no duplicate found"],
-        ["Coded every line", "Freight fees for goods, Customs and forwarding, confidence 99%"],
-        ["Checked the VAT", "Business Central total differs by £284.00: flagged", "CHECK"],
-        ["Draft purchase invoice entered", "PDF attached, report emailed to the AP team"]]),
-    dict(short="Client Briefs", name="Client Briefs", role="IT services worker", av="CB", steps=[
-        ["Collected from HaloPSA", "41 tickets, contract, 23 devices"],
-        ["Collected from Hudu", "Licences, backups, documentation"],
-        ["Joined the two", "Devices by serial, people by email"],
-        ["Wrote five briefs", "2 risks found: backup failing, warranty expiring"],
-        ["Published to the hub", "Every figure linked to its source"]]),
-    dict(short="Security", name="Threat Hunter", role="Security worker", av="TH", steps=[
-        ["Collected fresh intelligence", "New indicators from public feeds"],
-        ["Correlated with the board", "3 indicators match earlier findings"],
-        ["Wrote hunt queries", "Queries ready for the analyst"],
-        ["Proposed containment", "Dry run only, nothing executed", "ANALYST APPROVES"],
-        ["Posted to the security board", "And notified the team in chat"]]),
-]
-
-
 # ------------------------------------------------------------------ pages
 def band():
     return f"""<section class="tight"><div class="wrap"><div class="band rv">
-<div><h2>See a digital worker do your job.</h2><p>30 minutes, on your own process. We show a worker running end to end and agree what a first pilot would prove.</p></div>
-<div class="acts"><a class="btn white" href="/contact.html">Book a demo {ARROW}</a><a class="btn line" href="/workers.html">Browse workers</a></div>
+<div><h2>Build your first digital worker.</h2><p>Describe the job. A person approves what matters.</p></div>
+<div class="acts"><a class="btn white" href="{APP}">Start free {ARROW}</a><a class="btn line" href="/contact.html">Talk to us</a></div>
 </div></div></section>"""
 
 
@@ -314,7 +292,7 @@ def flows_block(dark=True, heading=True):
     f0 = FLOWS[0]
     head = """<div class="sec-head"><div class="stack"><span class="eyebrow">Real flows, recorded</span>
 <h2>Watch a worker run, step by step.</h2>
-<p class="lead">These are the actual flows behind our workers, recorded in the Temy Labs flow editor. The highlighted step is the one running; the dashed line is where it goes next.</p></div></div>""" if heading else ""
+<p class="lead">These are the actual flows behind our workers, recorded in the flow editor. The highlighted step is the one running; the dashed line is where it goes next.</p></div></div>""" if heading else ""
     return f"""<section class="{'dark' if dark else 'bg-soft'}"><div class="wrap" data-flows>
 {head}
 <div class="flow-tabs" role="tablist">{tabs}</div>
@@ -325,75 +303,212 @@ def flows_block(dark=True, heading=True):
 </div></section>"""
 
 
-def home():
-    cards = "".join(f"""<a class="card worker-card rv d{i % 3}" href="/workers/{w['slug']}.html"><div class="ico">{icon(w['icon'])}</div>
-<span class="tag">{w['family']}</span><h3>{w['name']}</h3><p>{w['card']}</p><div class="logos">{logos(w['logos'])}</div>
-<span class="more">See how it works {ARROW}</span></a>""" for i, w in enumerate(WORKERS))
-    allchips = chips(list(LOGO_NAMES)) * 2
-    body = f"""
-<section class="hero"><div class="wrap hero-grid">
-<div><span class="eyebrow">Temy Digital Workers</span>
-<h1>AI workers that do <em class="r">real back-office work</em>.</h1>
-<p class="lead">A digital worker is one job done end to end: it reads the documents, works in the systems you already use, and asks a person before anything important is posted or sent. Every step is recorded.</p>
-<div class="cta"><a class="btn red" href="/contact.html">Book a demo {ARROW}</a><a class="btn ghost" href="#watch">Watch one work</a></div>
-<div class="trust-line"><span>Human approval built in</span><span>Runs in our cloud or yours</span><span>Full audit trail</span></div></div>
-<div class="rv"><div class="console" data-console='{H.escape(json.dumps(CONSOLE))}'>
-<div class="top"><div class="who"><div class="av">AP</div><div><div class="name">AP Clerk</div><div class="role">Finance worker</div></div></div><span class="live">LIVE RUN</span></div>
-<ul class="steps-live"></ul><div class="bar"><i></i></div><div class="tabs"></div></div>
-<p class="muted small" style="margin-top:12px;text-align:center">An illustration of three of our workers' real steps. Sample data.</p></div>
-</div></section>
+# ------------------------------------------------------------------ media
+VIDEOS = {
+    "digital-workers-60s": "Temy Digital Workers in 60 seconds",
+    "build-by-describing": "Build a digital worker by describing it",
+    "example-ap-clerk": "Example: AP Clerk for Business Central",
+    "example-security": "Example: Microsoft Security digital workers",
+}
 
-<section class="tight bg-soft"><div class="wrap">
-<div class="nums">
-<div class="num rv"><b data-count="6">6</b><span>workers running today, for finance, IT services, security, compliance, sales and research</span></div>
-<div class="num rv d1"><b data-count="12">12</b><span>specialised security workers sharing one findings board</span></div>
-<div class="num rv d2"><b><i style="font-style:normal" data-count="25">25</i><em>/25</em></b><span>test invoices handled: posted, sent for approval or stopped as duplicates</span></div>
-<div class="num rv d3"><b data-count="100">100</b><span>clients in the IT-provider dataset Client Briefs is tested on</span></div>
-</div></div></section>
+SHOTS = [
+    ("describe-the-job", "Describe the job in plain words. The agent builds and tests the worker."),
+    ("a-person-approves", "A person approves what matters. The worker cannot approve for itself."),
+    ("every-run-on-the-record", "Every run is on the record: each step, its result and its cost."),
+    ("example-ap-clerk", "Example: AP Clerk takes supplier invoices from Outlook to Business Central."),
+    ("ap-clerk-invoice-checks", "Example: fields extracted and checked before anything is entered."),
+    ("ap-clerk-flow", "Example: the AP Clerk flow. Outlook, AI check, hub, Business Central."),
+    ("example-security-m365", "Example: Microsoft 365 and Entra ID controls graded for audit."),
+    ("security-board", "Example: one Security Operations board for every security worker."),
+    ("defender-triage-flow", "Example: Microsoft Defender alerts triaged by AI, drafts in Outlook."),
+]
 
-<section><div class="wrap">
-<div class="sec-head"><div class="stack"><span class="eyebrow">What is a digital worker</span>
-<h2>Not a chatbot. <em class="r">A colleague with one job.</em></h2></div>
-<p class="lead" style="max-width:460px">A chatbot answers questions. A digital worker finishes work: it takes the input, does every step in your systems and hands you the result, with the evidence.</p></div>
-<div class="grid g3">
-<div class="card rv"><div class="ico">{icon('plug')}</div><h3>Works in your systems</h3><p>It signs in to Microsoft 365, Business Central, Dynamics 365, QuickBooks, HaloPSA, HubSpot or your cloud with its own limited account, and works there like a careful new hire would.</p></div>
-<div class="card rv d1"><div class="ico">{icon('hand')}</div><h3>Asks before it acts</h3><p>Approval gates sit wherever you want them. Low confidence, a new supplier or a risky change goes to a person in chat first.</p></div>
-<div class="card rv d2"><div class="ico">{icon('eye')}</div><h3>Shows its work</h3><p>Every run keeps its inputs, its decisions and its results. You can always see what was done, why, and who approved it.</p></div>
-</div></div></section>
 
-<span id="watch"></span>
-{flows_block()}
+def video(slug, hero=False):
+    """1080p for desktop, 720p for phones. The videos have no sound."""
+    mode = 'data-hero autoplay muted loop preload="metadata"' if hero else 'controls muted preload="none"'
+    return (f'<video {mode} playsinline width="1920" height="1080" poster="/assets/video/{slug}.jpg" aria-label="{VIDEOS[slug]}">'
+            f'<source src="/assets/video/{slug}-1080.mp4" type="video/mp4" media="(min-width:900px)">'
+            f'<source src="/assets/video/{slug}-720.mp4" type="video/mp4"></video>')
 
-<section><div class="wrap">
-<div class="sec-head"><div class="stack"><span class="eyebrow">The workers</span><h2>Seven workers, each with a real case behind it.</h2></div>
-<a class="btn ghost" href="/workers.html">All workers {ARROW}</a></div>
-<div class="grid g3">{cards}</div></div></section>
 
-<section class="bg-soft"><div class="wrap split">
-<div class="stack"><span class="eyebrow">Inside a worker</span><h2>Its own portal, <em class="r">its own records</em>.</h2>
-<p class="lead">Every worker has a portal where your team sees what it received, what it did, what is waiting for approval and how sure it was. This is the AP Clerk's, on our accounting test company.</p>
-<ul class="checks"><li>Confidence score on every document</li><li>"Needs you" queue for approvals</li><li>Duplicates stopped before they reach the books</li><li>Link from each bill to its source file</li></ul>
-<a class="btn red" href="/workers/ap-clerk.html" style="margin-top:12px">Meet the AP Clerk {ARROW}</a></div>
-<div class="frame rv"><div class="chrome"><i></i><i></i><i></i><span>AP Clerk · Invoices</span></div><img src="/assets/img/ap-invoices.jpg" alt="The AP Clerk portal listing 25 invoices with confidence scores and statuses" loading="lazy" width="3200" height="1800"></div>
-</div></section>
+def gallery():
+    items = "".join(f"""<a class="shot rv d{i % 3}" href="/assets/img/shots/{f}.webp" data-cap="{H.escape(c)}"><img src="/assets/img/shots/{f}-s.webp" alt="{H.escape(c)}" loading="lazy" width="800" height="408"><span>{c}</span></a>""" for i, (f, c) in enumerate(SHOTS))
+    return f'<div class="grid g3 shots" data-gallery>{items}</div>'
 
-<section class="tight"><div class="wrap center">
-<span class="eyebrow">Connects to</span><h2 style="margin:14px 0 28px">The systems your team already uses</h2>
-<div class="marquee"><div class="track">{allchips}</div></div>
-<p class="muted small" style="margin-top:18px">Runs on Microsoft 365, Dynamics 365 Business Central and Dynamics 365 Sales, signing in with a certificate and no passwords. Plus any system with an API.</p>
-</div></section>
 
-<section class="bg-soft"><div class="wrap">
-<div class="sec-head"><div class="stack"><span class="eyebrow">How we start</span><h2>From first call to a worker in production.</h2></div></div>
-<div class="grid g4 how">
-<div class="card rv"><h3>Pick one job</h3><p>A repetitive process with clear inputs and a clear result. We map it with you in one session.</p></div>
-<div class="card rv d1"><h3>Connect</h3><p>The worker gets its own limited access to the systems involved. Nothing more.</p></div>
-<div class="card rv d2"><h3>Shadow run</h3><p>It works alongside your team on real cases and records what it would do, without posting anything.</p></div>
-<div class="card rv d3"><h3>Go live</h3><p>You switch on the steps you trust, keep approvals where you want them, and pay for the work done.</p></div>
+# ------------------------------------------------------------------ pricing
+# Prices are not decided. Keep SHOW_PRICES False until they are; every dollar figure lives in PRICES.
+SHOW_PRICES = False
+PRICES = {
+    "free": ("$0", ""),
+    "starter": ("$490", "a month, or $4,900 a year"),
+    "team": ("$1,490", "a month, or $14,900 a year"),
+    "business": ("$3,990", "a month, or $39,900 a year"),
+    "enterprise": ("$9,900", "a month, or $99,000 a year"),
+    "work-pack": ("$600", "a month, or $6,000 a year"),
+    "jump-start": ("$1,500", "one-time"),
+    "custom-worker": ("from $4,900", "one-time"),
+    "new-connector": ("from $2,500", "one-time"),
+    "care-plan": ("from $990", "a month"),
+    "change-hours": ("$1,500", "for 10 hours"),
+}
+PLANS = [
+    ("free", "Free", "Build and run your first workers yourself.", ["2 workers", "200 work units a month", "1 organisation", "Email support"]),
+    ("starter", "Starter", "One worker in daily use, with help to start.", ["1 worker at a time", "400 work units a month", "Onboarding call", "First-run review"]),
+    ("team", "Team", "A few workers across the back office.", ["3 workers", "2,000 work units a month", "3 connected organisations", "Guided setup"]),
+    ("business", "Business", "Several teams or companies.", ["8 workers", "6,000 work units a month", "10 connected organisations", "Priority support", "Quarterly review"]),
+    ("enterprise", "Enterprise", "Digital workers across the whole company.", ["Unlimited workers", "20,000 work units a month", "Success manager", "2- and 3-year terms"]),
+    ("work-pack", "Work Pack", "More work on any paid plan.", ["+1,000 work units"]),
+]
+CUSTOM = [
+    ("jump-start", "Jump start", "flow", "We build your first worker with you on your systems in one week, and run its first real batch together."),
+    ("custom-worker", "Custom worker", "hand", "A worker built to your process: your rules and approval steps, tested on your data, with go-live and handover."),
+    ("new-connector", "New connector", "plug", "We connect a system we don't support yet: an ERP, a PSA or a line-of-business API."),
+    ("care-plan", "Care plan", "eye", "We watch every run, fix and adjust your workers when your process changes, and review them with you each month."),
+    ("change-hours", "Change hours", "clock", "A prepaid block of 10 hours for changes and new steps."),
+]
+
+
+def price(key):
+    if key != "free" and not SHOW_PRICES:
+        return '<div class="price ask">Price on Microsoft Marketplace soon</div>'
+    amount, unit = PRICES[key]
+    return f'<div class="price">{amount}<small>{unit}</small></div>'
+
+
+def custom_cards():
+    cards = "".join(f'<div class="card rv d{i % 3}"><div class="ico">{icon(ic)}</div><h3>{n}</h3><p>{d}</p>{price(k) if SHOW_PRICES else ""}</div>'
+                    for i, (k, n, ic, d) in enumerate(CUSTOM))
+    return cards + (f'<a class="card rv d2" href="/contact.html?topic=custom"><div class="ico">{icon("arrow")}</div><h3>Ask for a custom build</h3>'
+                    f'<p>Tell us the job and the systems. We reply within one business day.</p><span class="more">Talk to us {ARROW}</span></a>')
+
+
+def pricing():
+    cards = ""
+    for k, n, d, inc in PLANS:
+        free = k == "free"
+        btn = (f'<a class="btn red" href="{APP}">Start free {ARROW}</a>' if free
+               else '<a class="btn ghost" href="/contact.html?topic=plan">Talk to us</a>')
+        cards += (f'<div class="card plan{" hot" if free else ""}"><h3>{n}</h3><p>{d}</p>{price(k)}'
+                  f'<ul class="checks">{"".join(f"<li>{x}</li>" for x in inc)}</ul>{btn}</div>')
+    body = f"""<section class="hero" style="padding-bottom:40px"><div class="wrap"><span class="eyebrow">Pricing</span>
+<h1 style="max-width:900px">Free to start. <em class="r">Pay for capacity.</em></h1>
+<p class="lead">Build and run your first workers yourself on the Free plan. Pay when you need more workers or more work done, or have us build, connect and look after custom workers for you.</p></div></section>
+<section style="padding-top:20px"><div class="wrap"><div class="grid g3 plans">{cards}</div>
+<p class="muted small" style="margin-top:20px">A <b>work unit</b> is one finished piece of work that a person would otherwise do, for example one supplier invoice processed, one lead enriched or one alert triaged. Plans are never priced per user.</p></div></section>
+<section class="bg-soft"><div class="wrap"><div class="sec-head"><div class="stack"><span class="eyebrow">Custom work</span><h2>Want us to build it?</h2>
+<p class="lead">Custom work is sold by private offer, at a price agreed before we start.</p></div></div>
+<div class="grid g3">{custom_cards()}</div></div></section>
+<section class="tight"><div class="wrap split" style="align-items:start"><div class="stack"><span class="eyebrow">Questions</span><h2>About pricing.</h2></div><div class="faq">
+<details open><summary>Is there a free trial on paid plans?</summary><p>No. The Free plan is the trial, and it has no end date.</p></details>
+<details><summary>Do you charge per user?</summary><p>No. A plan sets the number of workers and the work units a month.</p></details>
+<details><summary>How do I buy custom work?</summary><p>Tell us the job. We agree the scope and price with you and send a private offer.</p></details>
+<details><summary>Can I buy through Microsoft or my IT partner?</summary><p>We are preparing our Microsoft Marketplace listing. <a href="/contact.html?topic=plan">Talk to us</a> about buying through Microsoft or your partner.</p></details>
 </div></div></section>
 {band()}"""
-    write("/index.html", "Temy Digital Workers: AI workers for real back-office work",
-          "Digital workers that do back-office jobs end to end in Microsoft 365, Business Central, Dynamics 365, QuickBooks, HaloPSA and HubSpot, with human approval and a full audit trail.", body)
+    write("/pricing.html", "Pricing | Temy Digital Workers", "Start free with two digital workers. Pay for more capacity, or have us build custom workers for you by private offer.", body, "/pricing.html")
+
+
+def custom():
+    body = f"""<section class="hero" style="padding-bottom:40px"><div class="wrap"><span class="eyebrow">Custom build</span>
+<h1 style="max-width:900px">We build the worker <em class="r">for you</em>.</h1>
+<p class="lead">Ask us to build a worker, connect a system we don't support yet, or adapt a worker to your process. We send a private offer with a fixed scope and price.</p>
+<div class="cta"><a class="btn red" href="/contact.html?topic=custom">Talk to us {ARROW}</a><a class="btn ghost" href="{APP}">Or start free yourself</a></div></div></section>
+<section style="padding-top:20px"><div class="wrap"><div class="grid g3">{custom_cards()}</div></div></section>
+{band()}"""
+    write("/custom.html", "Custom build | Temy Digital Workers", "Have us build, connect and look after custom digital workers for you, sold by private offer.", body, "/pricing.html")
+
+
+# ------------------------------------------------------------------ home
+MS = ["microsoft-365", "outlook", "teams", "business-central", "dynamics-365", "entra", "defender", "sharepoint"]
+
+
+def home():
+    ms = chips(MS)
+    others = chips([n for n in LOGO_NAMES if n not in MS]) * 2
+    jobs = "".join(f'<a class="card worker-card rv d{i % 3}" href="/workers/{w["slug"]}.html"><span class="tag">{w["family"]}</span><h3>{w["name"]}</h3><p>{w["card"]}</p><div class="logos">{logos(w["logos"])}</div></a>'
+                   for i, w in enumerate(x for x in WORKERS if x["slug"] in ("ar-collections", "sales-assistant", "compliance-evidence")))
+    body = f"""
+<section class="hero home-hero"><div class="wrap wide hero-grid">
+<div><span class="eyebrow">AI agents for Microsoft 365</span>
+<h1>Describe a job. <em class="r">Get a digital worker that does it.</em></h1>
+<p class="lead">Temy Digital Workers are AI agents that do back-office jobs in Outlook, Teams and Business Central. A person approves what matters, and every step is on the record.</p>
+<div class="cta"><a class="btn red big" href="{APP}">Start free {ARROW}</a><a class="btn ghost big" href="/contact.html">Talk to us</a></div>
+<div class="trust-line"><span>Free plan to start</span><span>Only a person can approve</span></div></div>
+<div class="vid hero-vid">{video("digital-workers-60s", hero=True)}<button type="button" class="vid-btn" data-replay>Watch from the start <b>0:59</b></button></div>
+</div></section>
+
+<section class="tight ms"><div class="wrap center"><p class="muted" style="margin-bottom:18px">Works inside your Microsoft 365 tenant</p><div class="chips">{ms}</div></div></section>
+
+<section class="bg-soft" id="build"><div class="wrap">
+<div class="sec-head"><div class="stack"><span class="eyebrow">Build one in minutes</span>
+<h2>Build a worker <em class="r">by describing it</em>.</h2>
+<p class="lead">Tell the Temy Flow Builder what the job is. It plans the steps, connects your systems, builds and checks each step, and tests the worker on sample data before it touches real work.</p></div>
+<a class="btn red" href="{APP}">Try it free {ARROW}</a></div>
+<div class="vid rv">{video("build-by-describing")}</div>
+<p class="muted small" style="margin-top:14px">One sentence in, a tested worker out. Sample invoices from fictional suppliers; the drafts in the test run are simulated.</p>
+</div></section>
+
+<section><div class="wrap">
+<div class="sec-head"><div class="stack"><span class="eyebrow">What a digital worker is</span><h2>One job, done end to end. <em class="r">Not a chatbot.</em></h2></div></div>
+<div class="grid g4">
+<div class="card rv"><div class="ico">{icon('check')}</div><h3>Finishes the work</h3><p>It takes work from where it arrives (a mailbox, a system, a schedule) and leaves a finished result where your team works.</p></div>
+<div class="card rv d1"><div class="ico">{icon('plug')}</div><h3>In your Microsoft 365</h3><p>It works through its own least-privilege Entra app that your admin approves, and reads your tenant through Microsoft Graph.</p></div>
+<div class="card rv d2"><div class="ico">{icon('hand')}</div><h3>A person in control</h3><p>You decide where it stops and waits. Only a person can approve; the worker can never approve for itself.</p></div>
+<div class="card rv d3"><div class="ico">{icon('eye')}</div><h3>On the record</h3><p>Inputs, each step, the results and who approved them. You always see what was done and why.</p></div>
+</div></div></section>
+
+<section class="bg-soft" id="examples"><div class="wrap">
+<div class="sec-head"><div class="stack"><span class="eyebrow">Two examples</span><h2>What people can build.</h2>
+<p class="lead">These two are examples, not the product. Use them as a starting point, or describe a job of your own.</p></div></div>
+<div class="split ex"><div class="vid rv">{video("example-ap-clerk")}</div>
+<div class="stack"><span class="tag">Example: finance</span><h3 class="h">AP Clerk for Business Central</h3>
+<p class="muted">Reads supplier invoices from the AP mailbox, matches the vendor, codes each line, catches duplicates and VAT differences, and drafts the purchase invoice with the PDF attached.</p>
+<ul class="checks"><li>Anything new, unsure or over your limit waits for an approver</li><li>Nothing is posted in Business Central without a person</li></ul>
+<a class="btn ghost" href="/workers/ap-clerk.html">See the AP Clerk {ARROW}</a></div></div>
+<div class="split rev ex"><div class="vid rv">{video("example-security")}</div>
+<div class="stack"><span class="tag">Example: security</span><h3 class="h">Microsoft Security Operations</h3>
+<p class="muted">Security workers on one board. They grade Microsoft 365 and Entra ID controls, collect evidence for ISO 27001 and SOC 2, triage exploited vulnerabilities, write detection rules and send a plain-English briefing.</p>
+<ul class="checks"><li>Every finding shows where it came from and how it was checked</li><li>Containment steps are proposals until an analyst approves</li></ul>
+<a class="btn ghost" href="/workers/security-operations.html">See Security Operations {ARROW}</a></div></div>
+</div></section>
+
+<section><div class="wrap">
+<div class="sec-head"><div class="stack"><span class="eyebrow">Other jobs</span><h2>Start from another job.</h2></div><a class="btn ghost" href="/workers.html">All example workers {ARROW}</a></div>
+<div class="grid g3">{jobs}</div></div></section>
+
+<section class="bg-soft" id="screens"><div class="wrap">
+<div class="sec-head"><div class="stack"><span class="eyebrow">Screens</span><h2>See the product.</h2><p class="lead">Real product screens. Click one to enlarge it.</p></div></div>
+{gallery()}</div></section>
+
+<section><div class="wrap">
+<div class="sec-head"><div class="stack"><span class="eyebrow">How it works</span><h2>Four steps to a working worker.</h2></div><a class="btn ghost" href="/how-it-works.html">More detail {ARROW}</a></div>
+<div class="grid g4 how">
+<div class="card rv"><h3>Describe the job</h3><p>In plain words, or start from an example.</p></div>
+<div class="card rv d1"><h3>Review the worker</h3><p>The Flow Builder builds it and tests it on sample data. Open any step and change it in the same plain words.</p></div>
+<div class="card rv d2"><h3>Connect your systems</h3><p>An administrator gives the worker its own limited access.</p></div>
+<div class="card rv d3"><h3>Set approvals, switch on</h3><p>Choose where a person must approve, then let it run.</p></div>
+</div></div></section>
+
+<section class="tight bg-soft"><div class="wrap center">
+<h2 style="margin-bottom:12px">And the other systems you use</h2><p class="muted" style="margin-bottom:24px">If a system you need is missing, <a href="/custom.html">we can build the connector</a>.</p>
+<div class="marquee"><div class="track">{others}</div></div></div></section>
+
+<section><div class="wrap split" style="align-items:start"><div class="stack"><span class="eyebrow">Pricing in one line</span><h2>Free to start.</h2>
+<p class="lead">Build and run your first workers yourself. Pay for more capacity, or have us build, connect and look after custom workers for you.</p>
+<a class="btn ghost" href="/pricing.html">See pricing {ARROW}</a></div>
+<div class="faq">
+<details open><summary>What do I need to start?</summary><p>For Microsoft work, a Microsoft 365 tenant and an administrator who can grant consent to the worker's Entra app. Each worker names the systems it needs, for example Business Central online for the AP Clerk.</p></details>
+<details><summary>Can it act without approval?</summary><p>You decide where it stops and waits. At those points only a person can approve. The AP Clerk drafts purchase invoices in Business Central; a person posts them.</p></details>
+<details><summary>Do I have to write code?</summary><p>No. You describe the job in plain words and change any step the same way.</p></details>
+<details><summary>Which AI does it use?</summary><p>Workers use a large language model (Anthropic Claude) to read documents and propose decisions. Proposals can be wrong, which is why approval steps exist.</p></details>
+<details><summary>Can you build it for us?</summary><p>Yes. We build custom workers and new connectors, and look after them. See <a href="/custom.html">custom build</a>.</p></details>
+<details><summary>Where can I read about security?</summary><p>On the <a href="/trust.html">Security</a> page. We also answer security questionnaires.</p></details>
+</div></div></section>
+{band()}"""
+    write("/index.html", "Temy Digital Workers: AI agents for Microsoft 365",
+          "AI agents that do back-office jobs in Outlook, Teams and Business Central, with a person approving. Start free.", body)
 
 
 def workers_index():
@@ -401,19 +516,20 @@ def workers_index():
 <span class="tag">{w['family']}</span><h3>{w['name']}</h3><p>{w['card']}</p>
 <div class="facts" style="grid-template-columns:1fr;margin-top:18px"><div class="fact"><b>{w['facts'][0][0]}</b><span>{w['facts'][0][1]}</span></div></div>
 <div class="logos">{logos(w['logos'])}</div><span class="more">Open {ARROW}</span></a>""" for i, w in enumerate(WORKERS))
-    body = f"""<section class="hero" style="padding-bottom:40px"><div class="wrap"><span class="eyebrow">Workers</span>
-<h1 style="max-width:900px">Pick the job. <em class="r">We bring the worker.</em></h1>
-<p class="lead">Each worker below runs today, on real systems, with a case we can show you. If your job is not here, we build it from the same parts.</p></div></section>
+    body = f"""<section class="hero" style="padding-bottom:40px"><div class="wrap"><span class="eyebrow">Example workers</span>
+<h1 style="max-width:900px">Examples of <em class="r">what you can build</em>.</h1>
+<p class="lead">Temy Digital Workers is the platform; these are workers built on it. Each one runs today and has a case we can show you. Start from one of them, or describe a different job.</p>
+<div class="cta"><a class="btn red" href="{APP}">Start free {ARROW}</a><a class="btn ghost" href="/custom.html">Have us build it</a></div></div></section>
 <section style="padding-top:20px"><div class="wrap"><div class="grid g3">{rows}</div></div></section>
 <section class="bg-soft tight"><div class="wrap split">
 <div class="stack"><span class="eyebrow">Something else?</span><h2>Most back-office jobs fit the same shape.</h2>
-<p class="lead">Read something, check it against a system, decide, ask a person when needed, write the result back. If your process looks like that, it can be a digital worker.</p></div>
+<p class="lead">Read something, check it against a system, decide, ask a person when needed, write the result back. If your process looks like that, describe it to the Flow Builder.</p></div>
 <div class="grid g2">
 <div class="card"><div class="ico">{icon('coin')}</div><h3>Finance</h3><p>Collections reminders, expense checks, bank reconciliation.</p></div>
 <div class="card"><div class="ico">{icon('users')}</div><h3>Operations</h3><p>Onboarding checklists, licence reviews, contract renewals.</p></div>
 </div></div></section>
 {band()}"""
-    write("/workers.html", "Workers | Temy Digital Workers", "The digital workers we run today: AP Clerk, Client Briefs, Security Operations, Compliance Evidence, Sales Assistant and Research.", body, "/workers.html")
+    write("/workers.html", "Example workers | Temy Digital Workers", "Examples of digital workers built on the platform: AP Clerk, Client Briefs, Security Operations, Compliance Evidence, Sales Assistant and Research.", body, "/workers.html")
 
 
 def worker_page(w):
@@ -425,19 +541,22 @@ def worker_page(w):
     if w["media"]:
         _, src, cap = w["media"]
         media = f"""<div class="frame rv" style="margin-top:28px"><div class="chrome"><i></i><i></i><i></i><span>{w['name']} portal</span></div><img src="{src}" alt="{H.escape(cap)}" loading="lazy"></div><p class="muted small" style="margin-top:10px">{cap}</p>"""
-    video = ""
-    if w["video"]:
+    clip = ""
+    if w["video"] in VIDEOS:
+        clip = f"""<section class="bg-soft" style="border-top:1px solid var(--line)"><div class="wrap"><span class="eyebrow">Video</span><h2 style="margin:14px 0 28px">Watch the example.</h2>
+<div class="vid rv">{video(w["video"])}</div></div></section>"""
+    elif w["video"]:
         f = next(x for x in FLOWS if x[0] == w["video"])
-        video = f"""<section class="dark"><div class="wrap"><span class="eyebrow">The real flow</span><h2 style="margin:14px 0 10px">Watch the {w['name']} run.</h2>
+        clip = f"""<section class="dark"><div class="wrap"><span class="eyebrow">The real flow</span><h2 style="margin:14px 0 10px">Watch the {w['name']} run.</h2>
 <p class="lead">{H.escape(f[2])}</p>
 <div class="frame rv" style="margin-top:28px"><div class="chrome"><i></i><i></i><i></i><span>{w['name']} flow</span></div>
 <video src="/assets/video/{f[0]}.mp4" poster="/assets/video/{f[0]}.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Recording of the {w['name']} flow running"></video></div></div></section>"""
     others = "".join(f'<a class="card rv" href="/workers/{o["slug"]}.html"><span class="tag">{o["family"]}</span><h3>{o["name"]}</h3><p>{o["card"]}</p></a>' for o in WORKERS if o is not w)[:99999]
     note = f'<p class="muted small" style="margin-top:14px">{w["next_note"]}</p>' if w["next_note"] else ""
     body = f"""<section class="hero w-hero"><div class="wrap hero-grid">
-<div><div class="crumbs"><a href="/workers.html">Workers</a> / {w['family']}</div>
+<div><div class="crumbs"><a href="/workers.html">Example workers</a> / {w['family']}</div>
 <h1>{w['h1']}</h1><p class="lead" style="margin-top:20px">{w['lead']}</p>
-<div class="cta" style="margin-top:28px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn red" href="/contact.html?worker={w['slug']}">Book a demo {ARROW}</a><a class="btn ghost" href="#how">How it works</a></div>
+<div class="cta" style="margin-top:28px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn red" href="{APP}">Start free {ARROW}</a><a class="btn ghost" href="/contact.html?worker={w['slug']}">Talk to us</a></div>
 <div class="facts">{facts}</div></div>
 <div class="rv"><div class="card" style="padding:32px"><div class="ico">{icon(w['icon'])}</div><span class="tag">The problem it solves</span>
 <p style="font-size:18px;color:var(--ink)">{w['problem']}</p>
@@ -447,23 +566,24 @@ def worker_page(w):
 <div class="stack" style="position:sticky;top:110px"><span class="eyebrow">Step by step</span><h2>What the {w['name']} does.</h2>
 <p class="lead">Each step is either an automated action, an AI agent's judgement or a person's decision. You choose where the people are.</p>{media}</div>
 <div class="timeline">{steps}</div></div></section>
-{video}
+{clip}
 <section><div class="wrap"><div class="case-box rv"><span class="eyebrow">Real case</span><h2 style="margin:14px 0 16px">{w['case_title']}</h2><p class="lead" style="max-width:none;color:var(--ink)">{w['case']}</p></div></div></section>
 <section class="tight"><div class="wrap split" style="align-items:start"><div class="stack"><span class="eyebrow">Questions</span><h2>What people ask.</h2></div><div class="faq">{faq}</div></div></section>
-<section class="bg-soft"><div class="wrap"><div class="sec-head"><div class="stack"><span class="eyebrow">More workers</span><h2>Other jobs we take off your plate.</h2></div></div><div class="grid g3">{others}</div></div></section>
+<section class="bg-soft"><div class="wrap"><div class="sec-head"><div class="stack"><span class="eyebrow">More workers</span><h2>Other examples.</h2></div></div><div class="grid g3">{others}</div></div></section>
 {band()}"""
     write(f"/workers/{w['slug']}.html", f"{w['name']} | Temy Digital Workers", w["card"], body, "/workers.html")
 
 
 def how():
     body = f"""<section class="hero" style="padding-bottom:48px"><div class="wrap"><span class="eyebrow">How it works</span>
-<h1 style="max-width:960px">A worker is a flow: <em class="r">steps you can see, test and trust</em>.</h1>
-<p class="lead">Every digital worker runs on Temy Labs, our platform for durable AI work. A worker is a flow of steps. Each step is a script, an AI agent or a person, and the platform makes sure every step finishes, is recorded and can be replayed.</p></div></section>
-{flows_block(dark=True, heading=False)}
+<h1 style="max-width:960px">A worker is a flow: <em class="r">steps you can see and test</em>.</h1>
+<p class="lead">You describe the job, and the Temy Flow Builder turns it into a flow of steps and tests it on sample data. Each step is a script, an AI agent or a person, and the platform makes sure every step finishes, is recorded and can be replayed.</p></div></section>
+<section class="bg-soft"><div class="wrap"><div class="sec-head"><div class="stack"><span class="eyebrow">Build</span><h2>Watch a worker being built.</h2></div></div><div class="vid rv">{video("build-by-describing")}</div></div></section>
+{flows_block(dark=True)}
 <section><div class="wrap"><div class="grid g3">
 <div class="card rv"><div class="ico">{icon('flow')}</div><h3>Flows, not black boxes</h3><p>Each worker is a graph of named steps. You can read it, change it and see exactly which step a run is in.</p></div>
 <div class="card rv d1"><div class="ico">{icon('clock')}</div><h3>Durable by design</h3><p>Runs survive restarts and outages. A failed step retries or parks for a person; it never silently disappears.</p></div>
-<div class="card rv d2"><div class="ico">{icon('hand')}</div><h3>Approval gates</h3><p>Any step can wait for a person in chat. The run pauses, keeps its place and continues on approval.</p></div>
+<div class="card rv d2"><div class="ico">{icon('hand')}</div><h3>Approval gates</h3><p>Any step can wait for a person. Only a person can approve. The run pauses, keeps its place and continues on approval.</p></div>
 <div class="card rv"><div class="ico">{icon('lock')}</div><h3>Its own identity</h3><p>Each worker uses its own credentials, injected for one run only and encrypted at rest.</p></div>
 <div class="card rv d1"><div class="ico">{icon('eye')}</div><h3>Everything recorded</h3><p>Logs, reports, artefacts and cost for every run, kept with the run and visible in the worker's portal.</p></div>
 <div class="card rv d2"><div class="ico">{icon('server')}</div><h3>Runs where you need it</h3><p>In our cloud, in your own cloud subscription or on your own server, with Claude or a private open-source model.</p></div>
@@ -471,13 +591,13 @@ def how():
 <section class="bg-soft"><div class="wrap"><div class="sec-head"><div class="stack"><span class="eyebrow">Architecture</span><h2>How data flows through a worker.</h2>
 <p class="lead">A trigger starts a run. The control plane freezes the flow, its prompts and its identity into the run; an execution worker carries out every step and reports each result back.</p></div></div>
 <div class="frame rv"><img src="/assets/img/architecture.jpg" alt="Architecture: triggers, control plane, execution sandbox, models, connectors and results" loading="lazy"></div></div></section>
-<section><div class="wrap split"><div class="stack"><span class="eyebrow">Pricing</span><h2>Pay for work done.</h2>
-<p class="lead">Each worker has a simple monthly plan. Where the volume varies, such as invoices or briefs, there is a usage-based plan priced per document or per task, with a monthly cap so the bill never surprises you.</p>
-<a class="btn red" href="/contact.html" style="margin-top:8px">Ask for pricing {ARROW}</a></div>
-<div class="grid g2"><div class="card"><span class="tag">Fixed</span><h3>Monthly plan</h3><p>A set price for a set volume. Easiest to budget.</p></div>
-<div class="card"><span class="tag">Usage</span><h3>Base plus usage</h3><p>A small base fee plus a price per document or task, capped each month.</p></div></div></div></section>
+<section><div class="wrap split"><div class="stack"><span class="eyebrow">Pricing</span><h2>Free to start.</h2>
+<p class="lead">Build and run your first workers yourself. Pay for more capacity, or have us build custom workers for you.</p>
+<a class="btn red" href="/pricing.html" style="margin-top:8px">See pricing {ARROW}</a></div>
+<div class="grid g2"><div class="card"><span class="tag">Plans</span><h3>Capacity</h3><p>A set number of workers and work units a month. Never per user.</p></div>
+<div class="card"><span class="tag">Private offer</span><h3>Custom work</h3><p>We build, connect and look after workers for you.</p></div></div></div></section>
 {band()}"""
-    write("/how-it-works.html", "How it works | Temy Digital Workers", "Digital workers are durable flows of scripts, AI agents and human approvals, recorded step by step on the Temy Labs platform.", body, "/how-it-works.html")
+    write("/how-it-works.html", "How it works | Temy Digital Workers", "Digital workers are durable flows of scripts, AI agents and human approvals, recorded step by step.", body, "/how-it-works.html")
 
 
 def trust():
@@ -519,7 +639,7 @@ def partners():
 def about():
     body = f"""<section class="hero"><div class="wrap split">
 <div><span class="eyebrow">About</span><h1>Made by engineers who <em class="r">automate their own work first</em>.</h1>
-<p class="lead" style="margin-top:20px">Temy Digital Workers is built by Temy, a software engineering company that builds products for businesses in the UK, Europe and the US. We built Temy Labs to run our own engineering with AI agents, then turned the same platform on back-office work.</p></div>
+<p class="lead" style="margin-top:20px">Temy Digital Workers is built by Temy, a software engineering company that builds products for businesses in the UK, Europe and the US. We built a platform to run our own engineering with AI agents, then turned it on back-office work.</p></div>
 <div class="card rv" style="padding:36px"><span class="tag">Company details</span>
 <p style="color:var(--ink);margin-top:6px"><b>{LEGAL}</b><br>Trading as Temy Digital Workers<br>Registered in England and Wales, OC404423<br>D-U-N-S 221578021<br>{OFFICE}</p>
 <p style="margin-top:16px"><a href="https://find-and-update.company-information.service.gov.uk/company/OC404423" rel="noopener">View on Companies House</a></p></div></div></section>
@@ -533,12 +653,13 @@ def about():
 
 
 def contact():
-    opts = "".join(f"<option>{w['name']}</option>" for w in WORKERS) + "<option>Partnership</option><option>Something else</option>"
+    topics = [("plan", "Plans and pricing"), ("custom", "Custom build"), ("partner", "Partnership")] + [(w["slug"], w["name"]) for w in WORKERS] + [("other", "Something else")]
+    opts = "".join(f'<option data-k="{k}">{n}</option>' for k, n in topics)
     body = f"""<section class="hero"><div class="wrap split" style="align-items:start">
-<div class="stack"><span class="eyebrow">Book a demo</span><h1>Tell us about <em class="r">the job</em>.</h1>
-<p class="lead">Describe the process you want a worker for. We reply within one business day with a time for a 30-minute demo on your own case.</p>
-<ul class="checks"><li>A live worker running end to end</li><li>What a pilot on your process would prove</li><li>Pricing for your volume</li></ul>
-<p class="muted" style="margin-top:20px">Prefer email? <a href="mailto:{HELLO}">{HELLO}</a></p></div>
+<div class="stack"><span class="eyebrow">Talk to us</span><h1>Tell us about <em class="r">the job</em>.</h1>
+<p class="lead">Describe the process you want a worker for. We reply within one business day.</p>
+<ul class="checks"><li>Help building or connecting a worker</li><li>A custom worker, by private offer</li><li>Plans for your volume</li></ul>
+<p class="muted" style="margin-top:20px">Ready to try it yourself? <a href="{APP}">Start free</a>. Prefer email? <a href="mailto:{HELLO}">{HELLO}</a></p></div>
 <form class="card form rv" data-mailto="{HELLO}" style="padding:32px">
 <div><label for="n">Your name</label><input id="n" name="name" required autocomplete="name"></div>
 <div><label for="c">Company</label><input id="c" name="company" autocomplete="organization"></div>
@@ -547,7 +668,7 @@ def contact():
 <button class="btn red" type="submit">Write the email {ARROW}</button>
 <p class="muted small">This opens your own email app with the message filled in. Nothing is sent from this page.</p>
 </form></div></section>"""
-    write("/contact.html", "Book a demo | Temy Digital Workers", "Book a 30-minute demo of a digital worker on your own process.", body)
+    write("/contact.html", "Talk to us | Temy Digital Workers", "Tell us the job you want a digital worker for. We reply within one business day.", body)
 
 
 def doc(path, title, inner, desc):
@@ -589,7 +710,7 @@ SUPPORT = f"""<h1>Support</h1><p>Email <a href="mailto:{SUPPORT}">{SUPPORT}</a> 
 <p class="muted">{LEGAL}, {OFFICE}.</p>"""
 
 if __name__ == "__main__":
-    home(); workers_index()
+    home(); workers_index(); pricing(); custom()
     for w in WORKERS:
         worker_page(w)
     how(); trust(); partners(); about(); contact()
