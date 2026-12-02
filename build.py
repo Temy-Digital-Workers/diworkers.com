@@ -66,8 +66,8 @@ def layout(path, title, desc, body, active=""):
 <body>
 <header class="hdr"><div class="wrap"><div class="pill">
 <a class="brand" href="/" aria-label="Temy Digital Workers, home"><img src="/assets/img/temy-logo.svg" alt="Temy" width="81" height="24"><span class="sub">Digital<br>Workers</span></a>
-<nav class="nav" aria-label="Main">{nav}<a class="m-only" href="/contact.html">Talk to us</a><a class="m-only" href="{APP}">Sign in</a><a class="m-only go" href="{APP}">Start free</a></nav>
-<div style="display:flex;align-items:center;gap:8px"><a class="btn ghost sm" href="{APP}">Sign in</a><a class="btn red sm cta-top" href="{APP}">Start free</a>
+<nav class="nav" aria-label="Main">{nav}<a class="m-only" href="{APP}">Sign in</a><a class="m-only go" href="/contact.html">Contact us</a></nav>
+<div style="display:flex;align-items:center;gap:8px"><a class="btn ghost sm" href="{APP}">Sign in</a><a class="btn red sm cta-top" href="/contact.html">Contact us</a>
 <button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button></div>
 </div></div></header>
 <main>
@@ -80,7 +80,7 @@ def layout(path, title, desc, body, active=""):
 <a href="mailto:{HELLO}" style="margin-top:14px">{HELLO}</a></div>
 <div><h4>Example workers</h4>{"".join(f'<a href="/workers/{w["slug"]}.html">{w["name"]}</a>' for w in WORKERS)}</div>
 <div><h4>Product</h4><a href="/how-it-works.html">How it works</a><a href="/pricing.html">Pricing</a><a href="/custom.html">Custom build</a><a href="/trust.html">Security and data</a><a href="/partners.html">For IT partners</a><a href="{APP}">Sign in</a></div>
-<div><h4>Company</h4><a href="/about.html">About</a><a href="/contact.html">Talk to us</a><a href="/support.html">Support</a><a href="/privacy.html">Privacy policy</a><a href="/terms.html">Terms of service</a></div>
+<div><h4>Company</h4><a href="/about.html">About</a><a href="/contact.html">Contact us</a><a href="/support.html">Support</a><a href="/privacy.html">Privacy policy</a><a href="/terms.html">Terms of service</a></div>
 </div>
 <div class="legal">{FOOT_LEGAL}<br>&copy; 2026 {LEGAL}. All rights reserved. Product names and logos of other companies belong to their owners and are shown only to name the systems our workers connect to.</div>
 </div></footer>
@@ -282,8 +282,8 @@ WORKERS = [
 # ------------------------------------------------------------------ pages
 def band():
     return f"""<section class="tight"><div class="wrap"><div class="band rv">
-<div><h2>Build your first digital worker.</h2><p>Describe the job. A person approves what matters.</p></div>
-<div class="acts"><a class="btn white" href="{APP}">Start free {ARROW}</a><a class="btn line" href="/contact.html">Talk to us</a></div>
+<div><h2>Tell us about one job.</h2><p>We set up the digital worker with you. A person approves what matters.</p></div>
+<div class="acts"><a class="btn white" href="/contact.html">Contact us {ARROW}</a></div>
 </div></div></section>"""
 
 
@@ -338,29 +338,7 @@ def gallery():
 
 
 # ------------------------------------------------------------------ pricing
-# Prices are not decided. Keep SHOW_PRICES False until they are; every dollar figure lives in PRICES.
-SHOW_PRICES = False
-PRICES = {
-    "free": ("$0", ""),
-    "starter": ("$490", "a month, or $4,900 a year"),
-    "team": ("$1,490", "a month, or $14,900 a year"),
-    "business": ("$3,990", "a month, or $39,900 a year"),
-    "enterprise": ("$9,900", "a month, or $99,000 a year"),
-    "work-pack": ("$600", "a month, or $6,000 a year"),
-    "jump-start": ("$1,500", "one-time"),
-    "custom-worker": ("from $4,900", "one-time"),
-    "new-connector": ("from $2,500", "one-time"),
-    "care-plan": ("from $990", "a month"),
-    "change-hours": ("$1,500", "for 10 hours"),
-}
-PLANS = [
-    ("free", "Free", "Build and run your first workers yourself.", ["2 workers", "200 work units a month", "1 organisation", "Email support"]),
-    ("starter", "Starter", "One worker in daily use, with help to start.", ["1 worker at a time", "400 work units a month", "Onboarding call", "First-run review"]),
-    ("team", "Team", "A few workers across the back office.", ["3 workers", "2,000 work units a month", "3 connected organisations", "Guided setup"]),
-    ("business", "Business", "Several teams or companies.", ["8 workers", "6,000 work units a month", "10 connected organisations", "Priority support", "Quarterly review"]),
-    ("enterprise", "Enterprise", "Digital workers across the whole company.", ["Unlimited workers", "20,000 work units a month", "Success manager", "2- and 3-year terms"]),
-    ("work-pack", "Work Pack", "More work on any paid plan.", ["+1,000 work units"]),
-]
+# Contact us only (Andrew, 2026-12-02): no free plan, no plans, no amounts. The old plan tables are in git history (363a911).
 CUSTOM = [
     ("jump-start", "Jump start", "flow", "We build your first worker with you on your systems in one week, and run its first real batch together."),
     ("custom-worker", "Custom worker", "hand", "A worker built to your process: your rules and approval steps, tested on your data, with go-live and handover."),
@@ -370,54 +348,42 @@ CUSTOM = [
 ]
 
 
-def price(key):
-    if key != "free" and not SHOW_PRICES:
-        return '<div class="price ask">Price on Microsoft Marketplace soon</div>'
-    amount, unit = PRICES[key]
-    return f'<div class="price">{amount}<small>{unit}</small></div>'
-
-
 def custom_cards():
-    cards = "".join(f'<div class="card rv d{i % 3}"><div class="ico">{icon(ic)}</div><h3>{n}</h3><p>{d}</p>{price(k) if SHOW_PRICES else ""}</div>'
+    cards = "".join(f'<div class="card rv d{i % 3}"><div class="ico">{icon(ic)}</div><h3>{n}</h3><p>{d}</p></div>'
                     for i, (k, n, ic, d) in enumerate(CUSTOM))
     return cards + (f'<a class="card rv d2" href="/contact.html?topic=custom"><div class="ico">{icon("arrow")}</div><h3>Ask for a custom build</h3>'
-                    f'<p>Tell us the job and the systems. We reply within one business day.</p><span class="more">Talk to us {ARROW}</span></a>')
+                    f'<p>Tell us the job and the systems. We reply within one working day.</p><span class="more">Contact us {ARROW}</span></a>')
 
 
 def pricing():
-    cards = ""
-    for k, n, d, inc in PLANS:
-        free = k == "free"
-        btn = (f'<a class="btn red" href="{APP}">Start free {ARROW}</a>' if free
-               else '<a class="btn ghost" href="/contact.html?topic=plan">Talk to us</a>')
-        cards += (f'<div class="card plan{" hot" if free else ""}"><h3>{n}</h3><p>{d}</p>{price(k)}'
-                  f'<ul class="checks">{"".join(f"<li>{x}</li>" for x in inc)}</ul>{btn}</div>')
+    steps = [("brief", "Tell us the job", "Write a few lines about the job and the systems it uses. We reply within one working day."),
+             ("eye", "We agree what it should do", "What the worker does, where it must stop and ask, and how you will check it."),
+             ("hand", "You get a price before we start", "A written offer for your job, with the setup and the running cost. Nothing starts before you accept it.")]
+    cards = "".join(f'<div class="card rv d{i}"><div class="ico">{icon(ic)}</div><h3>{n}</h3><p>{d}</p></div>' for i, (ic, n, d) in enumerate(steps))
     body = f"""<section class="hero" style="padding-bottom:40px"><div class="wrap"><span class="eyebrow">Pricing</span>
-<h1 style="max-width:900px">Free to start. <em class="r">Pay for capacity.</em></h1>
-<p class="lead">Build and run your first workers yourself on the Free plan. Pay when you need more workers or more work done, or have us build, connect and look after custom workers for you.</p></div></section>
-<section style="padding-top:20px"><div class="wrap"><div class="grid g3 plans">{cards}</div>
-<p class="muted small" style="margin-top:20px">A <b>work unit</b> is one finished piece of work that a person would otherwise do, for example one supplier invoice processed, one lead enriched or one alert triaged. Plans are never priced per user.</p></div></section>
-<section class="bg-soft"><div class="wrap"><div class="sec-head"><div class="stack"><span class="eyebrow">Custom work</span><h2>Want us to build it?</h2>
-<p class="lead">Custom work is sold by private offer, at a price agreed before we start.</p></div></div>
+<h1 style="max-width:900px">A price for <em class="r">your job</em>.</h1>
+<p class="lead">Every job is different, so we agree the price with you first. Tell us what takes your team hours every week.</p>
+<div class="cta"><a class="btn red" href="/contact.html?topic=price">Contact us {ARROW}</a></div></div></section>
+<section style="padding-top:20px"><div class="wrap"><div class="grid g3">{cards}</div></div></section>
+<section class="bg-soft"><div class="wrap"><div class="sec-head"><div class="stack"><span class="eyebrow">What we can do for you</span><h2>Build, connect and look after.</h2></div></div>
 <div class="grid g3">{custom_cards()}</div></div></section>
 <section class="tight"><div class="wrap split" style="align-items:start"><div class="stack"><span class="eyebrow">Questions</span><h2>About pricing.</h2></div><div class="faq">
-<details open><summary>Is there a free trial on paid plans?</summary><p>No. The Free plan is the trial, and it has no end date.</p></details>
-<details><summary>Do you charge per user?</summary><p>No. A plan sets the number of workers and the work units a month.</p></details>
-<details><summary>How do I buy custom work?</summary><p>Tell us the job. We agree the scope and price with you and send a private offer.</p></details>
-<details><summary>Can I buy through Microsoft or my IT partner?</summary><p>We are preparing our Microsoft Marketplace listing. <a href="/contact.html?topic=plan">Talk to us</a> about buying through Microsoft or your partner.</p></details>
+<details open><summary>What does the price depend on?</summary><p>The job, the systems it connects to, and how much work goes through it each month.</p></details>
+<details><summary>Can I try it first?</summary><p>Contact us. We can show you a worker running on sample data and talk about a first small job.</p></details>
+<details><summary>Can I buy through Microsoft or my IT partner?</summary><p>We are preparing our Microsoft Marketplace listing. <a href="/contact.html?topic=price">Contact us</a> about buying through your partner.</p></details>
 </div></div></section>
 {band()}"""
-    write("/pricing.html", "Pricing | Temy Digital Workers", "Start free with two digital workers. Pay for more capacity, or have us build custom workers for you by private offer.", body, "/pricing.html")
+    write("/pricing.html", "Pricing | Temy Digital Workers", "Tell us the job and we agree the price with you before we start.", body, "/pricing.html")
 
 
 def custom():
     body = f"""<section class="hero" style="padding-bottom:40px"><div class="wrap"><span class="eyebrow">Custom build</span>
 <h1 style="max-width:900px">We build the worker <em class="r">for you</em>.</h1>
-<p class="lead">Ask us to build a worker, connect a system we don't support yet, or adapt a worker to your process. We send a private offer with a fixed scope and price.</p>
-<div class="cta"><a class="btn red" href="/contact.html?topic=custom">Talk to us {ARROW}</a><a class="btn ghost" href="{APP}">Or start free yourself</a></div></div></section>
+<p class="lead">Ask us to build a worker, connect a system we don't support yet, or adapt a worker to your process. We send a written offer with a fixed scope and price.</p>
+<div class="cta"><a class="btn red" href="/contact.html?topic=custom">Contact us {ARROW}</a></div></div></section>
 <section style="padding-top:20px"><div class="wrap"><div class="grid g3">{custom_cards()}</div></div></section>
 {band()}"""
-    write("/custom.html", "Custom build | Temy Digital Workers", "Have us build, connect and look after custom digital workers for you, sold by private offer.", body, "/pricing.html")
+    write("/custom.html", "Custom build | Temy Digital Workers", "Have us build, connect and look after custom digital workers for you.", body, "/pricing.html")
 
 
 # ------------------------------------------------------------------ home
@@ -434,8 +400,8 @@ def home():
 <div><span class="eyebrow">AI agents for Microsoft 365</span>
 <h1>Describe a job.<br><em class="r">Get a digital worker that&nbsp;does&nbsp;it.</em></h1>
 <p class="lead">Temy Digital Workers are AI agents that do back-office jobs in Outlook, Teams and Business Central. A person approves what matters, and every step is on the record.</p>
-<div class="cta"><a class="btn red big" href="{APP}">Start free {ARROW}</a><a class="btn ghost big" href="/contact.html">Talk to us</a></div>
-<div class="trust-line"><span>Free plan to start</span><span>Only a person can approve</span></div></div>
+<div class="cta"><a class="btn red big" href="/contact.html">Contact us {ARROW}</a><a class="btn ghost big" href="/workers.html">See examples</a></div>
+<div class="trust-line"><span>We set it up with you</span><span>Only a person can approve</span></div></div>
 <div class="vid hero-vid">{video("digital-workers-60s", hero=True)}<button type="button" class="vid-btn" data-replay>Watch from the start <b>0:59</b></button></div>
 </div></section>
 
@@ -445,7 +411,7 @@ def home():
 <div class="sec-head"><div class="stack"><span class="eyebrow">Build one in minutes</span>
 <h2>Build a worker <em class="r">by describing it</em>.</h2>
 <p class="lead">Tell the Temy Flow Builder what the job is. It plans the steps, connects your systems, builds and checks each step, and tests the worker on sample data before it touches real work.</p></div>
-<a class="btn red" href="{APP}">Try it free {ARROW}</a></div>
+<a class="btn red" href="/contact.html">Contact us {ARROW}</a></div>
 <div class="vid rv">{video("build-by-describing")}</div>
 <p class="muted small" style="margin-top:14px">One sentence in, a tested worker out. Sample invoices from fictional suppliers; the drafts in the test run are simulated.</p>
 </div></section>
@@ -495,9 +461,9 @@ def home():
 <h2 style="margin-bottom:12px">And the other systems you use</h2><p class="muted" style="margin-bottom:24px">If a system you need is missing, <a href="/custom.html">we can build the connector</a>.</p>
 <div class="marquee"><div class="track">{others}</div></div></div></section>
 
-<section><div class="wrap split" style="align-items:start"><div class="stack"><span class="eyebrow">Pricing in one line</span><h2>Free to start.</h2>
-<p class="lead">Build and run your first workers yourself. Pay for more capacity, or have us build, connect and look after custom workers for you.</p>
-<a class="btn ghost" href="/pricing.html">See pricing {ARROW}</a></div>
+<section><div class="wrap split" style="align-items:start"><div class="stack"><span class="eyebrow">Pricing</span><h2>A price for your job.</h2>
+<p class="lead">Tell us the job. We agree the price with you before we start.</p>
+<a class="btn ghost" href="/pricing.html">How pricing works {ARROW}</a></div>
 <div class="faq">
 <details open><summary>What do I need to start?</summary><p>For Microsoft work, a Microsoft 365 tenant and an administrator who can grant consent to the worker's Entra app. Each worker names the systems it needs, for example Business Central online for the AP Clerk.</p></details>
 <details><summary>Can it act without approval?</summary><p>You decide where it stops and waits. At those points only a person can approve. The AP Clerk drafts purchase invoices in Business Central; a person posts them.</p></details>
@@ -508,7 +474,7 @@ def home():
 </div></div></section>
 {band()}"""
     write("/index.html", "Temy Digital Workers: AI agents for Microsoft 365",
-          "AI agents that do back-office jobs in Outlook, Teams and Business Central, with a person approving. Start free.", body)
+          "AI agents that do back-office jobs in Outlook, Teams and Business Central, with a person approving. Contact us about your job.", body)
 
 
 def workers_index():
@@ -519,7 +485,7 @@ def workers_index():
     body = f"""<section class="hero" style="padding-bottom:40px"><div class="wrap"><span class="eyebrow">Example workers</span>
 <h1 style="max-width:900px">Examples of <em class="r">what you can build</em>.</h1>
 <p class="lead">Temy Digital Workers is the platform; these are workers built on it. Each one runs today and has a case we can show you. Start from one of them, or describe a different job.</p>
-<div class="cta"><a class="btn red" href="{APP}">Start free {ARROW}</a><a class="btn ghost" href="/custom.html">Have us build it</a></div></div></section>
+<div class="cta"><a class="btn red" href="/contact.html">Contact us {ARROW}</a><a class="btn ghost" href="/custom.html">Custom build</a></div></div></section>
 <section style="padding-top:20px"><div class="wrap"><div class="grid g3">{rows}</div></div></section>
 <section class="bg-soft tight"><div class="wrap split">
 <div class="stack"><span class="eyebrow">Something else?</span><h2>Most back-office jobs fit the same shape.</h2>
@@ -556,7 +522,7 @@ def worker_page(w):
     body = f"""<section class="hero w-hero"><div class="wrap hero-grid">
 <div><div class="crumbs"><a href="/workers.html">Example workers</a> / {w['family']}</div>
 <h1>{w['h1']}</h1><p class="lead" style="margin-top:20px">{w['lead']}</p>
-<div class="cta" style="margin-top:28px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn red" href="{APP}">Start free {ARROW}</a><a class="btn ghost" href="/contact.html?worker={w['slug']}">Talk to us</a></div>
+<div class="cta" style="margin-top:28px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn red" href="/contact.html?worker={w['slug']}">Contact us {ARROW}</a></div>
 <div class="facts">{facts}</div></div>
 <div class="rv"><div class="card" style="padding:32px"><div class="ico">{icon(w['icon'])}</div><span class="tag">The problem it solves</span>
 <p style="font-size:18px;color:var(--ink)">{w['problem']}</p>
@@ -591,11 +557,11 @@ def how():
 <section class="bg-soft"><div class="wrap"><div class="sec-head"><div class="stack"><span class="eyebrow">Architecture</span><h2>How data flows through a worker.</h2>
 <p class="lead">A trigger starts a run. The control plane freezes the flow, its prompts and its identity into the run; an execution worker carries out every step and reports each result back.</p></div></div>
 <div class="frame rv"><img src="/assets/img/architecture.jpg" alt="Architecture: triggers, control plane, execution sandbox, models, connectors and results" loading="lazy"></div></div></section>
-<section><div class="wrap split"><div class="stack"><span class="eyebrow">Pricing</span><h2>Free to start.</h2>
-<p class="lead">Build and run your first workers yourself. Pay for more capacity, or have us build custom workers for you.</p>
-<a class="btn red" href="/pricing.html" style="margin-top:8px">See pricing {ARROW}</a></div>
-<div class="grid g2"><div class="card"><span class="tag">Plans</span><h3>Capacity</h3><p>A set number of workers and work units a month. Never per user.</p></div>
-<div class="card"><span class="tag">Private offer</span><h3>Custom work</h3><p>We build, connect and look after workers for you.</p></div></div></div></section>
+<section><div class="wrap split"><div class="stack"><span class="eyebrow">Pricing</span><h2>A price for your job.</h2>
+<p class="lead">Tell us the job. We agree the price with you before we start.</p>
+<a class="btn red" href="/contact.html" style="margin-top:8px">Contact us {ARROW}</a></div>
+<div class="grid g2"><div class="card"><span class="tag">Setup</span><h3>Together with you</h3><p>We agree the limits, connect your systems and check the first real work with you.</p></div>
+<div class="card"><span class="tag">Written offer</span><h3>Custom work</h3><p>We build, connect and look after workers for you.</p></div></div></div></section>
 {band()}"""
     write("/how-it-works.html", "How it works | Temy Digital Workers", "Digital workers are durable flows of scripts, AI agents and human approvals, recorded step by step.", body, "/how-it-works.html")
 
@@ -653,13 +619,13 @@ def about():
 
 
 def contact():
-    topics = [("plan", "Plans and pricing"), ("custom", "Custom build"), ("partner", "Partnership")] + [(w["slug"], w["name"]) for w in WORKERS] + [("other", "Something else")]
+    topics = [("price", "Pricing"), ("custom", "Custom build"), ("partner", "Partnership")] + [(w["slug"], w["name"]) for w in WORKERS] + [("other", "Something else")]
     opts = "".join(f'<option data-k="{k}">{n}</option>' for k, n in topics)
     body = f"""<section class="hero"><div class="wrap split" style="align-items:start">
-<div class="stack"><span class="eyebrow">Talk to us</span><h1>Tell us about <em class="r">the job</em>.</h1>
-<p class="lead">Describe the process you want a worker for. We reply within one business day.</p>
-<ul class="checks"><li>Help building or connecting a worker</li><li>A custom worker, by private offer</li><li>Plans for your volume</li></ul>
-<p class="muted" style="margin-top:20px">Ready to try it yourself? <a href="{APP}">Start free</a>. Prefer email? <a href="mailto:{HELLO}">{HELLO}</a></p></div>
+<div class="stack"><span class="eyebrow">Contact us</span><h1>Tell us about <em class="r">the job</em>.</h1>
+<p class="lead">Describe the process you want a worker for. We reply within one working day.</p>
+<ul class="checks"><li>Help building or connecting a worker</li><li>A custom worker for your process</li><li>A price for your job</li></ul>
+<p class="muted" style="margin-top:20px">Prefer email? <a href="mailto:{HELLO}">{HELLO}</a></p></div>
 <form class="card form rv" data-mailto="{HELLO}" style="padding:32px">
 <div><label for="n">Your name</label><input id="n" name="name" required autocomplete="name"></div>
 <div><label for="c">Company</label><input id="c" name="company" autocomplete="organization"></div>
@@ -668,7 +634,7 @@ def contact():
 <button class="btn red" type="submit">Write the email {ARROW}</button>
 <p class="muted small">This opens your own email app with the message filled in. Nothing is sent from this page.</p>
 </form></div></section>"""
-    write("/contact.html", "Talk to us | Temy Digital Workers", "Tell us the job you want a digital worker for. We reply within one business day.", body)
+    write("/contact.html", "Contact us | Temy Digital Workers", "Tell us the job you want a digital worker for. We reply within one working day.", body)
 
 
 def doc(path, title, inner, desc):
@@ -697,14 +663,14 @@ TERMS = f"""<h1>Terms of service</h1><p class="muted">Last updated: 24 November 
 <h2>3. Your responsibilities</h2><ul><li>You have the right to connect the systems and data you give the workers access to.</li><li>You review and approve the worker's proposed actions; final business decisions remain yours.</li><li>You keep your sign-in details secure and do not use the service unlawfully.</li></ul>
 <h2>4. Fees</h2><p>Fees are as shown in your plan or offer. Usage-based charges are measured by the service and reported to the billing channel. Fees exclude taxes unless stated.</p>
 <h2>5. Data</h2><p>You own your content. We process it only to provide the service, as described in our <a href="/privacy.html">privacy policy</a> and any data processing agreement between us. We do not use your content to train AI models.</p>
-<h2>6. Availability and support</h2><p>We aim to keep the service available and to respond to support requests within one business day (see <a href="/support.html">Support</a>). Planned maintenance is announced in advance where practical.</p>
+<h2>6. Availability and support</h2><p>We aim to keep the service available and to respond to support requests within one working day (see <a href="/support.html">Support</a>). Planned maintenance is announced in advance where practical.</p>
 <h2>7. Warranties and liability</h2><p>The service is provided with reasonable skill and care. AI output can contain errors, which is why approval steps exist. To the extent permitted by law, our total liability in any 12 months is limited to the fees you paid in that period, and we are not liable for indirect or consequential loss. Nothing limits liability that cannot be limited by law.</p>
 <h2>8. Term and termination</h2><p>Subscriptions renew for the billing term unless cancelled through the channel you bought from. Either party may terminate for material breach not fixed within 30 days of notice. On termination we delete your content after 30 days unless you ask us to return it first.</p>
 <h2>9. Law</h2><p>These terms are governed by the laws of England and Wales, and the courts of England and Wales have exclusive jurisdiction.</p>
 <h2>10. Contact</h2><p><a href="mailto:{HELLO}">{HELLO}</a></p>"""
 
 SUPPORT = f"""<h1>Support</h1><p>Email <a href="mailto:{SUPPORT}">{SUPPORT}</a> with your company name, the worker concerned and, if you have it, the run ID shown in the worker's portal.</p>
-<h2>Response times</h2><ul><li>First response within one business day (Monday to Friday, 09:00 to 18:00 UK time).</li><li>A worker that has stopped for all users is handled first.</li></ul>
+<h2>Response times</h2><ul><li>First response within one working day (Monday to Friday, 09:00 to 18:00 UK time).</li><li>A worker that has stopped for all users is handled first.</li></ul>
 <h2>Bought through Microsoft Marketplace or a reseller?</h2><p>For billing and cancellation, use the channel you bought from. For anything about how a worker behaves, contact us directly.</p>
 <h2>Security issues</h2><p>Report suspected vulnerabilities to <a href="mailto:{SUPPORT}">{SUPPORT}</a> with "Security" in the subject line.</p>
 <p class="muted">{LEGAL}, {OFFICE}.</p>"""
