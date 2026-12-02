@@ -387,19 +387,19 @@ def custom():
 
 
 # ------------------------------------------------------------------ home
-MS = ["microsoft-365", "outlook", "teams", "business-central", "dynamics-365", "entra", "defender", "sharepoint"]
+MS = ["microsoft-365", "outlook", "business-central", "dynamics-365", "entra", "defender", "sharepoint"]
 
 
 def home():
     ms = chips(MS)
-    others = chips([n for n in LOGO_NAMES if n not in MS]) * 2
+    others = chips([n for n in LOGO_NAMES if n not in MS and n != "teams"]) * 2
     jobs = "".join(f'<a class="card worker-card rv d{i % 3}" href="/workers/{w["slug"]}.html"><span class="tag">{w["family"]}</span><h3>{w["name"]}</h3><p>{w["card"]}</p><div class="logos">{logos(w["logos"])}</div></a>'
                    for i, w in enumerate(x for x in WORKERS if x["slug"] in ("ar-collections", "sales-assistant", "compliance-evidence")))
     body = f"""
 <section class="hero home-hero"><div class="wrap wide hero-grid">
 <div><span class="eyebrow">AI agents for Microsoft 365</span>
 <h1>Describe a job.<br><em class="r">Get a digital worker that&nbsp;does&nbsp;it.</em></h1>
-<p class="lead">Temy Digital Workers are AI agents that do back-office jobs in Outlook, Teams and Business Central. A person approves what matters, and every step is on the record.</p>
+<p class="lead">Temy Digital Workers are AI agents that do back-office jobs in Outlook and Business Central. A person approves what matters, and every step is on the record.</p>
 <div class="cta"><a class="btn red big" href="/contact.html">Contact us {ARROW}</a><a class="btn ghost big" href="/workers.html">See examples</a></div>
 <div class="trust-line"><span>We set it up with you</span><span>Only a person can approve</span></div></div>
 <div class="vid hero-vid">{video("digital-workers-60s", hero=True)}<button type="button" class="vid-btn" data-replay>Watch from the start <b>0:59</b></button></div>
@@ -474,7 +474,7 @@ def home():
 </div></div></section>
 {band()}"""
     write("/index.html", "Temy Digital Workers: AI agents for Microsoft 365",
-          "AI agents that do back-office jobs in Outlook, Teams and Business Central, with a person approving. Contact us about your job.", body)
+          "AI agents that do back-office jobs in Outlook and Business Central, with a person approving. Contact us about your job.", body)
 
 
 def workers_index():
