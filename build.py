@@ -194,7 +194,7 @@ WORKERS = [
         card="Security workers on one board: Microsoft 365 and Entra ID controls graded, evidence collected, exploited vulnerabilities and Defender alerts triaged, and a plain-English briefing.",
         h1='A security team of digital workers, <em class="r">on one board</em>.',
         lead="Specialised workers share one findings board. Each does one job well (enrichment, hunting, triage, posture checks) and the later ones build on what the earlier ones found. A person approves every containment action.",
-        facts=[("13", "security workers on one board"), ("207", "findings on the board on 30 November"), ("0", "actions executed without approval")],
+        facts=[("13", "security workers on one board"), ("1", "board for every finding, with its source"), ("0", "containment steps without an analyst")],
         problem="Small security teams drown in alerts and checklists. The important signal, an exposed bucket, an unpatched exploited CVE, a missing DMARC record, sits in a queue nobody has time to work through.",
         steps=[
             ("Indicator enrichment", "Looks up suspicious IPs, domains and hashes in public threat-intelligence feeds.", "script"),
@@ -204,9 +204,9 @@ WORKERS = [
             ("Response proposals", "Drafts containment steps as a dry run. Nothing runs until an analyst approves it.", "human"),
             ("Daily briefing", "A SOC copilot summarises the whole board every morning.", "ai"),
         ],
-        case_title="Case: pointing the team at our own estate",
-        case="We run the security workers against Temy's own infrastructure. In their first runs they raised 110 findings across hunting, triage, attack surface, email identity, cloud posture and endpoint coverage, each with the evidence that produced it. By 30 November the board held 207 findings from 13 workers, including Microsoft 365 evidence and Defender alert triage. Response actions are proposals only: they are recorded, explained and wait for a person.",
-        media=("img", "/assets/img/shots/security-board.webp", "The Security Operations board: 207 findings from 13 workers."), video="example-security",
+        case_title="How we use it ourselves",
+        case="Temy runs these workers on its own systems. Each finding keeps the evidence that produced it. Response actions are proposals only: they are recorded, explained and wait for a person. We do not publish our own results, and we will never publish yours.",
+        media=("img", "/assets/img/shots/defender-triage-flow.webp", "The Defender alert worker: collect, triage, build, record, draft in Outlook."), video=None,
         systems=["microsoft-365", "entra", "defender", "outlook", "github", "digitalocean", "google-chat"],
         next_note="Microsoft 365 evidence (Entra ID, Secure Score) and Microsoft Defender alert triage write to the same board. Defender triage leaves its summary as a draft in Outlook.",
         faq=[("Will it block anything on its own?", "No. Containment is always a proposal that an analyst approves."),
@@ -218,7 +218,7 @@ WORKERS = [
         card="Collects evidence for ISO 27001, SOC 2 and Cyber Essentials controls straight from Microsoft 365 and your other systems, grades each control and explains every gap.",
         h1='Audit evidence that <em class="r">collects itself</em>.',
         lead="The Compliance Evidence worker checks your controls against the systems that actually run your business, keeps the evidence with a timestamp and tells you in plain words what is missing.",
-        facts=[("19", "controls graded on our own Microsoft 365 tenant"), ("8 / 6 / 5", "passed, failed, not collected"), ("0", "controls marked as passed without evidence")],
+        facts=[("3", "frameworks: ISO 27001, SOC 2, Cyber Essentials"), ("1", "grade per control, with the check behind it"), ("0", "controls marked as passed without evidence")],
         problem="Before an audit, people take screenshots, export lists and paste them into folders. The evidence is out of date by the time the auditor reads it, and nobody can say how it was collected.",
         steps=[
             ("Reads the controls", "Starts from the ISO 27001 and SOC 2 controls you are in scope for.", "script"),
@@ -227,8 +227,8 @@ WORKERS = [
             ("Explains the gaps", "Writes what is missing and what would close it, in language a manager understands.", "ai"),
             ("Keeps the evidence", "Stores artefacts, provenance and history so the auditor sees how each result was made.", "script"),
         ],
-        case_title="Case: our own Microsoft 365 tenant",
-        case="We pointed the Compliance Evidence worker at our own Microsoft 365 tenant and it graded 19 controls mapped to ISO 27001:2022, SOC 2 and Cyber Essentials, using Microsoft Graph and public DNS only. 8 passed, including enforced MFA, blocked legacy sign-in, and SPF, DKIM and DMARC on our domain. 6 failed with 11 specific gaps, each with the evidence behind it and the change that would close it. 5 more were marked not collected rather than passed, because the worker did not yet have permission to read those systems. On our engineering estate (DigitalOcean, GitHub, Jira and TLS certificates) the same worker grades 31 controls.",
+        case_title="How we use it ourselves",
+        case="We run the Compliance Evidence worker on our own Microsoft 365 and engineering systems, with controls mapped to ISO 27001:2022, SOC 2 and Cyber Essentials. Each control is graded with the evidence behind it and the change that would close a gap. A control the worker has no permission to read is marked not collected, never passed.",
         media=None, video=None, systems=["microsoft-365", "entra", "digitalocean", "github", "jira"],
         next_note="Intune device compliance, SharePoint sharing and mailbox forwarding are added as soon as the tenant grants their read permissions.",
         faq=[("Does this replace the auditor?", "No. It replaces the evidence-gathering, so the auditor's time goes on judgement."),
@@ -305,10 +305,9 @@ def flows_block(dark=True, heading=True):
 
 # ------------------------------------------------------------------ media
 VIDEOS = {
-    "digital-workers-60s": "Temy Digital Workers in 60 seconds",
+    "digital-workers-60s": "Temy Digital Workers overview",
     "build-by-describing": "Build a digital worker by describing it",
     "example-ap-clerk": "Example: AP Clerk for Business Central",
-    "example-security": "Example: Microsoft Security digital workers",
 }
 
 SHOTS = [
@@ -318,8 +317,6 @@ SHOTS = [
     ("example-ap-clerk", "Example: AP Clerk takes supplier invoices from Outlook to Business Central."),
     ("ap-clerk-invoice-checks", "Example: fields extracted and checked before anything is entered."),
     ("ap-clerk-flow", "Example: the AP Clerk flow. Outlook, AI check, hub, Business Central."),
-    ("example-security-m365", "Example: Microsoft 365 and Entra ID controls graded for audit."),
-    ("security-board", "Example: one Security Operations board for every security worker."),
     ("defender-triage-flow", "Example: Microsoft Defender alerts triaged by AI, drafts in Outlook."),
 ]
 
@@ -402,7 +399,7 @@ def home():
 <p class="lead">Temy Digital Workers are AI agents that do back-office jobs in Outlook and Business Central. A person approves what matters, and every step is on the record.</p>
 <div class="cta"><a class="btn red big" href="/contact.html">Contact us {ARROW}</a><a class="btn ghost big" href="/workers.html">See examples</a></div>
 <div class="trust-line"><span>We set it up with you</span><span>Only a person can approve</span></div></div>
-<div class="vid hero-vid">{video("digital-workers-60s", hero=True)}<button type="button" class="vid-btn" data-replay>Watch from the start <b>0:59</b></button></div>
+<div class="vid hero-vid">{video("digital-workers-60s", hero=True)}<button type="button" class="vid-btn" data-replay>Watch from the start <b>0:44</b></button></div>
 </div></section>
 
 <section class="tight ms"><div class="wrap center"><p class="muted" style="margin-bottom:18px">Works inside your Microsoft 365 tenant</p><div class="chips">{ms}</div></div></section>
@@ -433,7 +430,7 @@ def home():
 <p class="muted">Reads supplier invoices from the AP mailbox, matches the vendor, codes each line, catches duplicates and VAT differences, and drafts the purchase invoice with the PDF attached.</p>
 <ul class="checks"><li>Anything new, unsure or over your limit waits for an approver</li><li>Nothing is posted in Business Central without a person</li></ul>
 <a class="btn ghost" href="/workers/ap-clerk.html">See the AP Clerk {ARROW}</a></div></div>
-<div class="split rev ex"><div class="vid rv">{video("example-security")}</div>
+<div class="split rev ex"><div class="vid rv"><img src="/assets/img/shots/defender-triage-flow.webp" alt="The Defender alert worker: collect, triage, build, record, draft in Outlook" width="1920" height="979" loading="lazy" style="width:100%;height:auto"></div>
 <div class="stack"><span class="tag">Example: security</span><h3 class="h">Microsoft Security Operations</h3>
 <p class="muted">Security workers on one board. They grade Microsoft 365 and Entra ID controls, collect evidence for ISO 27001 and SOC 2, triage exploited vulnerabilities, write detection rules and send a plain-English briefing.</p>
 <ul class="checks"><li>Every finding shows where it came from and how it was checked</li><li>Containment steps are proposals until an analyst approves</li></ul>
