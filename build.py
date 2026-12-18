@@ -549,7 +549,7 @@ def how():
 <div class="card rv d2"><div class="ico">{icon('hand')}</div><h3>Approval gates</h3><p>Any step can wait for a person. Only a person can approve. The run pauses, keeps its place and continues on approval.</p></div>
 <div class="card rv"><div class="ico">{icon('lock')}</div><h3>Its own identity</h3><p>Each worker uses its own credentials, injected for one run only and encrypted at rest.</p></div>
 <div class="card rv d1"><div class="ico">{icon('eye')}</div><h3>Everything recorded</h3><p>Logs, reports, artefacts and cost for every run, kept with the run and visible in the worker's portal.</p></div>
-<div class="card rv d2"><div class="ico">{icon('server')}</div><h3>Runs where you need it</h3><p>In our cloud, in your own cloud subscription or on your own server, with Claude or a private open-source model.</p></div>
+<div class="card rv d2"><div class="ico">{icon('server')}</div><h3>Runs where you need it</h3><p>In our cloud, in your own cloud subscription or on your own server, with Claude or a private AI model.</p></div>
 </div></div></section>
 <section class="bg-soft"><div class="wrap"><div class="sec-head"><div class="stack"><span class="eyebrow">Architecture</span><h2>How data flows through a worker.</h2>
 <p class="lead">A trigger starts a run. The control plane freezes the flow, its prompts and its identity into the run; an execution worker carries out every step and reports each result back.</p></div></div>
@@ -572,7 +572,7 @@ def trust():
 <div class="card rv d1"><div class="ico">{icon('lock')}</div><h3>Least privilege</h3><p>Each worker has its own account in each system, with only the permissions its job needs. Read-only wherever the job allows it.</p></div>
 <div class="card rv"><div class="ico">{icon('eye')}</div><h3>A full audit trail</h3><p>Every run records its inputs, the steps it took, the decisions it made, who approved them and what changed.</p></div>
 <div class="card rv d1"><div class="ico">{icon('shield')}</div><h3>Your data is not training data</h3><p>Customer content is used only to do the job. It is never used to train AI models.</p></div>
-<div class="card rv"><div class="ico">{icon('server')}</div><h3>Choose where it runs</h3><p>Our cloud, your own cloud subscription or your own server. For sensitive data, workers can use a private open-source model on your hardware.</p></div>
+<div class="card rv"><div class="ico">{icon('server')}</div><h3>Choose where it runs</h3><p>Our cloud, your own cloud subscription or your own server. For sensitive data, workers can use a private AI model on your hardware.</p></div>
 <div class="card rv d1"><div class="ico">{icon('check')}</div><h3>We use our own workers on ourselves</h3><p>Our Compliance Evidence and security workers run on Temy's own infrastructure, so we find our own gaps first.</p></div>
 </div></div></section>
 <section class="bg-soft tight"><div class="wrap center"><h2>Have a security questionnaire?</h2><p class="lead" style="margin:14px auto 24px">Send it over. We answer them for every pilot.</p><a class="btn red" href="mailto:{HELLO}?subject=Security%20questionnaire">{HELLO}</a></div></section>
