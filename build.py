@@ -638,7 +638,7 @@ def doc(path, title, inner, desc):
     write(path, f"{title} | Temy Digital Workers", desc, f'<div class="wrap"><article class="doc">{inner}</article></div>')
 
 
-PRIVACY = f"""<h1>Privacy policy</h1><p class="muted">Last updated: 2 December 2026</p>
+PRIVACY = f"""<h1>Privacy policy</h1><p class="muted">Last updated: 18 December 2026</p>
 <h2>1. Who we are</h2><p>Temy Digital Workers is a trading name of {LEGAL} ("we", "us"), a limited liability partnership registered in England and Wales (OC404423), registered office {OFFICE}. We are the controller of the personal data described in this policy. Contact: <a href="mailto:{HELLO}">{HELLO}</a>.</p>
 <h2>2. Data we collect</h2><ul>
 <li><b>Contact and account data:</b> name, business email, company, job title and phone number that you give us when you contact us, sign up or buy a subscription (including through Microsoft Marketplace or a reseller).</li>
@@ -649,24 +649,46 @@ PRIVACY = f"""<h1>Privacy policy</h1><p class="muted">Last updated: 2 December 2
 <li><b>Technical data:</b> logs of sign-ins and worker runs needed to operate, secure and support the service.</li></ul>
 <h2>3. Why we use it and our legal basis</h2><ul><li>To provide the service and support (performance of a contract).</li><li>To bill and keep accounting records (legal obligation).</li><li>To keep the service secure and reliable (legitimate interests).</li><li>To answer people who sign in or contact us, arrange meetings and decide on access (legitimate interests, or steps before a contract).</li><li>To reply to enquiries and, where you agree, send product news (legitimate interests or consent; you can opt out at any time).</li></ul>
 <p>We do not sell personal data and we do not use customer content to train AI models.</p>
-<h2>4. Who we share it with</h2><p>Hosting and infrastructure providers, AI model providers acting as our processors, Microsoft or the reseller through which you bought the service, and professional advisers, each under appropriate contracts. We disclose data to authorities only where the law requires it.</p>
-<h2>5. International transfers</h2><p>Where data is transferred outside the UK or EEA, we use adequacy decisions or standard contractual clauses, including the UK International Data Transfer Addendum.</p>
-<h2>6. How long we keep it</h2><p>Account and billing data for as long as the subscription runs and then as long as tax and accounting law requires (normally six years). Customer content and run logs for the period set in the customer's contract, after which they are deleted. Details of leads for 24 months after our last contact, or until you ask us to delete them if that is sooner. A short record of who was given access is kept for security.</p>
-<h2>7. Your rights</h2><p>You may ask for access, correction, deletion, restriction or portability of your personal data, and object to processing based on legitimate interests. Email <a href="mailto:{HELLO}">{HELLO}</a>. You can also complain to the UK Information Commissioner's Office (ico.org.uk).</p>
-<h2>8. Cookies</h2><p>This website sets no cookies and uses no tracking or advertising scripts. Fonts are loaded from Google Fonts. The service itself uses only the cookies needed to keep you signed in. If you sign in before you have access, one cookie keeps the preview open for up to 7 days.</p>
-<h2>9. Changes</h2><p>We will post any changes on this page and update the date above.</p>"""
+<h2>4. Who we share it with</h2><p>These services process data for us (our sub-processors), each under a contract:</p><ul>
+<li><b>Anthropic:</b> AI models that read and write text for the digital workers.</li>
+<li><b>DigitalOcean:</b> hosting of our application, database and website.</li>
+<li><b>Microsoft Azure:</b> hosting of worker servers for some clients.</li>
+<li><b>Cloudflare:</b> network and protection of our web traffic.</li>
+<li><b>Microsoft and Google:</b> sign-in, when you choose to sign in with them.</li>
+<li><b>Microsoft Marketplace or the reseller</b> you bought through: orders, subscriptions and billing.</li></ul>
+<p>We also share data with professional advisers when needed. We disclose data to authorities only where the law requires it.</p>
+<h2>5. Where data is stored</h2><p>Our application, database and website run on DigitalOcean in Frankfurt, Germany (region fra1). Worker servers that we run on Microsoft Azure are in Spain Central. Some worker servers are our own servers. The customer's contract says which servers its workers use.</p>
+<h2>6. Data processing agreement</h2><p>We offer a data processing agreement (DPA) on request. Email <a href="mailto:{HELLO}">{HELLO}</a>.</p>
+<h2>7. International transfers</h2><p>Where data is transferred outside the UK or EEA, we use adequacy decisions or standard contractual clauses, including the UK International Data Transfer Addendum.</p>
+<h2>8. How long we keep it</h2><p>Account and billing data for as long as the subscription runs and then as long as tax and accounting law requires (normally six years). Customer content and run logs for the period set in the customer's contract, after which they are deleted. Details of leads for 24 months after our last contact, or until you ask us to delete them if that is sooner. A short record of who was given access is kept for security.</p>
+<h2>9. Your rights</h2><p>You may ask for access, correction, deletion, restriction or portability of your personal data, and object to processing based on legitimate interests. Email <a href="mailto:{HELLO}">{HELLO}</a>. You can also complain to the UK Information Commissioner's Office (ico.org.uk).</p>
+<h2>10. Cookies</h2><p>This website sets no cookies and uses no tracking or advertising scripts. Fonts are loaded from Google Fonts. The service itself uses only the cookies needed to keep you signed in. If you sign in before you have access, one cookie keeps the preview open for up to 7 days.</p>
+<h2>11. Changes</h2><p>We will post any changes on this page and update the date above.</p>"""
 
-TERMS = f"""<h1>Terms of service</h1><p class="muted">Last updated: 24 November 2026</p>
+TERMS = f"""<h1>Terms of service</h1><p class="muted">Last updated: 18 December 2026</p>
 <h2>1. Who you contract with</h2><p>These terms are between you (the customer) and {LEGAL}, trading as Temy Digital Workers, registered in England and Wales (OC404423), {OFFICE} ("we"). If you buy through Microsoft Marketplace or a reseller, the commercial terms of that channel also apply; if they conflict with these terms on price, billing or payment, the channel's terms win.</p>
 <h2>2. The service</h2><p>We provide software-based digital workers that perform tasks in systems you connect. You decide which systems a worker may access. Actions that change records or send messages are submitted for approval by your staff unless you configure otherwise.</p>
 <h2>3. Your responsibilities</h2><ul><li>You have the right to connect the systems and data you give the workers access to.</li><li>You review and approve the worker's proposed actions; final business decisions remain yours.</li><li>You keep your sign-in details secure and do not use the service unlawfully.</li></ul>
 <h2>4. Fees</h2><p>Fees are as shown in your plan or offer. Usage-based charges are measured by the service and reported to the billing channel. Fees exclude taxes unless stated.</p>
-<h2>5. Data</h2><p>You own your content. We process it only to provide the service, as described in our <a href="/privacy.html">privacy policy</a> and any data processing agreement between us. We do not use your content to train AI models.</p>
-<h2>6. Availability and support</h2><p>We aim to keep the service available and to respond to support requests within one working day (see <a href="/support.html">Support</a>). Planned maintenance is announced in advance where practical.</p>
-<h2>7. Warranties and liability</h2><p>The service is provided with reasonable skill and care. AI output can contain errors, which is why approval steps exist. To the extent permitted by law, our total liability in any 12 months is limited to the fees you paid in that period, and we are not liable for indirect or consequential loss. Nothing limits liability that cannot be limited by law.</p>
-<h2>8. Term and termination</h2><p>Subscriptions renew for the billing term unless cancelled through the channel you bought from. Either party may terminate for material breach not fixed within 30 days of notice. On termination we delete your content after 30 days unless you ask us to return it first.</p>
-<h2>9. Law</h2><p>These terms are governed by the laws of England and Wales, and the courts of England and Wales have exclusive jurisdiction.</p>
-<h2>10. Contact</h2><p><a href="mailto:{HELLO}">{HELLO}</a></p>"""
+<h2>5. Back office</h2><ul>
+<li>You pay a monthly fee that includes a number of tasks.</li>
+<li>Tasks above that number are charged at a price per task, up to a monthly limit set in your order. We do not go above that limit.</li>
+<li>The one-time setup and hourly work (engineering and maintenance) are charged only after you approve a written quote, and never above that quote.</li>
+<li>AI usage is included in the price.</li></ul>
+<h2>6. Software development</h2><ul>
+<li>Plans are priced by the number of flows that run in parallel.</li>
+<li>Terms of 3 or 6 months, or another term we agree, are set in a private offer before we activate the subscription. The term is paid in advance.</li>
+<li>You can add flows at any time. You can reduce flows only at the end of the term.</li>
+<li>Basic support covers fixing what breaks in our system. It does not cover bugs in your own code, outages of third-party services, or new flows.</li>
+<li>The setup level is agreed after the discovery call. Setup is billed once you accept it.</li>
+<li>AI model usage is paid on your own Anthropic account (your API key). It is not part of the plan price.</li>
+<li>Architect plans are monthly, with no long contract. On the Hands-on plan, we agree each complex task with you before work starts.</li></ul>
+<h2>7. Data</h2><p>You own your content. We process it only to provide the service, as described in our <a href="/privacy.html">privacy policy</a> and any data processing agreement between us. A data processing agreement (DPA) is available on request at <a href="mailto:{HELLO}">{HELLO}</a>. We do not use your content to train AI models.</p>
+<h2>8. Availability and support</h2><p>We aim to keep the service available and to respond to support requests within one working day (see <a href="/support.html">Support</a>). Planned maintenance is announced in advance where practical.</p>
+<h2>9. Warranties and liability</h2><p>The service is provided with reasonable skill and care. AI output can contain errors, which is why approval steps exist. To the extent permitted by law, our total liability in any 12 months is limited to the fees you paid in that period, and we are not liable for indirect or consequential loss. Nothing limits liability that cannot be limited by law.</p>
+<h2>10. Term and termination</h2><p>Subscriptions renew for the billing term unless cancelled through the channel you bought from. Either party may terminate for material breach not fixed within 30 days of notice. On termination we delete your content after 30 days unless you ask us to return it first.</p>
+<h2>11. Law</h2><p>These terms are governed by the laws of England and Wales, and the courts of England and Wales have exclusive jurisdiction.</p>
+<h2>12. Contact</h2><p><a href="mailto:{HELLO}">{HELLO}</a></p>"""
 
 SUPPORT = f"""<h1>Support</h1><p>Email <a href="mailto:{SUPPORT}">{SUPPORT}</a> with your company name, the worker concerned and, if you have it, the run ID shown in the worker's portal.</p>
 <h2>Response times</h2><ul><li>First response within one working day (Monday to Friday, 09:00 to 18:00 UK time).</li><li>A worker that has stopped for all users is handled first.</li></ul>
