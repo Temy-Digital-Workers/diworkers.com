@@ -24,8 +24,10 @@ import logging
 import os
 import secrets
 import sqlite3
+import re
 import time
 from contextlib import closing
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import unquote
 
@@ -448,6 +450,47 @@ def verify_webhook_jwt(auth_header: str | None) -> dict:
     return claims
 
 
+# ---------------------------------------------------------------- plan change rules
+# Software development plans (offer temy-dev-workers) are priced by flows in parallel and paid for a
+# term in advance. More flows: any time. Fewer flows: only at the end of the term.
+DEV_OFFER = "temy-dev-workers"
+_FLOWS_PLAN = re.compile(r"^flows-(\d+)$")
+
+
+def _term_end(sub: dict) -> date | None:
+    raw = ((sub.get("term") or {}).get("endDate") or "").strip()
+    if not raw:
+        return None
+    try:
+        return datetime.fromisoformat(raw.replace("Z", "+00:00")).date()
+    except ValueError:
+        try:
+            return date.fromisoformat(raw[:10])
+        except ValueError:
+            return None
+
+
+def change_plan_decision(offer_id, from_plan, to_plan, term_end: date | None, today: date) -> tuple[str, str]:
+    """Answer for an InProgress ChangePlan: ("Success" | "Failure", why).
+
+    Only flows-N -> flows-M with M < N on the dev offer can fail, and only before the last day of the
+    term. Microsoft gives term.endDate as the last day of the term (some APIs give the day after),
+    so a decrease is allowed from the day before endDate on. Unknown term end -> Failure."""
+    if offer_id != DEV_OFFER:
+        return "Success", "other offer"
+    a, b = _FLOWS_PLAN.match(from_plan or ""), _FLOWS_PLAN.match(to_plan or "")
+    if not (a and b):
+        return "Success", "not a flows-to-flows change"
+    n, m = int(a.group(1)), int(b.group(1))
+    if m >= n:
+        return "Success", f"flows {n} -> {m} is not a decrease"
+    if term_end is None:
+        return "Failure", f"flows {n} -> {m} is a decrease and the term end is unknown"
+    if today >= term_end - timedelta(days=1):
+        return "Success", f"flows {n} -> {m} at the end of the term ({term_end})"
+    return "Failure", f"flows {n} -> {m} is a decrease before the term ends ({term_end})"
+
+
 def _subscription_exists(sub_id: str) -> bool:
     try:
         get_subscription(sub_id)
@@ -500,8 +543,20 @@ async def webhook(request: Request):
             return {"ok": True, "duplicate": True}  # Microsoft retries; we answer idempotently
     # Plan and quantity changes started in the Azure portal wait for our answer (PATCH the operation).
     if status == "InProgress" and action in ("ChangePlan", "ChangeQuantity", "Reinstate"):
-        code = patch_operation(sub_id, op_id, "Success")
-        result = f"patched Success ({code})"
+        answer = "Success"
+        if action == "ChangePlan":
+            try:
+                current = get_subscription(sub_id)
+            except httpx.HTTPStatusError:
+                current = {}
+            offer = current.get("offerId") or body.get("offerId")
+            if offer == DEV_OFFER:
+                answer, why = change_plan_decision(offer, current.get("planId"), body.get("planId"),
+                                                   _term_end(current), datetime.now(timezone.utc).date())
+                log.info("ChangePlan %s sub=%s %s -> %s: %s (%s)", offer, sub_id, current.get("planId"),
+                         body.get("planId"), answer, why)
+        code = patch_operation(sub_id, op_id, answer)
+        result = f"patched {answer} ({code})"
     try:
         upsert_subscription({"id": sub_id, "subscription": get_subscription(sub_id)})
     except httpx.HTTPStatusError:

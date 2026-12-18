@@ -4,6 +4,7 @@ Run with the local test stack up (scratchpad mp-test compose: app on :18711, emu
     python e2e_emulator.py
 Covers: purchase token -> landing (resolve) -> Activate -> ChangePlan webhook -> ChangeQuantity is
 rejected for a flat plan -> Unsubscribe webhook, and checks what the app stored.
+Then the dev offer (temy-dev-workers): a mid-term flows-5 -> flows-2 is refused, flows-5 -> flows-10 goes through.
 """
 import base64
 import json
@@ -117,5 +118,49 @@ row = app_rows(f"select status from subscription where id='{sid}'")
 check("app marks the subscription Unsubscribed", row and row[0]["status"] == "Unsubscribed", row)
 
 print("\nevents:", json.dumps(app_rows(f"select action,status,result from webhook_event where subscription_id='{sid}'")))
+
+# ---- Software development offer: fewer flows only at the end of the term.
+DEV = "temy-dev-workers"
+plan = lambda pid: {"planId": pid, "displayName": pid, "isPrivate": False, "description": pid, "hasFreeTrials": False,
+                    "isPricePerSeat": False, "isStopSell": False, "market": "GB",
+                    "planComponents": {"recurrentBillingTerms": [{"currency": "GBP", "price": 1, "termUnit": "P1M",
+                                       "termDescription": "1 Month"}], "meteringDimensions": []}}
+r = httpx.post(f"{EMU}/api/util/offers", json={"offerId": DEV, "displayName": "Dev workers", "publisher": "Temy",
+               "persist": False, "plans": {p: plan(p) for p in ("flows-1", "flows-2", "flows-5", "flows-10")}})
+check("emulator accepts the dev offer", r.status_code < 300, f"{r.status_code} {r.text[:120]}")
+sid = str(uuid.uuid4())
+dev_purchase = {**purchase, "id": sid, "subscriptionId": sid, "offerId": DEV, "planId": "flows-5", "name": "Dev for Contoso"}
+with httpx.Client(base_url=APP, follow_redirects=False, timeout=30) as c:
+    r = c.get("/marketplace/landing", params={"token": base64.b64encode(json.dumps(dev_purchase).encode()).decode()})
+    csrf = re.search(r'name="csrf" value="([^"]+)"', r.text)
+    r = c.post("/marketplace/activate", data={"csrf": csrf.group(1) if csrf else ""})
+    check("dev subscription activates", r.status_code == 200 and "subscription is active" in r.text, r.status_code)
+check("dev subscription Subscribed with a term end", wait_status(sid, "saasSubscriptionStatus", "Subscribed") == "Subscribed"
+      and (emu_sub(sid).get("term") or {}).get("endDate"), emu_sub(sid).get("term"))
+
+
+def wait_result(action, want, secs=30):
+    ev = []
+    for _ in range(secs):
+        ev = app_rows(f"select action,status,result from webhook_event where subscription_id='{sid}' and action='{action}'")
+        if any(want in (e["result"] or "") for e in ev):
+            return ev
+        time.sleep(1)
+    return ev
+
+
+r = customer("update", "patch", json={"planId": "flows-2"})
+check("customer asks flows-5 -> flows-2 mid-term", r.status_code < 300, f"{r.status_code} {r.text[:120]}")
+ev = wait_result("ChangePlan", "patched Failure")
+check("decrease mid-term is patched Failure", any("patched Failure" in (e["result"] or "") for e in ev), ev)
+time.sleep(6)
+check("plan stays flows-5", emu_sub(sid).get("planId") == "flows-5", emu_sub(sid).get("planId"))
+
+r = customer("update", "patch", json={"planId": "flows-10"})
+check("customer asks flows-5 -> flows-10", r.status_code < 300, f"{r.status_code} {r.text[:120]}")
+check("increase becomes flows-10", wait_status(sid, "planId", "flows-10") == "flows-10", emu_sub(sid).get("planId"))
+ev = app_rows(f"select action,status,result from webhook_event where subscription_id='{sid}'")
+check("increase is patched Success", any("patched Success" in (e["result"] or "") for e in ev), ev)
+print("\ndev events:", json.dumps(ev))
 print(f"\n{'ALL PASSED' if not fails else str(len(fails)) + ' FAILED: ' + ', '.join(fails)}")
 sys.exit(1 if fails else 0)
