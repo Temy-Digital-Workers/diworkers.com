@@ -38,8 +38,23 @@ def icon(name, size=24):
 
 ARROW = icon("arrow", 16)
 
-NAV = [("/workers.html", "Examples"), ("/how-it-works.html", "How it works"), ("/pricing.html", "Pricing"), ("/trust.html", "Security"),
-       ("/partners.html", "Partners"), ("/about.html", "About")]
+NAV = [("/workers.html", "Back office"), ("/software-development.html", "Software development"), ("/how-it-works.html", "How it works"),
+       ("/pricing.html", "Pricing"), ("/trust.html", "Security"), ("/partners.html", "Partners"), ("/about.html", "About")]
+BO = "Temy Digital Workers for Back Office"
+DEV = "Temy Digital Workers for Software Development"
+SETUP_LINE = ("Setup and any extra work are agreed with you before we start and priced in your Microsoft private offer. "
+              "Nothing is sold outside Microsoft Marketplace.")
+BUY_LINE = ("Buy a plan on Microsoft Marketplace, or accept a private offer from us. We activate it after a call and your "
+            "Microsoft 365 administrator's approval; nothing is charged before.")
+DEV_BUY_LINE = "A purchase of a public plan is activated only after we agree the term with you; nothing is charged before."
+DEV_AI_LINE = "Flows run on Claude (Anthropic). AI tokens are paid on your own Anthropic account (an API key), on top of the plan."
+HOSTING_LINE = "Your workers run on Microsoft Azure, on servers we set up and look after."
+DATA_PROVIDER = "a contact-data provider you choose (your own account)"
+BO_PLANS = [("Starter", "$345", 1, (100, 30, 7), "$3,450"), ("Standard", "$655", 2, (400, 130, 40), "$6,550"),
+            ("Pro", "$1,320", 4, (900, 300, 90), "$13,200")]
+TASK_PRICES = [("Micro", "$0.20"), ("Simple", "$0.87"), ("Medium", "$1.35"), ("Complex", "$3.35"), ("Large", "$6.70"),
+               ("Extra-large", "$15")]
+DEV_PLANS = [(1, "$600", "$340"), (2, "$940", "$260"), (3, "$1,200", "$230"), (5, "$1,600", "$230"), (10, "$2,270", "$230")]
 
 
 def layout(path, title, desc, body, active=""):
@@ -61,7 +76,7 @@ def layout(path, title, desc, body, active=""):
 <link rel="apple-touch-icon" href="/assets/img/favicon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Vadodara:wght@400;500;600&family=Montserrat:wght@600;700&display=swap">
-<link rel="stylesheet" href="/assets/css/site.css?v=5">
+<link rel="stylesheet" href="/assets/css/site.css?v=6">
 </head>
 <body>
 <header class="hdr"><div class="wrap"><div class="pill">
@@ -76,10 +91,10 @@ def layout(path, title, desc, body, active=""):
 <footer><div class="wrap">
 <div class="cols">
 <div><a class="brand" href="/"><img src="/assets/img/temy-logo.svg" alt="Temy" width="81" height="24"><span class="sub">Digital<br>Workers</span></a>
-<p style="margin-top:18px;max-width:340px">AI agents that do back-office jobs in Microsoft 365, with a person approving what matters.</p>
-<a href="mailto:{HELLO}" style="margin-top:14px">{HELLO}</a></div>
-<div><h4>Example workers</h4>{"".join(f'<a href="/workers/{w["slug"]}.html">{w["name"]}</a>' for w in WORKERS)}</div>
-<div><h4>Product</h4><a href="/how-it-works.html">How it works</a><a href="/pricing.html">Pricing</a><a href="/custom.html">Custom build</a><a href="/trust.html">Security and data</a><a href="/partners.html">For IT partners</a><a href="{APP}">Sign in</a></div>
+<p style="margin-top:18px;max-width:340px">Ready digital workers for back-office jobs in Microsoft 365 and for software development, set up for you, with a person approving what matters.</p>
+<a href="mailto:{SUPPORT}" style="margin-top:14px">{SUPPORT}</a></div>
+<div><h4>Back office workers</h4>{"".join(f'<a href="/workers/{w["slug"]}.html">{w["name"]}</a>' for w in WORKERS)}</div>
+<div><h4>Product</h4><a href="/software-development.html">Software development</a><a href="/how-it-works.html">How it works</a><a href="/pricing.html">Pricing</a><a href="/custom.html">Setup and extra work</a><a href="/trust.html">Security and data</a><a href="/partners.html">For IT partners</a><a href="{APP}">Sign in</a></div>
 <div><h4>Company</h4><a href="/about.html">About</a><a href="/contact.html">Contact us</a><a href="/support.html">Support</a><a href="/privacy.html">Privacy policy</a><a href="/terms.html">Terms of service</a></div>
 </div>
 <div class="legal">{FOOT_LEGAL}<br>&copy; 2026 {LEGAL}. All rights reserved. Product names and logos of other companies belong to their owners and are shown only to name the systems our workers connect to.</div>
@@ -105,7 +120,7 @@ def chips(names):
 
 
 LOGO_NAMES = {"quickbooks": "QuickBooks Online", "google-chat": "Google Chat", "gmail": "Gmail", "halo": "HaloPSA",
-              "hudu": "Hudu", "hubspot": "HubSpot", "apollo": "Apollo.io", "snovio": "Snov.io", "jira": "Jira",
+              "hudu": "Hudu", "hubspot": "HubSpot", "jira": "Jira",
               "github": "GitHub", "digitalocean": "DigitalOcean", "serpapi": "SerpAPI", "google-sheets": "Google Sheets",
               "business-central": "Dynamics 365 Business Central", "outlook": "Outlook", "microsoft-365": "Microsoft 365",
               "dynamics-365": "Dynamics 365 Sales", "entra": "Microsoft Entra ID", "defender": "Microsoft Defender",
@@ -186,7 +201,7 @@ WORKERS = [
         case="We built a realistic IT-provider dataset of 100 fictional clients in HaloPSA and Hudu, with problems planted in it (expiring warranties, failed backups, licence gaps). Client Briefs runs on a schedule, refreshes a client when its data changes, and publishes five briefs per client with links straight back to the ticket or the Hudu record. Passwords stored in the documentation platform are read only as names and dates, never as values.",
         media=None, video="flow-client-briefs", systems=["halo", "hudu"], next_note="",
         faq=[("Does it change anything in HaloPSA or Hudu?", "No. It only reads. Briefs are published to the worker's own portal."),
-             ("Can we use it with another PSA?", "The flow is built from connectors; another PSA or documentation tool means swapping two steps, not rebuilding the worker.")],
+             ("Can we use it with another PSA?", "The worker reads HaloPSA and Hudu today. Ask us about another PSA or documentation tool; it is agreed with you before we start and priced in your Microsoft private offer.")],
     ),
     dict(
         slug="security-operations", name="Security Operations", icon="shield", family="Security",
@@ -236,7 +251,7 @@ WORKERS = [
     ),
     dict(
         slug="sales-assistant", name="Sales Assistant", icon="sales", family="Sales",
-        logos=["dynamics-365", "hubspot", "apollo"],
+        logos=["dynamics-365", "hubspot", "outlook"],
         card="Enriches and scores new leads in Dynamics 365 Sales or HubSpot, explains each score on the record and drafts the first email in Outlook.",
         h1='Every new lead, <em class="r">researched before you call</em>.',
         lead="The Sales Assistant takes new leads from your CRM, finds verified company and contact data, and writes it back to the record, so sales starts from facts instead of a bare email address.",
@@ -244,17 +259,17 @@ WORKERS = [
         problem="Leads arrive as a name and an email. Someone has to look up the company, the role and a verified address before anyone can call, and that research is where good leads go cold.",
         steps=[
             ("Picks up new leads", "Takes a small batch of open leads from Dynamics 365 Sales or HubSpot that have not been enriched yet.", "script"),
-            ("Researches the person and company", "Looks them up in Apollo.io and Snov.io and compares the answers.", "script"),
-            ("Verifies the email", "Keeps only addresses the providers can verify.", "script"),
+            ("Researches the person and company", "Looks them up with " + DATA_PROVIDER + ".", "script"),
+            ("Verifies the email", "Keeps only addresses the provider can verify.", "script"),
             ("Checks and scores", "Matches each lead against existing contacts and accounts, then scores it with its reasons.", "ai"),
             ("Writes back safely", "Adds a note to the CRM record and drafts the first email in Outlook. It never overwrites what your team typed or sends anything itself.", "script"),
         ],
         case_title="Case: Dynamics 365 Sales, and our own HubSpot",
-        case="We ran the Sales Assistant on a Dynamics 365 Sales trial with 10 open leads. It enriched all 10 with Apollo.io and Snov.io and checked each against existing contacts and accounts (1 was already a contact, 5 worked at known accounts). It scored and explained every lead (5 worth a short email, 5 not worth outreach now), added the reasoning as a note on each lead without changing any field, and left 5 first-touch emails as Outlook drafts for a salesperson to send. On Temy's own HubSpot portal it runs every hour in small batches and writes its results to separate fields.",
-        media=None, video=None, systems=["dynamics-365", "hubspot", "outlook", "apollo", "snovio"],
+        case="We ran the Sales Assistant on a Dynamics 365 Sales trial with 10 open leads. It enriched all 10 through a contact-data provider and checked each against existing contacts and accounts (1 was already a contact, 5 worked at known accounts). It scored and explained every lead (5 worth a short email, 5 not worth outreach now), added the reasoning as a note on each lead without changing any field, and left 5 first-touch emails as Outlook drafts for a salesperson to send. On Temy's own HubSpot portal it runs every hour in small batches and writes its results to separate fields.",
+        media=None, video=None, systems=["dynamics-365", "hubspot", "outlook"],
         next_note="Runs on Dynamics 365 Sales and HubSpot today.",
         faq=[("Will it email leads on its own?", "No. It researches and records. Outreach stays with your team."),
-             ("Can it work with our data provider?", "Yes, providers are connectors. Apollo.io and Snov.io are the ones in use today.")],
+             ("Which contact-data provider does it use?", "It uses " + DATA_PROVIDER + ". Paid contact-data credits are bought on that account, not on our plan.")],
     ),
     dict(
         slug="research-monitor", name="Research and Monitoring", icon="radar", family="Research",
@@ -306,18 +321,16 @@ def flows_block(dark=True, heading=True):
 # ------------------------------------------------------------------ media
 VIDEOS = {
     "digital-workers-60s": "Temy Digital Workers overview",
-    "build-by-describing": "Build a digital worker by describing it",
-    "example-ap-clerk": "Example: AP Clerk for Business Central",
+    "example-ap-clerk": "AP Clerk for Business Central",
 }
 
 SHOTS = [
-    ("describe-the-job", "Describe the job in plain words. The agent builds and tests the worker."),
     ("a-person-approves", "A person approves what matters. The worker cannot approve for itself."),
     ("every-run-on-the-record", "Every run is on the record: each step, its result and its cost."),
-    ("example-ap-clerk", "Example: AP Clerk takes supplier invoices from Outlook to Business Central."),
-    ("ap-clerk-invoice-checks", "Example: fields extracted and checked before anything is entered."),
-    ("ap-clerk-flow", "Example: the AP Clerk flow. Outlook, AI check, hub, Business Central."),
-    ("defender-triage-flow", "Example: Microsoft Defender alerts triaged by AI, drafts in Outlook."),
+    ("example-ap-clerk", "AP Clerk takes supplier invoices from Outlook to Business Central."),
+    ("ap-clerk-invoice-checks", "AP Clerk: fields extracted and checked before anything is entered."),
+    ("ap-clerk-flow", "The AP Clerk flow. Outlook, AI check, hub, Business Central."),
+    ("defender-triage-flow", "Microsoft Defender alerts triaged by AI, drafts in Outlook."),
 ]
 
 
@@ -335,52 +348,176 @@ def gallery():
 
 
 # ------------------------------------------------------------------ pricing
-# Contact us only (Andrew, 2026-12-02): no free plan, no plans, no amounts. The old plan tables are in git history (363a911).
-CUSTOM = [
-    ("jump-start", "Jump start", "flow", "We build your first worker with you on your systems in one week, and run its first real batch together."),
-    ("custom-worker", "Custom worker", "hand", "A worker built to your process: your rules and approval steps, tested on your data, with go-live and handover."),
-    ("new-connector", "New connector", "plug", "We connect a system we don't support yet: an ERP, a PSA or a line-of-business API."),
-    ("care-plan", "Care plan", "eye", "We watch every run, fix and adjust your workers when your process changes, and review them with you each month."),
-    ("change-hours", "Change hours", "clock", "A prepaid block of 10 hours for changes and new steps."),
+# 2026-12-21 (Andrew): the site agrees with the two Microsoft Marketplace listings. Plan and per-task prices are public;
+# setup and extra work have NO public price (Microsoft policy 100.4) - they are priced in the Microsoft private offer.
+SETUP = [
+    ("setup", "Setup", "flow", "We connect your systems with you, your Microsoft 365 administrator approves the connection, and we run the first real work together."),
+    ("new-connector", "A system we do not connect to yet", "plug", "An ERP, a PSA or a line-of-business API your worker needs."),
+    ("changes", "Changes to your process", "hand", "New steps, rules or approval points when the way you work changes."),
+    ("care", "Watching and fixing", "eye", "Included in every plan: we watch every run and fix what fails."),
 ]
 
 
-def custom_cards():
+def setup_cards():
     cards = "".join(f'<div class="card rv d{i % 3}"><div class="ico">{icon(ic)}</div><h3>{n}</h3><p>{d}</p></div>'
-                    for i, (k, n, ic, d) in enumerate(CUSTOM))
-    return cards + (f'<a class="card rv d2" href="/contact.html?topic=custom"><div class="ico">{icon("arrow")}</div><h3>Ask for a custom build</h3>'
+                    for i, (k, n, ic, d) in enumerate(SETUP))
+    return cards + (f'<a class="card rv d1" href="/contact.html?topic=setup"><div class="ico">{icon("arrow")}</div><h3>Ask us</h3>'
                     f'<p>Tell us the job and the systems. We reply within one working day.</p><span class="more">Contact us {ARROW}</span></a>')
 
 
+def bo_plan_cards():
+    out = []
+    for i, (name, price, workers, (s, m, c), year) in enumerate(BO_PLANS):
+        hot = " hot" if name == "Standard" else ""
+        out.append(f"""<div class="card plan{hot} rv d{i}"><span class="tag">{name}</span><div class="price">{price}<small>a month, or {year} a year</small></div>
+<ul class="checks"><li>{workers} digital worker{'s' if workers > 1 else ''}</li><li>{s} simple, {m} medium and {c} complex tasks a month included</li><li>AI, Azure hosting, run watching and fixes included</li></ul>
+<a class="btn ghost" href="/contact.html?topic=price">Contact us to buy {ARROW}</a></div>""")
+    return "".join(out)
+
+
+def task_table():
+    head = "".join(f"<th>{n}</th>" for n, _ in TASK_PRICES)
+    row = "".join(f"<td><b>{p}</b></td>" for _, p in TASK_PRICES)
+    return f'<div class="tscroll"><table class="ptable"><tr>{head}</tr><tr>{row}</tr></table></div>'
+
+
+def dev_table():
+    rows = "".join(f"<tr><td><b>{n} flow{'s' if n > 1 else ''}</b></td><td><b>{p}</b> a month</td><td>{x} a month</td></tr>" for n, p, x in DEV_PLANS)
+    return (f'<div class="tscroll"><table class="ptable"><tr><th>Plan</th><th>Price</th><th>Each extra flow</th></tr>{rows}'
+            f'<tr><td><b>More than 10 flows</b></td><td colspan="2"><a href="/contact.html?topic=software-development">Contact us</a></td></tr></table></div>')
+
+
+BO_NOTES = f"""<ul class="checks">
+<li>Included tasks are shared by value: tasks of any size use them, up to their value at the prices above.</li>
+<li>Tasks above the included ones are charged at the prices above, up to a monthly limit you choose (by default $100, $200 or $400). Tasks above the limit are still finished and not billed.</li>
+<li>One plan can run several of our digital workers. Each further digital worker: $75 for each month in which it finished at least one task. All workers on a plan share its included tasks.</li>
+<li>IT providers can use one plan for their own clients. The first client organisation is included; each further one is $30 for each month in which it had at least one finished task.</li>
+<li>No charge for users, runs or failed attempts. If a worker needs paid outside data (for example contact-data credits), you use your own account with that provider.</li></ul>"""
+
+DEV_NOTES = f"""<ul class="checks">
+<li>All flows in the plan, unlimited users.</li>
+<li>The term is agreed with you in a private offer before we start: at least 3 months, paid in advance; 6 months cost 5% less and 12 months 10% less. Most teams start with 3 flows for 6 months: $1,140 a month.</li>
+<li>Extra flows are agreed with you first and charged after a month in which they ran. Add flows any time; fewer flows when the term ends.</li>
+<li>{DEV_AI_LINE}</li>
+<li>Basic support is in every plan: if something in our system breaks, we fix it.</li></ul>"""
+
+
 def pricing():
-    steps = [("brief", "Tell us the job", "Write a few lines about the job and the systems it uses. We reply within one working day."),
-             ("eye", "We agree what it should do", "What the worker does, where it must stop and ask, and how you will check it."),
-             ("hand", "You get a price before we start", "A written offer for your job, with the setup and the running cost. Nothing starts before you accept it.")]
-    cards = "".join(f'<div class="card rv d{i}"><div class="ico">{icon(ic)}</div><h3>{n}</h3><p>{d}</p></div>' for i, (ic, n, d) in enumerate(steps))
     body = f"""<section class="hero" style="padding-bottom:40px"><div class="wrap"><span class="eyebrow">Pricing</span>
-<h1 style="max-width:900px">A price for <em class="r">your job</em>.</h1>
-<p class="lead">Every job is different, so we agree the price with you first. Tell us what takes your team hours every week. The price includes the Microsoft Azure servers your workers run on.</p>
-<div class="cta"><a class="btn red" href="/contact.html?topic=price">Contact us {ARROW}</a></div></div></section>
-<section style="padding-top:20px"><div class="wrap"><div class="grid g3">{cards}</div></div></section>
-<section class="bg-soft"><div class="wrap"><div class="sec-head"><div class="stack"><span class="eyebrow">What we can do for you</span><h2>Build, connect and look after.</h2></div></div>
-<div class="grid g3">{custom_cards()}</div></div></section>
-<section class="tight"><div class="wrap split" style="align-items:start"><div class="stack"><span class="eyebrow">Questions</span><h2>About pricing.</h2></div><div class="faq">
-<details open><summary>What does the price depend on?</summary><p>The job, the systems it connects to, and how much work goes through it each month.</p></details>
+<h1 style="max-width:960px">Plans on <em class="r">Microsoft Marketplace</em>.</h1>
+<p class="lead">Both offers are bought on Microsoft Marketplace: buy a plan, or accept a private offer from us. {HOSTING_LINE} Hosting is included in every plan.</p>
+<div class="cta"><a class="btn red" href="/contact.html?topic=price">Contact us {ARROW}</a><a class="btn ghost" href="#dev">Software development prices</a></div></div></section>
+<section style="padding-top:20px" id="back-office"><div class="wrap">
+<div class="sec-head"><div class="stack"><span class="eyebrow">Back office</span><h2>{BO}</h2>
+<p class="lead">A monthly fee that includes digital workers and a number of finished tasks, then a set price per task with a monthly limit you choose.</p></div></div>
+<div class="grid g3">{bo_plan_cards()}</div>
+<h3 style="margin:40px 0 16px">Tasks above the included ones, per task</h3>{task_table()}
+<div style="margin-top:28px">{BO_NOTES}</div>
+<p class="muted" style="margin-top:18px">{BUY_LINE} Sign in with your work or personal Microsoft account.</p></div></section>
+<section class="bg-soft" id="dev"><div class="wrap">
+<div class="sec-head"><div class="stack"><span class="eyebrow">Software development</span><h2>{DEV}</h2>
+<p class="lead">You pay for how many flows work in parallel. Each flow takes a ticket and finishes it as a tested pull request.</p></div>
+<a class="btn ghost" href="/software-development.html">What the flows do {ARROW}</a></div>
+{dev_table()}
+<div style="margin-top:28px">{DEV_NOTES}</div>
+<p class="muted" style="margin-top:18px">{DEV_BUY_LINE} Sign in with your work or personal Microsoft account.</p></div></section>
+<section><div class="wrap"><div class="sec-head"><div class="stack"><span class="eyebrow">Setup and extra work</span><h2>Agreed before we start.</h2>
+<p class="lead">{SETUP_LINE}</p></div></div>
+<div class="grid g3">{setup_cards()}</div></div></section>
+<section class="tight bg-soft"><div class="wrap split" style="align-items:start"><div class="stack"><span class="eyebrow">Questions</span><h2>About pricing.</h2></div><div class="faq">
+<details open><summary>Where do I buy?</summary><p>On Microsoft Marketplace. Buy a public plan, or accept a private offer from us. Until our listing link is published here, <a href="/contact.html?topic=price">contact us</a> and we send you the link or a private offer.</p></details>
+<details><summary>When am I charged?</summary><p>Only after we activate the subscription. Back office: after a call and your Microsoft 365 administrator's approval. Software development: after we agree the term with you. Nothing is charged before.</p></details>
+<details><summary>Is AI included?</summary><p>In the back office plans, yes. In the software development plans, AI tokens are paid on your own Anthropic account (an API key), on top of the plan.</p></details>
 <details><summary>Can I try it first?</summary><p>Contact us. We can show you a worker running on sample data and talk about a first small job.</p></details>
-<details><summary>Can I buy through Microsoft or my IT partner?</summary><p>We are preparing our Microsoft Marketplace listing. <a href="/contact.html?topic=price">Contact us</a> about buying through your partner.</p></details>
+<details><summary>Can I buy through my IT partner?</summary><p>IT providers can use one back office plan for their own clients. <a href="/partners.html">Partners</a> and their clients buy through Microsoft Marketplace too.</p></details>
+<details><summary>What about refunds?</summary><p>Refunds follow Microsoft Marketplace rules.</p></details>
 </div></div></section>
 {band()}"""
-    write("/pricing.html", "Pricing | Temy Digital Workers", "Tell us the job and we agree the price with you before we start.", body, "/pricing.html")
+    write("/pricing.html", "Pricing | Temy Digital Workers", "Microsoft Marketplace plans for Temy Digital Workers for Back Office and for Software Development.", body, "/pricing.html")
 
 
 def custom():
-    body = f"""<section class="hero" style="padding-bottom:40px"><div class="wrap"><span class="eyebrow">Custom build</span>
-<h1 style="max-width:900px">We build the worker <em class="r">for you</em>.</h1>
-<p class="lead">Ask us to build a worker, connect a system we don't support yet, or adapt a worker to your process. We send a written offer with a fixed scope and price.</p>
-<div class="cta"><a class="btn red" href="/contact.html?topic=custom">Contact us {ARROW}</a></div></div></section>
-<section style="padding-top:20px"><div class="wrap"><div class="grid g3">{custom_cards()}</div></div></section>
+    body = f"""<section class="hero" style="padding-bottom:40px"><div class="wrap"><span class="eyebrow">Setup and extra work</span>
+<h1 style="max-width:900px">We set up the worker <em class="r">with you</em>.</h1>
+<p class="lead">{SETUP_LINE}</p>
+<div class="cta"><a class="btn red" href="/contact.html?topic=setup">Contact us {ARROW}</a><a class="btn ghost" href="/pricing.html">Plans and prices</a></div></div></section>
+<section style="padding-top:20px"><div class="wrap"><div class="grid g3">{setup_cards()}</div>
+<p class="muted" style="margin-top:28px">For software development, the setup depends on your stack: private packages, browser tests, CI, deploy, mobile apps, on-premises systems, VPN or regulated data, or code for devices (we do not sell hardware).</p></div></section>
 {band()}"""
-    write("/custom.html", "Custom build | Temy Digital Workers", "Have us build, connect and look after custom digital workers for you.", body, "/pricing.html")
+    write("/custom.html", "Setup and extra work | Temy Digital Workers", "Setup and extra work are agreed with you before we start and priced in your Microsoft private offer.", body, "/pricing.html")
+
+
+# ------------------------------------------------------------------ software development
+DEV_STEPS = [
+    ("Takes a ticket", "A free flow takes the next ticket from Jira or our task tracker.", "script"),
+    ("Plans the change", "Reads the ticket and your code and writes a plan.", "ai"),
+    ("Writes the code", "Makes the change on its own branch in your repository.", "ai"),
+    ("Runs your tests", "Builds the code and runs your tests; a failure goes back to the code step.", "script"),
+    ("Reviews its own work", "Review notes are fixed before anyone sees the pull request.", "ai"),
+    ("Opens a pull request", "With a summary, the checks and the review notes.", "script"),
+    ("Merge, if you want it", "A person decides what gets merged. If you want, it merges when everything is green.", "human"),
+    ("Deploys to stage", "Optional: if it is part of your setup, it deploys the change to your stage server.", "script"),
+]
+
+DEV_SHOTS = [
+    ("1-the-board", "The board: a flow on every ticket in progress."),
+    ("2-a-run-step-by-step", "A run, step by step."),
+    ("3-the-pull-request", "The pull request the flow opened: tests passed, review notes fixed."),
+    ("4-review-notes-fixed", "Review notes found by the flow and fixed before the pull request."),
+    ("5-every-run-on-the-record", "Every run is on the record."),
+]
+
+
+def software_development():
+    steps = "".join(f"""<div class="row rv{' gate' if who == 'human' else ''}"><div class="n">{i + 1}</div><div><h3>{t}</h3><p>{d}</p>
+<span class="who {who}">{ {'ai': 'AI agent', 'script': 'Automated step', 'human': 'Person decides'}[who] }</span></div></div>""" for i, (t, d, who) in enumerate(DEV_STEPS))
+    shots = "".join(f"""<a class="shot rv d{i % 3}" href="/assets/img/dev/{f}.png" data-cap="{H.escape(c)}"><img src="/assets/img/dev/{f}.png" alt="{H.escape(c)}" loading="lazy" width="1280" height="720"><span>{c}</span></a>""" for i, (f, c) in enumerate(DEV_SHOTS))
+    body = f"""<section class="hero w-hero"><div class="wrap hero-grid">
+<div><span class="eyebrow">{DEV}</span>
+<h1>Digital workers that <em class="r">take your tickets and finish them</em>.</h1>
+<p class="lead" style="margin-top:20px">Put a ticket on the board. A Temy digital worker plans the change, writes the code, runs your tests, reviews its own work and opens a pull request in your repository. If you want, it merges when everything is green and deploys to your stage server. A person decides what gets merged, and every step of every run is recorded.</p>
+<div class="cta" style="margin-top:28px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn red" href="/contact.html?topic=software-development">Contact us {ARROW}</a><a class="btn ghost" href="/pricing.html#dev">Prices</a></div>
+<div class="facts"><div class="fact"><b>1-10</b><span>flows working in parallel</span></div><div class="fact"><b>$600</b><span>a month for 1 flow</span></div><div class="fact"><b>Every</b><span>step of every run on the record</span></div></div></div>
+<div class="rv"><a class="shot" href="/assets/img/dev/1-the-board.png" data-cap="The board: a flow on every ticket in progress. Sample data."><img src="/assets/img/dev/1-the-board.png" alt="The board: a flow on every ticket in progress (sample data)" width="1280" height="720" style="width:100%;height:auto;border-radius:16px;box-shadow:var(--shadow)"></a>
+<p class="muted small" style="margin-top:10px">Sample data.</p></div>
+</div></section>
+<section id="how" class="bg-soft"><div class="wrap split" style="align-items:start">
+<div class="stack" style="position:sticky;top:110px"><span class="eyebrow">Step by step</span><h2>From ticket to pull request.</h2>
+<p class="lead">Each step is an automated action, an AI agent or a person's decision. You set the limits: reviews, tests and who may merge.</p></div>
+<div class="timeline">{steps}</div></div></section>
+<section><div class="wrap"><div class="grid g3">
+<div class="card rv"><div class="ico">{icon('flow')}</div><h3>Flows in parallel</h3><p>Each flow works on one ticket at a time. With 3 flows, three tickets are in progress at once; the next ticket waits for a free flow.</p></div>
+<div class="card rv d1"><div class="ico">{icon('hand')}</div><h3>A person decides the merge</h3><p>The flow opens the pull request with its tests and review notes. Merging stays with your team, or with your rules if you let it merge when everything is green.</p></div>
+<div class="card rv d2"><div class="ico">{icon('eye')}</div><h3>Every run on the record</h3><p>Each step, its result and its log are kept with the run, so you see what was done and why.</p></div>
+</div></div></section>
+<section class="bg-soft"><div class="wrap"><div class="sec-head"><div class="stack"><span class="eyebrow">Screens</span><h2>See it work.</h2><p class="lead">Product screens with sample data. Click one to enlarge it.</p></div></div>
+<div class="grid g3 shots" data-gallery>{shots}</div></div></section>
+<section><div class="wrap split" style="align-items:start"><div class="stack"><span class="eyebrow">Pricing</span><h2>Priced by flows in parallel.</h2>
+<p class="lead">All flows in the plan, unlimited users. Bought on Microsoft Marketplace.</p>
+<a class="btn ghost" href="/pricing.html#dev">All pricing {ARROW}</a></div>
+<div>{dev_table()}<div style="margin-top:24px">{DEV_NOTES}</div><p class="muted" style="margin-top:14px">{DEV_BUY_LINE}</p></div></div></section>
+<section class="bg-soft"><div class="wrap"><div class="grid g3">
+<div class="card rv"><div class="ico">{icon('brief')}</div><h3>What you need</h3><ul class="checks"><li>Your code in a Git repository</li><li>Tasks in Jira or our task tracker</li><li>Your own Anthropic account (an API key) for the AI tokens</li></ul></div>
+<div class="card rv d1"><div class="ico">{icon('coin')}</div><h3>AI</h3><p>{DEV_AI_LINE}</p></div>
+<div class="card rv d2"><div class="ico">{icon('server')}</div><h3>Where it runs</h3><p>{HOSTING_LINE} Hosting is included.</p></div>
+</div></div></section>
+<section><div class="wrap">
+<div class="sec-head"><div class="stack"><span class="eyebrow">How you start</span><h2>Four steps to your first pull request.</h2></div></div>
+<div class="grid g4 how">
+<div class="card rv"><h3>Contact us</h3><p>We reply within one working day.</p></div>
+<div class="card rv d1"><h3>Discovery call</h3><p>About an hour: your stack, your tools and how you ship. We agree the setup and how many flows to run at once.</p></div>
+<div class="card rv d2"><h3>Onboarding session</h3><p>1-2 hours: we connect your repositories, your task tracker and your Anthropic API key. You get flow templates and a manual from day one.</p></div>
+<div class="card rv d3"><h3>Tickets in, pull requests out</h3><p>You add tickets and the flows take them as they free up. For the first 2-4 weeks we give hands-on support.</p></div>
+</div>
+<p class="muted" style="margin-top:24px">{SETUP_LINE}</p></div></section>
+<section class="tight bg-soft"><div class="wrap split" style="align-items:start"><div class="stack"><span class="eyebrow">Questions</span><h2>What teams ask.</h2></div><div class="faq">
+<details open><summary>Will it merge code on its own?</summary><p>Only if you want it to, and only when everything is green. Otherwise it opens a pull request and a person decides.</p></details>
+<details><summary>Which AI does it use?</summary><p>{DEV_AI_LINE} AI can be wrong, so you set the limits: reviews, tests and who may merge.</p></details>
+<details><summary>Which tools does it work with?</summary><p>Your code in a Git repository and tasks in Jira or our task tracker. Ask us about the rest of your stack on the discovery call.</p></details>
+<details><summary>What does basic support cover?</summary><p>If something in our system breaks, we fix it. It does not cover bugs in your own code, outages of third-party services, or new flows.</p></details>
+</div></div></section>
+{band()}"""
+    write("/software-development.html", f"{DEV}: tickets to tested pull requests", "AI digital workers that turn tickets into tested pull requests. Priced by flows in parallel, bought on Microsoft Marketplace.", body, "/software-development.html")
 
 
 # ------------------------------------------------------------------ home
@@ -394,24 +531,28 @@ def home():
                    for i, w in enumerate(x for x in WORKERS if x["slug"] in ("ar-collections", "sales-assistant", "compliance-evidence")))
     body = f"""
 <section class="hero home-hero"><div class="wrap wide hero-grid">
-<div><span class="eyebrow">AI agents for Microsoft 365</span>
-<h1>Describe a job.<br><em class="r">Get a digital worker that&nbsp;does&nbsp;it.</em></h1>
-<p class="lead">Temy Digital Workers are AI agents that do back-office jobs in Outlook and Business Central. A person approves what matters, and every step is on the record. Your workers run on Microsoft Azure.</p>
-<div class="cta"><a class="btn red big" href="/contact.html">Contact us {ARROW}</a><a class="btn ghost big" href="/workers.html">See examples</a></div>
+<div><span class="eyebrow">Ready digital workers, set up for you</span>
+<h1>Ready digital workers.<br><em class="r">Set up for you, on&nbsp;your&nbsp;systems.</em></h1>
+<p class="lead">Temy Digital Workers are AI agents that finish whole jobs: back-office work in Outlook and Business Central, and tickets in your Git repository. We set them up with you, a person approves what matters, and every step is on the record. {HOSTING_LINE}</p>
+<div class="cta"><a class="btn red big" href="/contact.html">Contact us {ARROW}</a><a class="btn ghost big" href="/workers.html">See the workers</a></div>
 <div class="trust-line"><span>We set it up with you</span><span>Only a person can approve</span></div></div>
 <div class="vid hero-vid">{video("digital-workers-60s", hero=True)}<button type="button" class="vid-btn" data-replay>Watch from the start <b>0:44</b></button></div>
 </div></section>
 
 <section class="tight ms"><div class="wrap center"><p class="muted" style="margin-bottom:18px">Works inside your Microsoft 365 tenant</p><div class="chips">{ms}</div></div></section>
 
-<section class="bg-soft" id="build"><div class="wrap">
-<div class="sec-head"><div class="stack"><span class="eyebrow">Build one in minutes</span>
-<h2>Build a worker <em class="r">by describing it</em>.</h2>
-<p class="lead">Tell the Temy Flow Builder what the job is. It plans the steps, connects your systems, builds and checks each step, and tests the worker on sample data before it touches real work.</p></div>
-<a class="btn red" href="/contact.html">Contact us {ARROW}</a></div>
-<div class="vid rv">{video("build-by-describing")}</div>
-<p class="muted small" style="margin-top:14px">One sentence in, a tested worker out. Sample invoices from fictional suppliers; the drafts in the test run are simulated.</p>
-</div></section>
+<section class="bg-soft" id="offers"><div class="wrap">
+<div class="sec-head"><div class="stack"><span class="eyebrow">Two offers on Microsoft Marketplace</span>
+<h2>Temy Digital Workers <em class="r">for Back Office and for Software Development</em>.</h2>
+<p class="lead">Ready workers that we set up for you. Buy a plan on Microsoft Marketplace, or accept a private offer from us.</p></div></div>
+<div class="grid g2">
+<a class="card rv" href="/workers.html"><div class="ico">{icon('invoice')}</div><span class="tag">From $345 a month</span><h3>{BO}</h3>
+<p>Digital workers that finish back-office jobs inside your Microsoft 365 and Business Central: supplier invoices, payment reminders, security checks and more. A person approves anything that matters before it is posted or sent.</p>
+<span class="more">See the workers {ARROW}</span></a>
+<a class="card rv d1" href="/software-development.html"><div class="ico">{icon('flow')}</div><span class="tag">From $600 a month</span><h3>{DEV}</h3>
+<p>Digital workers that take your tickets and finish them: plan, code, tests, review and a pull request in your repository. Priced by how many flows work in parallel.</p>
+<span class="more">See how it works {ARROW}</span></a>
+</div></div></section>
 
 <section><div class="wrap">
 <div class="sec-head"><div class="stack"><span class="eyebrow">What a digital worker is</span><h2>One job, done end to end. <em class="r">Not a chatbot.</em></h2></div></div>
@@ -423,22 +564,22 @@ def home():
 </div></div></section>
 
 <section class="bg-soft" id="examples"><div class="wrap">
-<div class="sec-head"><div class="stack"><span class="eyebrow">Two examples</span><h2>What people can build.</h2>
-<p class="lead">These two are examples, not the product. Use them as a starting point, or describe a job of your own.</p></div></div>
+<div class="sec-head"><div class="stack"><span class="eyebrow">Ready workers</span><h2>Two of our back-office workers.</h2>
+<p class="lead">Ready workers that we set up on your systems with you. Other jobs are set up on the same platform after a call.</p></div></div>
 <div class="split ex"><div class="vid rv">{video("example-ap-clerk")}</div>
-<div class="stack"><span class="tag">Example: finance</span><h3 class="h">AP Clerk for Business Central</h3>
+<div class="stack"><span class="tag">Finance</span><h3 class="h">AP Clerk for Business Central</h3>
 <p class="muted">Reads supplier invoices from the AP mailbox, matches the vendor, codes each line, catches duplicates and VAT differences, and drafts the purchase invoice with the PDF attached.</p>
 <ul class="checks"><li>Anything new, unsure or over your limit waits for an approver</li><li>Nothing is posted in Business Central without a person</li></ul>
 <a class="btn ghost" href="/workers/ap-clerk.html">See the AP Clerk {ARROW}</a></div></div>
 <div class="split rev ex"><div class="vid rv"><img src="/assets/img/shots/defender-triage-flow.webp" alt="The Defender alert worker: collect, triage, build, record, draft in Outlook" width="1920" height="979" loading="lazy" style="width:100%;height:auto"></div>
-<div class="stack"><span class="tag">Example: security</span><h3 class="h">Microsoft Security Operations</h3>
+<div class="stack"><span class="tag">Security</span><h3 class="h">Microsoft Security Operations</h3>
 <p class="muted">Security workers on one board. They grade Microsoft 365 and Entra ID controls, collect evidence for ISO 27001 and SOC 2, triage exploited vulnerabilities, write detection rules and send a plain-English briefing.</p>
 <ul class="checks"><li>Every finding shows where it came from and how it was checked</li><li>Containment steps are proposals until an analyst approves</li></ul>
 <a class="btn ghost" href="/workers/security-operations.html">See Security Operations {ARROW}</a></div></div>
 </div></section>
 
 <section><div class="wrap">
-<div class="sec-head"><div class="stack"><span class="eyebrow">Other jobs</span><h2>Start from another job.</h2></div><a class="btn ghost" href="/workers.html">All example workers {ARROW}</a></div>
+<div class="sec-head"><div class="stack"><span class="eyebrow">More workers</span><h2>More ready workers.</h2></div><a class="btn ghost" href="/workers.html">All workers {ARROW}</a></div>
 <div class="grid g3">{jobs}</div></div></section>
 
 <section class="bg-soft" id="screens"><div class="wrap">
@@ -448,30 +589,30 @@ def home():
 <section><div class="wrap">
 <div class="sec-head"><div class="stack"><span class="eyebrow">How it works</span><h2>Four steps to a working worker.</h2></div><a class="btn ghost" href="/how-it-works.html">More detail {ARROW}</a></div>
 <div class="grid g4 how">
-<div class="card rv"><h3>Describe the job</h3><p>In plain words, or start from an example.</p></div>
-<div class="card rv d1"><h3>Review the worker</h3><p>The Flow Builder builds it and tests it on sample data. Open any step and change it in the same plain words.</p></div>
-<div class="card rv d2"><h3>Connect your systems</h3><p>An administrator gives the worker its own limited access.</p></div>
-<div class="card rv d3"><h3>Set approvals, switch on</h3><p>Choose where a person must approve, then let it run.</p></div>
+<div class="card rv"><h3>Contact us</h3><p>We reply within one working day.</p></div>
+<div class="card rv d1"><h3>A call, about an hour</h3><p>The job, your systems and what a finished task means for you.</p></div>
+<div class="card rv d2"><h3>Approve and set up</h3><p>Your Microsoft 365 administrator approves the connection. We set the worker up and run it on your real data with you.</p></div>
+<div class="card rv d3"><h3>It runs</h3><p>You see every task and approve what needs a person. We watch the runs and fix what fails.</p></div>
 </div></div></section>
 
 <section class="tight bg-soft"><div class="wrap center">
-<h2 style="margin-bottom:12px">And the other systems you use</h2><p class="muted" style="margin-bottom:24px">If a system you need is missing, <a href="/custom.html">we can build the connector</a>.</p>
+<h2 style="margin-bottom:12px">And the other systems you use</h2><p class="muted" style="margin-bottom:24px">Need a system that is not here? <a href="/contact.html?topic=setup">Ask us</a>.</p>
 <div class="marquee"><div class="track">{others}</div></div></div></section>
 
-<section><div class="wrap split" style="align-items:start"><div class="stack"><span class="eyebrow">Pricing</span><h2>A price for your job.</h2>
-<p class="lead">Tell us the job. We agree the price with you before we start.</p>
-<a class="btn ghost" href="/pricing.html">How pricing works {ARROW}</a></div>
+<section><div class="wrap split" style="align-items:start"><div class="stack"><span class="eyebrow">Pricing</span><h2>Plans on Microsoft Marketplace.</h2>
+<p class="lead">Back office from $345 a month, software development from $600 a month. Nothing is charged before we activate your plan.</p>
+<a class="btn ghost" href="/pricing.html">See the plans {ARROW}</a></div>
 <div class="faq">
-<details open><summary>What do I need to start?</summary><p>For Microsoft work, a Microsoft 365 tenant and an administrator who can grant consent to the worker's Entra app. Each worker names the systems it needs, for example Business Central online for the AP Clerk.</p></details>
+<details open><summary>What do I need to start?</summary><p>For back-office work, a Microsoft 365 tenant, Business Central for finance workers, and an administrator who can approve the connection. For software development, your code in a Git repository, tasks in Jira or our task tracker, and your own Anthropic API key.</p></details>
 <details><summary>Can it act without approval?</summary><p>You decide where it stops and waits. At those points only a person can approve. The AP Clerk drafts purchase invoices in Business Central; a person posts them.</p></details>
-<details><summary>Do I have to write code?</summary><p>No. You describe the job in plain words and change any step the same way.</p></details>
-<details><summary>Which AI does it use?</summary><p>Workers use a large language model (Anthropic Claude) to read documents and propose decisions. Proposals can be wrong, which is why approval steps exist.</p></details>
-<details><summary>Can you build it for us?</summary><p>Yes. We build custom workers and new connectors, and look after them. See <a href="/custom.html">custom build</a>.</p></details>
+<details><summary>Do I have to set it up myself?</summary><p>No. We set up the worker with you, connect your systems and check the first real work together. {SETUP_LINE}</p></details>
+<details><summary>Which AI does it use?</summary><p>Workers use Anthropic Claude to read documents and propose decisions. Proposals can be wrong, which is why approval steps exist. In back office plans the AI is included; for software development, AI tokens are paid on your own Anthropic account.</p></details>
+<details><summary>Can you take on a job that is not listed?</summary><p>Other jobs are set up on the same platform after a call. See <a href="/custom.html">setup and extra work</a>.</p></details>
 <details><summary>Where can I read about security?</summary><p>On the <a href="/trust.html">Security</a> page. We also answer security questionnaires.</p></details>
 </div></div></section>
 {band()}"""
-    write("/index.html", "Temy Digital Workers: AI agents for Microsoft 365",
-          "AI agents that do back-office jobs in Outlook and Business Central, with a person approving. Contact us about your job.", body)
+    write("/index.html", "Temy Digital Workers for Back Office and for Software Development",
+          "Ready AI digital workers, set up for you: back-office jobs in Microsoft 365 and Business Central, and tickets turned into tested pull requests.", body)
 
 
 def workers_index():
@@ -479,20 +620,21 @@ def workers_index():
 <span class="tag">{w['family']}</span><h3>{w['name']}</h3><p>{w['card']}</p>
 <div class="facts" style="grid-template-columns:1fr;margin-top:18px"><div class="fact"><b>{w['facts'][0][0]}</b><span>{w['facts'][0][1]}</span></div></div>
 <div class="logos">{logos(w['logos'])}</div><span class="more">Open {ARROW}</span></a>""" for i, w in enumerate(WORKERS))
-    body = f"""<section class="hero" style="padding-bottom:40px"><div class="wrap"><span class="eyebrow">Example workers</span>
-<h1 style="max-width:900px">Examples of <em class="r">what you can build</em>.</h1>
-<p class="lead">Temy Digital Workers is the platform; these are workers built on it. Each one runs today and has a case we can show you. Start from one of them, or describe a different job.</p>
-<div class="cta"><a class="btn red" href="/contact.html">Contact us {ARROW}</a><a class="btn ghost" href="/custom.html">Custom build</a></div></div></section>
+    body = f"""<section class="hero" style="padding-bottom:40px"><div class="wrap"><span class="eyebrow">{BO}</span>
+<h1 style="max-width:900px">Ready workers, <em class="r">set up for you</em>.</h1>
+<p class="lead">Each of these digital workers runs today and has a case we can show you. We set it up on your systems with you. Other jobs are set up on the same platform after a call.</p>
+<div class="cta"><a class="btn red" href="/contact.html">Contact us {ARROW}</a><a class="btn ghost" href="/pricing.html">Plans and prices</a></div></div></section>
 <section style="padding-top:20px"><div class="wrap"><div class="grid g3">{rows}</div></div></section>
 <section class="bg-soft tight"><div class="wrap split">
 <div class="stack"><span class="eyebrow">Something else?</span><h2>Most back-office jobs fit the same shape.</h2>
-<p class="lead">Read something, check it against a system, decide, ask a person when needed, write the result back. If your process looks like that, describe it to the Flow Builder.</p></div>
+<p class="lead">Read something, check it against a system, decide, ask a person when needed, write the result back. If your process looks like that, <a href="/contact.html">tell us about it</a>: other jobs are set up on the same platform after a call.</p></div>
 <div class="grid g2">
 <div class="card"><div class="ico">{icon('coin')}</div><h3>Finance</h3><p>Collections reminders, expense checks, bank reconciliation.</p></div>
 <div class="card"><div class="ico">{icon('users')}</div><h3>Operations</h3><p>Onboarding checklists, licence reviews, contract renewals.</p></div>
 </div></div></section>
+<section class="tight"><div class="wrap center"><p class="lead" style="margin:0 auto">Looking for software development? See <a href="/software-development.html">{DEV}</a>.</p></div></section>
 {band()}"""
-    write("/workers.html", "Example workers | Temy Digital Workers", "Examples of digital workers built on the platform: AP Clerk, Client Briefs, Security Operations, Compliance Evidence, Sales Assistant and Research.", body, "/workers.html")
+    write("/workers.html", f"Workers | {BO}", "Ready digital workers we set up for you: AP Clerk, AR Collections, Client Briefs, Security Operations, Compliance Evidence, Sales Assistant and Research.", body, "/workers.html")
 
 
 def worker_page(w):
@@ -506,7 +648,7 @@ def worker_page(w):
         media = f"""<div class="frame rv" style="margin-top:28px"><div class="chrome"><i></i><i></i><i></i><span>{w['name']} portal</span></div><img src="{src}" alt="{H.escape(cap)}" loading="lazy"></div><p class="muted small" style="margin-top:10px">{cap}</p>"""
     clip = ""
     if w["video"] in VIDEOS:
-        clip = f"""<section class="bg-soft" style="border-top:1px solid var(--line)"><div class="wrap"><span class="eyebrow">Video</span><h2 style="margin:14px 0 28px">Watch the example.</h2>
+        clip = f"""<section class="bg-soft" style="border-top:1px solid var(--line)"><div class="wrap"><span class="eyebrow">Video</span><h2 style="margin:14px 0 28px">Watch the worker.</h2>
 <div class="vid rv">{video(w["video"])}</div></div></section>"""
     elif w["video"]:
         f = next(x for x in FLOWS if x[0] == w["video"])
@@ -514,10 +656,10 @@ def worker_page(w):
 <p class="lead">{H.escape(f[2])}</p>
 <div class="frame rv" style="margin-top:28px"><div class="chrome"><i></i><i></i><i></i><span>{w['name']} flow</span></div>
 <video src="/assets/video/{f[0]}.mp4" poster="/assets/video/{f[0]}.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Recording of the {w['name']} flow running"></video></div></div></section>"""
-    others = "".join(f'<a class="card rv" href="/workers/{o["slug"]}.html"><span class="tag">{o["family"]}</span><h3>{o["name"]}</h3><p>{o["card"]}</p></a>' for o in WORKERS if o is not w)[:99999]
+    others = "".join(f'<a class="card rv" href="/workers/{o["slug"]}.html"><span class="tag">{o["family"]}</span><h3>{o["name"]}</h3><p>{o["card"]}</p></a>' for o in WORKERS if o is not w)
     note = f'<p class="muted small" style="margin-top:14px">{w["next_note"]}</p>' if w["next_note"] else ""
     body = f"""<section class="hero w-hero"><div class="wrap hero-grid">
-<div><div class="crumbs"><a href="/workers.html">Example workers</a> / {w['family']}</div>
+<div><div class="crumbs"><a href="/workers.html">Back office workers</a> / {w['family']}</div>
 <h1>{w['h1']}</h1><p class="lead" style="margin-top:20px">{w['lead']}</p>
 <div class="cta" style="margin-top:28px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn red" href="/contact.html?worker={w['slug']}">Contact us {ARROW}</a></div>
 <div class="facts">{facts}</div></div>
@@ -532,33 +674,32 @@ def worker_page(w):
 {clip}
 <section><div class="wrap"><div class="case-box rv"><span class="eyebrow">Real case</span><h2 style="margin:14px 0 16px">{w['case_title']}</h2><p class="lead" style="max-width:none;color:var(--ink)">{w['case']}</p></div></div></section>
 <section class="tight"><div class="wrap split" style="align-items:start"><div class="stack"><span class="eyebrow">Questions</span><h2>What people ask.</h2></div><div class="faq">{faq}</div></div></section>
-<section class="bg-soft"><div class="wrap"><div class="sec-head"><div class="stack"><span class="eyebrow">More workers</span><h2>Other examples.</h2></div></div><div class="grid g3">{others}</div></div></section>
+<section class="bg-soft"><div class="wrap"><div class="sec-head"><div class="stack"><span class="eyebrow">More workers</span><h2>Other ready workers.</h2></div></div><div class="grid g3">{others}</div></div></section>
 {band()}"""
-    write(f"/workers/{w['slug']}.html", f"{w['name']} | Temy Digital Workers", w["card"], body, "/workers.html")
+    write(f"/workers/{w['slug']}.html", f"{w['name']} | {BO}", w["card"], body, "/workers.html")
 
 
 def how():
     body = f"""<section class="hero" style="padding-bottom:48px"><div class="wrap"><span class="eyebrow">How it works</span>
 <h1 style="max-width:960px">A worker is a flow: <em class="r">steps you can see and test</em>.</h1>
-<p class="lead">You describe the job, and the Temy Flow Builder turns it into a flow of steps and tests it on sample data. Each step is a script, an AI agent or a person, and the platform makes sure every step finishes, is recorded and can be replayed.</p></div></section>
-<section class="bg-soft"><div class="wrap"><div class="sec-head"><div class="stack"><span class="eyebrow">Build</span><h2>Watch a worker being built.</h2></div></div><div class="vid rv">{video("build-by-describing")}</div></div></section>
+<p class="lead">We set up each worker for you as a flow of steps and test it with you, first on sample data and then on your real work. Each step is a script, an AI agent or a person, and the platform makes sure every step finishes, is recorded and can be replayed.</p></div></section>
 {flows_block(dark=True)}
 <section><div class="wrap"><div class="grid g3">
-<div class="card rv"><div class="ico">{icon('flow')}</div><h3>Flows, not black boxes</h3><p>Each worker is a graph of named steps. You can read it, change it and see exactly which step a run is in.</p></div>
+<div class="card rv"><div class="ico">{icon('flow')}</div><h3>Flows, not black boxes</h3><p>Each worker is a graph of named steps. You can read it and see exactly which step a run is in.</p></div>
 <div class="card rv d1"><div class="ico">{icon('clock')}</div><h3>Durable by design</h3><p>Runs survive restarts and outages. A failed step retries or parks for a person; it never silently disappears.</p></div>
 <div class="card rv d2"><div class="ico">{icon('hand')}</div><h3>Approval gates</h3><p>Any step can wait for a person. Only a person can approve. The run pauses, keeps its place and continues on approval.</p></div>
 <div class="card rv"><div class="ico">{icon('lock')}</div><h3>Its own identity</h3><p>Each worker uses its own credentials, injected for one run only and encrypted at rest.</p></div>
 <div class="card rv d1"><div class="ico">{icon('eye')}</div><h3>Everything recorded</h3><p>Logs, reports, artefacts and cost for every run, kept with the run and visible in the worker's portal.</p></div>
-<div class="card rv d2"><div class="ico">{icon('server')}</div><h3>Runs on Microsoft Azure</h3><p>We set up your workers on servers in Microsoft Azure and look after them: hosting, updates and monitoring are included.</p></div>
+<div class="card rv d2"><div class="ico">{icon('server')}</div><h3>Runs on Microsoft Azure</h3><p>{HOSTING_LINE} Hosting, updates and monitoring are included.</p></div>
 </div></div></section>
 <section class="bg-soft"><div class="wrap"><div class="sec-head"><div class="stack"><span class="eyebrow">Architecture</span><h2>How data flows through a worker.</h2>
 <p class="lead">A trigger starts a run. The control plane freezes the flow, its prompts and its identity into the run; a worker server on Microsoft Azure carries out every step and reports each result back.</p></div></div>
 <div class="frame rv"><img src="/assets/img/architecture.jpg" alt="Architecture: triggers, control plane, execution sandbox, models, connectors and results" loading="lazy"></div></div></section>
-<section><div class="wrap split"><div class="stack"><span class="eyebrow">Pricing</span><h2>A price for your job.</h2>
-<p class="lead">Tell us the job. We agree the price with you before we start.</p>
-<a class="btn red" href="/contact.html" style="margin-top:8px">Contact us {ARROW}</a></div>
+<section><div class="wrap split"><div class="stack"><span class="eyebrow">Pricing</span><h2>Plans on Microsoft Marketplace.</h2>
+<p class="lead">{BUY_LINE}</p>
+<a class="btn red" href="/pricing.html" style="margin-top:8px">See the plans {ARROW}</a></div>
 <div class="grid g2"><div class="card"><span class="tag">Setup</span><h3>Together with you</h3><p>We agree the limits, connect your systems and check the first real work with you.</p></div>
-<div class="card"><span class="tag">Written offer</span><h3>Custom work</h3><p>We build, connect and look after workers for you.</p></div></div></div></section>
+<div class="card"><span class="tag">Private offer</span><h3>Setup and extra work</h3><p>{SETUP_LINE}</p></div></div></div></section>
 {band()}"""
     write("/how-it-works.html", "How it works | Temy Digital Workers", "Digital workers are durable flows of scripts, AI agents and human approvals, recorded step by step.", body, "/how-it-works.html")
 
@@ -566,16 +707,16 @@ def how():
 def trust():
     body = f"""<section class="hero" style="padding-bottom:40px"><div class="wrap"><span class="eyebrow">Security and data</span>
 <h1 style="max-width:900px">Built to be <em class="r">trusted with real systems</em>.</h1>
-<p class="lead">A digital worker touches your books, your clients and your infrastructure. These are the rules every one of them follows.</p></div></section>
+<p class="lead">A digital worker touches your books, your clients, your code and your infrastructure. These are the rules every one of them follows.</p></div></section>
 <section style="padding-top:24px"><div class="wrap"><div class="grid g2">
-<div class="card rv"><div class="ico">{icon('hand')}</div><h3>People decide what matters</h3><p>Posting, sending and changing things can always require approval. Security response actions are proposals only, every time.</p></div>
+<div class="card rv"><div class="ico">{icon('hand')}</div><h3>People decide what matters</h3><p>Posting, sending, merging and changing things can always require approval. Security response actions are proposals only, every time.</p></div>
 <div class="card rv d1"><div class="ico">{icon('lock')}</div><h3>Least privilege</h3><p>Each worker has its own account in each system, with only the permissions its job needs. Read-only wherever the job allows it.</p></div>
 <div class="card rv"><div class="ico">{icon('eye')}</div><h3>A full audit trail</h3><p>Every run records its inputs, the steps it took, the decisions it made, who approved them and what changed.</p></div>
 <div class="card rv d1"><div class="ico">{icon('shield')}</div><h3>Your data is not training data</h3><p>Customer content is used only to do the job. It is never used to train AI models.</p></div>
-<div class="card rv"><div class="ico">{icon('server')}</div><h3>Your workers run on Microsoft Azure</h3><p>We set up your workers on servers in Microsoft Azure, in the region your contract names. We keep the servers updated and watch the runs.</p></div>
+<div class="card rv"><div class="ico">{icon('server')}</div><h3>Your workers run on Microsoft Azure</h3><p>{HOSTING_LINE} They run in Spain Central unless your contract names another Azure region. Our control plane, sign-in and this website run on DigitalOcean in Frankfurt.</p></div>
 <div class="card rv d1"><div class="ico">{icon('check')}</div><h3>We use our own workers on ourselves</h3><p>Our Compliance Evidence and security workers run on Temy's own infrastructure, so we find our own gaps first.</p></div>
 </div></div></section>
-<section class="bg-soft tight"><div class="wrap center"><h2>Have a security questionnaire?</h2><p class="lead" style="margin:14px auto 24px">Send it over. We answer them for every pilot.</p><a class="btn red" href="mailto:{HELLO}?subject=Security%20questionnaire">{HELLO}</a></div></section>
+<section class="bg-soft tight"><div class="wrap center"><h2>Have a security questionnaire?</h2><p class="lead" style="margin:14px auto 24px">Send it over. We answer them for every pilot.</p><a class="btn red" href="mailto:{SUPPORT}?subject=Security%20questionnaire">{SUPPORT}</a></div></section>
 {band()}"""
     write("/trust.html", "Security and data | Temy Digital Workers", "Approval gates, least privilege, full audit trail, no training on customer data, and workers set up on Microsoft Azure.", body, "/trust.html")
 
@@ -583,20 +724,20 @@ def trust():
 def partners():
     body = f"""<section class="hero"><div class="wrap hero-grid">
 <div><span class="eyebrow">For IT partners</span><h1>Add digital workers <em class="r">to what you sell</em>.</h1>
-<p class="lead" style="margin-top:20px">Managed service providers and Microsoft partners already own the client relationship and the systems. Digital workers turn that position into a new monthly line on the invoice, without hiring.</p>
+<p class="lead" style="margin-top:20px">Managed service providers and Microsoft partners already own the client relationship and the systems. Ready digital workers turn that position into a new monthly line on the invoice, without hiring.</p>
 <div class="cta"><a class="btn red" href="/contact.html?topic=partner">Become a partner {ARROW}</a></div></div>
 <div class="rv"><div class="frame"><div class="chrome"><i></i><i></i><i></i><span>Client Briefs flow</span></div><video src="/assets/video/flow-client-briefs.mp4" poster="/assets/video/flow-client-briefs.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Client Briefs flow running"></video></div>
-<p class="muted small" style="margin-top:10px">Client Briefs, built for IT providers on HaloPSA and Hudu.</p></div></div></section>
+<p class="muted small" style="margin-top:10px">Client Briefs, a ready worker for IT providers on HaloPSA and Hudu.</p></div></div></section>
 <section class="bg-soft"><div class="wrap"><div class="grid g3">
-<div class="card rv"><div class="ico">{icon('coin')}</div><h3>Recurring revenue</h3><p>Monthly plans per worker, billed through your usual channel, with a partner margin.</p></div>
-<div class="card rv d1"><div class="ico">{icon('users')}</div><h3>You keep the client</h3><p>You sell and own the relationship. We build, run and support the workers behind you.</p></div>
+<div class="card rv"><div class="ico">{icon('coin')}</div><h3>Recurring revenue</h3><p>Monthly plans on Microsoft Marketplace. One back office plan can serve your own clients: the first client organisation is included, each further one is $30 for each month in which it had at least one finished task.</p></div>
+<div class="card rv d1"><div class="ico">{icon('users')}</div><h3>You keep the client</h3><p>You sell and own the relationship. We set up, run and support ready digital workers behind you.</p></div>
 <div class="card rv d2"><div class="ico">{icon('brief')}</div><h3>Useful to you first</h3><p>Client Briefs and the security workers help your own team before you sell a single seat.</p></div>
 </div></div></section>
 <section><div class="wrap split"><div class="stack"><span class="eyebrow">How a partnership starts</span><h2>A 90-day pilot with one client.</h2>
 <ul class="checks"><li>Choose one worker and one client together</li><li>Two weeks in shadow mode on real cases</li><li>Go live with approval gates you agree</li><li>Review the numbers, then roll out to more clients</li></ul></div>
 <div class="quote rv"><h3>"Which workers sell best through an IT provider?"</h3><p class="muted" style="margin-top:12px">The AP Clerk for clients on QuickBooks or Business Central, Compliance Evidence for clients preparing for ISO 27001 or SOC 2, and the security team for clients without a SOC.</p></div></div></section>
 {band()}"""
-    write("/partners.html", "For IT partners | Temy Digital Workers", "For MSPs and Microsoft partners: sell digital workers to your clients with recurring revenue and a partner margin.", body, "/partners.html")
+    write("/partners.html", "For IT partners | Temy Digital Workers", "For MSPs and Microsoft partners: sell ready digital workers to your clients, bought on Microsoft Marketplace.", body, "/partners.html")
 
 
 def about():
@@ -615,14 +756,17 @@ def about():
     write("/about.html", "About | Temy Digital Workers", f"Temy Digital Workers is a trading name of {LEGAL}, registered in England and Wales (OC404423).", body, "/about.html")
 
 
+
+
 def contact():
-    topics = [("price", "Pricing"), ("custom", "Custom build"), ("partner", "Partnership")] + [(w["slug"], w["name"]) for w in WORKERS] + [("other", "Something else")]
+    topics = ([("price", "Pricing and Microsoft Marketplace"), ("software-development", "Software development"), ("setup", "Setup and extra work"),
+               ("partner", "Partnership")] + [(w["slug"], w["name"]) for w in WORKERS] + [("other", "Something else")])
     opts = "".join(f'<option data-k="{k}">{n}</option>' for k, n in topics)
     body = f"""<section class="hero"><div class="wrap split" style="align-items:start">
 <div class="stack"><span class="eyebrow">Contact us</span><h1>Tell us about <em class="r">the job</em>.</h1>
 <p class="lead">Describe the process you want a worker for. We reply within one working day.</p>
-<ul class="checks"><li>Help building or connecting a worker</li><li>A custom worker for your process</li><li>A price for your job</li></ul>
-<p class="muted" style="margin-top:20px">Prefer email? <a href="mailto:{HELLO}">{HELLO}</a></p></div>
+<ul class="checks"><li>A ready worker for a back-office job</li><li>Software development flows for your team</li><li>A plan or a private offer on Microsoft Marketplace</li></ul>
+<p class="muted" style="margin-top:20px">Prefer email? <a href="mailto:{HELLO}">{HELLO}</a>. Already a customer? <a href="mailto:{SUPPORT}">{SUPPORT}</a></p></div>
 <form class="card form rv" data-mailto="{HELLO}" style="padding:32px">
 <div><label for="n">Your name</label><input id="n" name="name" required autocomplete="name"></div>
 <div><label for="c">Company</label><input id="c" name="company" autocomplete="organization"></div>
@@ -638,74 +782,72 @@ def doc(path, title, inner, desc):
     write(path, f"{title} | Temy Digital Workers", desc, f'<div class="wrap"><article class="doc">{inner}</article></div>')
 
 
-PRIVACY = f"""<h1>Privacy policy</h1><p class="muted">Last updated: 18 December 2026</p>
-<h2>1. Who we are</h2><p>Temy Digital Workers is a trading name of {LEGAL} ("we", "us"), a limited liability partnership registered in England and Wales (OC404423), registered office {OFFICE}. We are the controller of the personal data described in this policy. Contact: <a href="mailto:{HELLO}">{HELLO}</a>.</p>
+PRIVACY = f"""<h1>Privacy policy</h1><p class="muted">Last updated: 21 December 2026</p>
+<h2>1. Who we are</h2><p>Temy Digital Workers is a trading name of {LEGAL} ("we", "us"), a limited liability partnership registered in England and Wales (OC404423), registered office {OFFICE}. We are the controller of the personal data described in this policy. Contact: <a href="mailto:{SUPPORT}">{SUPPORT}</a>.</p>
 <h2>2. Data we collect</h2><ul>
 <li><b>Contact and account data:</b> name, business email, company, job title and phone number that you give us when you contact us, sign up or buy a subscription (including through Microsoft Marketplace or a reseller).</li>
 <li><b>If you sign in before you have access (a lead):</b> your name, email, picture link, whether you used Google or Microsoft, and your Microsoft directory ID if there is one; the company and job you write in the form; the times and number of your visits, your browser language and time zone, the preview tabs you open and the videos you start; meetings you ask for; and notes our team writes about our conversation.</li>
 <li><b>If you press Contact me on Microsoft Marketplace:</b> the details Microsoft sends us, such as name, email, phone, company, country, job title and your message.</li>
 <li><b>Subscription and billing data:</b> plan, usage quantities, subscription identifiers and invoices. Payment card details are handled by the marketplace or payment provider, not by us.</li>
-<li><b>Customer content:</b> documents and records a digital worker processes on your instructions. For customer content we act as a <b>processor</b> for the customer, under our terms and any data processing agreement.</li>
+<li><b>Customer content:</b> documents, records and code a digital worker processes on your instructions. For customer content we act as a <b>processor</b> for the customer, under our terms and any data processing agreement.</li>
 <li><b>Technical data:</b> logs of sign-ins and worker runs needed to operate, secure and support the service.</li></ul>
 <h2>3. Why we use it and our legal basis</h2><ul><li>To provide the service and support (performance of a contract).</li><li>To bill and keep accounting records (legal obligation).</li><li>To keep the service secure and reliable (legitimate interests).</li><li>To answer people who sign in or contact us, arrange meetings and decide on access (legitimate interests, or steps before a contract).</li><li>To reply to enquiries and, where you agree, send product news (legitimate interests or consent; you can opt out at any time).</li></ul>
 <p>We do not sell personal data and we do not use customer content to train AI models.</p>
 <h2>4. Who we share it with</h2><p>These services process data for us (our sub-processors), each under a contract:</p><ul>
-<li><b>Anthropic:</b> AI models that read and write text for the digital workers.</li>
-<li><b>DigitalOcean:</b> hosting of our application, database and website.</li>
-<li><b>Microsoft Azure:</b> hosting of worker servers for some clients.</li>
+<li><b>Microsoft Azure:</b> hosting of every customer's digital workers (worker servers), in Spain Central unless your contract names another Azure region.</li>
+<li><b>DigitalOcean (Frankfurt, fra1):</b> our control plane (flow definitions, scheduling, run history), sign-in and this website.</li>
+<li><b>Anthropic:</b> AI models that read and write text for the digital workers. For {DEV}, the AI runs on the customer's own Anthropic account (the customer's API key), under the customer's own agreement with Anthropic.</li>
 <li><b>Cloudflare:</b> network and protection of our web traffic.</li>
 <li><b>Microsoft and Google:</b> sign-in, when you choose to sign in with them.</li>
 <li><b>Microsoft Marketplace or the reseller</b> you bought through: orders, subscriptions and billing.</li></ul>
 <p>We also share data with professional advisers when needed. We disclose data to authorities only where the law requires it.</p>
-<h2>5. Where data is stored</h2><p>Our application, database and website run on DigitalOcean in Frankfurt, Germany (region fra1). Worker servers that we run on Microsoft Azure are in Spain Central. A customer's workers can also run on the customer's own servers. The customer's contract says which servers its workers use.</p>
-<h2>6. Data processing agreement</h2><p>We offer a data processing agreement (DPA) on request. Email <a href="mailto:{HELLO}">{HELLO}</a>.</p>
+<h2>5. Where data is stored</h2><p>Every customer's digital workers run on Microsoft Azure, on worker servers we set up and look after, in Spain Central unless your contract names another Azure region. Our control plane (flow definitions, scheduling, run history), sign-in and this website run on DigitalOcean in Frankfurt, Germany (region fra1).</p>
+<h2>6. Data processing agreement</h2><p>We offer a data processing agreement (DPA) on request. Email <a href="mailto:{SUPPORT}">{SUPPORT}</a>.</p>
 <h2>7. International transfers</h2><p>Where data is transferred outside the UK or EEA, we use adequacy decisions or standard contractual clauses, including the UK International Data Transfer Addendum.</p>
-<h2>8. How long we keep it</h2><p>Account and billing data for as long as the subscription runs and then as long as tax and accounting law requires (normally six years). Customer content and run logs for the period set in the customer's contract, after which they are deleted. Details of leads for 24 months after our last contact, or until you ask us to delete them if that is sooner. A short record of who was given access is kept for security.</p>
-<h2>9. Your rights</h2><p>You may ask for access, correction, deletion, restriction or portability of your personal data, and object to processing based on legitimate interests. Email <a href="mailto:{HELLO}">{HELLO}</a>. You can also complain to the UK Information Commissioner's Office (ico.org.uk).</p>
+<h2>8. How long we keep it</h2><p>Account and billing data for as long as the subscription runs and then as long as tax and accounting law requires (normally six years). Customer content and run logs are deleted within 30 days after the subscription ends, unless the contract says otherwise. Details of leads for 24 months after our last contact, or until you ask us to delete them if that is sooner. A short record of who was given access is kept for security.</p>
+<h2>9. Your rights</h2><p>You may ask for access, correction, deletion, restriction or portability of your personal data, and object to processing based on legitimate interests. Email <a href="mailto:{SUPPORT}">{SUPPORT}</a>. You can also complain to the UK Information Commissioner's Office (ico.org.uk).</p>
 <h2>10. Cookies</h2><p>This website sets no cookies and uses no tracking or advertising scripts. Fonts are loaded from Google Fonts. The service itself uses only the cookies needed to keep you signed in. If you sign in before you have access, one cookie keeps the preview open for up to 7 days.</p>
 <h2>11. Changes</h2><p>We will post any changes on this page and update the date above.</p>"""
 
-TERMS = f"""<h1>Terms of service</h1><p class="muted">Last updated: 20 December 2026</p>
+TERMS = f"""<h1>Terms of service</h1><p class="muted">Last updated: 21 December 2026</p>
 <h2>1. Who you contract with</h2><p>These terms are between you (the customer) and {LEGAL}, trading as Temy Digital Workers, registered in England and Wales (OC404423), {OFFICE} ("we"). If you buy through Microsoft Marketplace or a reseller, the commercial terms of that channel also apply; if they conflict with these terms on price, billing or payment, the channel's terms win.</p>
-<h2>2. The service</h2><p>We provide software-based digital workers that perform tasks in systems you connect. You decide which systems a worker may access. Actions that change records or send messages are submitted for approval by your staff unless you configure otherwise.</p>
+<h2>2. The service</h2><p>We provide ready software-based digital workers, which we set up for you, that perform tasks in systems you connect. We offer them as {BO} and {DEV}. You decide which systems a worker may access. Actions that change records, send messages or merge code are submitted for approval by your staff unless you configure otherwise.</p>
 <h2>3. Your responsibilities</h2><ul><li>You have the right to connect the systems and data you give the workers access to.</li><li>You review and approve the worker's proposed actions; final business decisions remain yours.</li><li>You keep your sign-in details secure and do not use the service unlawfully.</li></ul>
-<h2>4. Fees</h2><p>Fees are as shown in your plan or offer. Usage-based charges are measured by the service and reported to the billing channel. Fees exclude taxes unless stated.</p>
+<h2>4. Fees</h2><p>Fees are as shown in your plan or offer on Microsoft Marketplace. Usage-based charges are measured by the service and reported to the billing channel. Fees exclude taxes unless stated. {SETUP_LINE} Refunds follow Microsoft Marketplace rules.</p>
 <h2>5. Back office</h2><ul>
 <li>You pay a monthly fee that includes a number of digital workers and a number of tasks.</li>
-<li>Tasks above that number are charged at a price per task, up to a monthly limit set in your order. We do not go above that limit.</li>
-<li>Each further digital worker is charged, at the price in your plan or offer, for a month in which it finished at least one task. Its first month is charged by days.</li>
-<li>If you are an IT provider, you may use one plan for your own clients. The first client organisation is included. Each further one is charged, at the price in your plan or offer, for a month in which it had at least one finished task. You are responsible for having your clients' consent and their administrators' approvals.</li>
-<li>The one-time setup and any extra work are separate services at a fixed price. You approve the price before we start.</li>
+<li>Tasks above that number are charged at a price per task, up to a monthly limit you choose (by default $100, $200 or $400). Tasks above the limit are still finished and not billed.</li>
+<li>Each further digital worker is charged $75 for each month in which it finished at least one task. Its first month is charged by days.</li>
+<li>If you are an IT provider, you may use one plan for your own clients. The first client organisation is included. Each further one is charged $30 for each month in which it had at least one finished task. You are responsible for having your clients' consent and their administrators' approvals.</li>
+<li>We activate a plan after a call and your Microsoft 365 administrator's approval; nothing is charged before.</li>
 <li>AI usage is included in the price.</li></ul>
 <h2>6. Software development</h2><ul>
 <li>Plans are priced by the number of flows that run in parallel.</li>
-<li>Terms of 3 or 6 months, or another term we agree, are set in a private offer before we activate the subscription. The term is paid in advance.</li>
+<li>The term is agreed with you in a private offer before we activate the subscription: at least 3 months, paid in advance. A term of 6 months costs 5% less and a term of 12 months 10% less. {DEV_BUY_LINE}</li>
 <li>You can add flows at any time. You can reduce flows only at the end of the term.</li>
 <li>Extra flows above your plan are agreed with you first. After a month ends, we charge only the extra flows that really ran at the same time in that month, at the price in your plan or offer.</li>
 <li>Basic support covers fixing what breaks in our system. It does not cover bugs in your own code, outages of third-party services, or new flows.</li>
-<li>The one-time setup is a separate service. We agree its level and fixed price after the discovery call, and you approve them before we start. Any other work is also a separate service at a fixed price you approve first.</li>
-<li>AI model usage is paid on your own Anthropic account (your API key). It is not part of the plan price.</li>
-<li>Our architect is a separate monthly service, with no long contract. At the Hands-on level, we agree each complex task with you before work starts.</li></ul>
-<h2>7. Data</h2><p>You own your content. We process it only to provide the service, as described in our <a href="/privacy.html">privacy policy</a> and any data processing agreement between us. A data processing agreement (DPA) is available on request at <a href="mailto:{HELLO}">{HELLO}</a>. We do not use your content to train AI models.</p>
+<li>{DEV_AI_LINE}</li></ul>
+<h2>7. Data</h2><p>You own your content. We process it only to provide the service, as described in our <a href="/privacy.html">privacy policy</a> and any data processing agreement between us. A data processing agreement (DPA) is available on request at <a href="mailto:{SUPPORT}">{SUPPORT}</a>. We do not use your content to train AI models.</p>
 <h2>8. Availability and support</h2><p>We aim to keep the service available and to respond to support requests within one working day (see <a href="/support.html">Support</a>). Planned maintenance is announced in advance where practical.</p>
 <h2>9. Warranties and liability</h2><p>The service is provided with reasonable skill and care. AI output can contain errors, which is why approval steps exist. To the extent permitted by law, our total liability in any 12 months is limited to the fees you paid in that period, and we are not liable for indirect or consequential loss. Nothing limits liability that cannot be limited by law.</p>
-<h2>10. Term and termination</h2><p>Subscriptions renew for the billing term unless cancelled through the channel you bought from. Either party may terminate for material breach not fixed within 30 days of notice. On termination we delete your content after 30 days unless you ask us to return it first.</p>
+<h2>10. Term and termination</h2><p>Subscriptions renew for the billing term unless cancelled through the channel you bought from. Either party may terminate for material breach not fixed within 30 days of notice. Your content is deleted within 30 days after the subscription ends, unless the contract says otherwise; ask us before then if you want it returned.</p>
 <h2>11. Law</h2><p>These terms are governed by the laws of England and Wales, and the courts of England and Wales have exclusive jurisdiction.</p>
-<h2>12. Contact</h2><p><a href="mailto:{HELLO}">{HELLO}</a></p>"""
+<h2>12. Contact</h2><p><a href="mailto:{SUPPORT}">{SUPPORT}</a></p>"""
 
-SUPPORT = f"""<h1>Support</h1><p>Email <a href="mailto:{SUPPORT}">{SUPPORT}</a> with your company name, the worker concerned and, if you have it, the run ID shown in the worker's portal.</p>
+SUPPORT_DOC = f"""<h1>Support</h1><p>Email <a href="mailto:{SUPPORT}">{SUPPORT}</a> with your company name, the worker or flow concerned and, if you have it, the run ID shown in the worker's portal.</p>
 <h2>Response times</h2><ul><li>First response within one working day (Monday to Friday, 09:00 to 18:00 UK time).</li><li>A worker that has stopped for all users is handled first.</li></ul>
-<h2>Bought through Microsoft Marketplace or a reseller?</h2><p>For billing and cancellation, use the channel you bought from. For anything about how a worker behaves, contact us directly.</p>
+<h2>Bought through Microsoft Marketplace or a reseller?</h2><p>For billing and cancellation, use the channel you bought from. Refunds follow Microsoft Marketplace rules. For anything about how a worker behaves, contact us directly.</p>
 <h2>Security issues</h2><p>Report suspected vulnerabilities to <a href="mailto:{SUPPORT}">{SUPPORT}</a> with "Security" in the subject line.</p>
 <p class="muted">{LEGAL}, {OFFICE}.</p>"""
 
 if __name__ == "__main__":
-    home(); workers_index(); pricing(); custom()
+    home(); workers_index(); pricing(); custom(); software_development()
     for w in WORKERS:
         worker_page(w)
     how(); trust(); partners(); about(); contact()
     doc("/privacy.html", "Privacy policy", PRIVACY, "Privacy policy of Temy Digital Workers.")
     doc("/terms.html", "Terms of service", TERMS, "Terms of service of Temy Digital Workers.")
-    doc("/support.html", "Support", SUPPORT, "How to get support for Temy Digital Workers.")
+    doc("/support.html", "Support", SUPPORT_DOC, "How to get support for Temy Digital Workers.")
     doc("/404.html", "Page not found", '<h1>Page not found</h1><p><a href="/">Back to the home page</a></p>', "Page not found.")
     print("built", len(list(ROOT.rglob("*.html"))), "pages")
