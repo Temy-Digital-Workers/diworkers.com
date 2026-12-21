@@ -389,7 +389,7 @@ def dev_table():
 
 
 BO_NOTES = f"""<ul class="checks">
-<li>Included tasks are shared: Starter includes $150.95 of tasks a month (100 simple, 30 medium, 7 complex), Standard $657.50 (400/130/40), Pro $1,489.50 (900/300/90). Tasks of any size use them up at the prices above; you pay only above that, up to the monthly limit you choose (by default $100, $200 or $400). Tasks above the limit are still finished and not billed.</li>
+<li>Included tasks are shared: Starter includes $150.95 of tasks a month (100 simple, 30 medium, 7 complex), Standard $657.50 (400/130/40), Pro $1,489.50 (900/300/90). Tasks of any size use them up at the prices above; you pay only above that, up to the monthly limit you choose (by default $100, $200 or $400). When the limit is reached, new tasks wait until you raise it or the next month starts.</li>
 <li>Example: a Starter month with 60 simple and 10 large tasks uses $119.20 of it, so nothing extra is charged.</li>
 <li>One plan can run several of our digital workers. Each further digital worker: $75 for each month in which it finished at least one task. All workers on a plan share its included tasks.</li>
 <li>IT providers can use one plan for their own clients. The first client organisation is included; each further one is $30 for each month in which it had at least one finished task.</li>
@@ -820,7 +820,7 @@ TERMS = f"""<h1>Terms of service</h1><p class="muted">Last updated: 21 December 
 <h2>4. Fees</h2><p>Fees are as shown in your plan or offer on Microsoft Marketplace. Usage-based charges are measured by the service and reported to the billing channel. Fees exclude taxes unless stated. {SETUP_LINE} Refunds follow Microsoft Marketplace rules.</p>
 <h2>5. Back office</h2><ul>
 <li>You pay a monthly fee that includes a number of digital workers and a number of tasks.</li>
-<li>Tasks above that number are charged at a price per task, up to a monthly limit you choose (by default $100, $200 or $400). Tasks above the limit are still finished and not billed.</li>
+<li>Tasks above that number are charged at a price per task, up to a monthly limit you choose (by default $100, $200 or $400). When the limit is reached, new tasks wait until you raise it or the next month starts.</li>
 <li>Each further digital worker is charged $75 for each month in which it finished at least one task. Its first month is charged by days.</li>
 <li>If you are an IT provider, you may use one plan for your own clients. The first client organisation is included. Each further one is charged $30 for each month in which it had at least one finished task. You are responsible for having your clients' consent and their administrators' approvals.</li>
 <li>We activate a plan after a call and your Microsoft 365 administrator's approval; nothing is charged before.</li>
