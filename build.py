@@ -48,6 +48,8 @@ BUY_LINE = ("Buy a plan on Microsoft Marketplace, or accept a private offer from
 DEV_BUY_LINE = "A purchase of a public plan is activated only after we agree the term with you; nothing is charged before."
 DEV_AI_LINE = "Flows run on Claude (Anthropic). AI tokens are paid on your own Anthropic account (an API key), on top of the plan."
 HOSTING_LINE = "<!-- HOSTING -->You choose where it runs. On Temy's Azure, hosting included: your workers and hub run on Microsoft Azure servers we set up and pay for. Or on your own Azure subscription, or your IT provider's: we set up and look after an Azure virtual machine there, and you pay Microsoft for it directly. The plan price is the same either way.<!-- /HOSTING -->"  # WORDING item 2 long (2026-12-21)
+HOSTING_DEV = "<!-- HOSTING -->On your own Azure subscription, or your IT provider's. We set up and look after an Azure virtual machine there, and you pay Microsoft for it directly. Your code and data stay in your Azure.<!-- /HOSTING -->"  # development: always client's Azure (2026-12-21)
+HOSTING_BOTH = "<!-- HOSTING -->Back office: you choose where it runs, on Temy's Azure with hosting included or on your own or your IT provider's Azure subscription, at the same plan price. Software development: the workers always run on your own Azure subscription, or your IT provider's, and you pay Microsoft for it directly.<!-- /HOSTING -->"
 HOSTING_SHORT = "<!-- HOSTING -->Runs on Microsoft Azure: ours, hosting included, or your own Azure subscription (you pay Microsoft for the machine).<!-- /HOSTING -->"
 DATA_PROVIDER = "a contact-data provider you choose (your own account)"
 BO_PLANS = [("Starter", "$345", 1, (100, 30, 7), "$3,450", "$150.95"), ("Standard", "$655", 2, (400, 130, 40), "$6,550", "$657.50"),
@@ -400,13 +402,14 @@ DEV_NOTES = f"""<ul class="checks">
 <li>The term is agreed with you in a private offer before we start: at least 3 months, paid in advance; 6 months cost 5% less and 12 months 10% less. Most teams start with 3 flows for 6 months: $1,140 a month.</li>
 <li>Extra flows are agreed with you first and charged after a month in which they ran. Add flows any time; fewer flows when the term ends.</li>
 <li>{DEV_AI_LINE}</li>
-<li>Basic support is in every plan: if something in our system breaks, we fix it.</li></ul>"""
+<li>Basic support is in every plan: if something in our system breaks, we fix it.</li>
+<li><!-- HOSTING -->The workers run on your own Microsoft Azure subscription (you pay Microsoft for the machine).<!-- /HOSTING --></li></ul>"""
 
 
 def pricing():
     body = f"""<section class="hero" style="padding-bottom:40px"><div class="wrap"><span class="eyebrow">Pricing</span>
 <h1 style="max-width:960px">Plans on <em class="r">Microsoft Marketplace</em>.</h1>
-<p class="lead">Both offers are bought on Microsoft Marketplace: buy a plan, or accept a private offer from us. {HOSTING_LINE}</p>
+<p class="lead">Both offers are bought on Microsoft Marketplace: buy a plan, or accept a private offer from us. {HOSTING_BOTH}</p>
 <div class="cta"><a class="btn red" href="/contact.html?topic=price">Contact us {ARROW}</a><a class="btn ghost" href="#dev">Software development prices</a></div></div></section>
 <section style="padding-top:20px" id="back-office"><div class="wrap">
 <div class="sec-head"><div class="stack"><span class="eyebrow">Back office</span><h2>{BO}</h2>
@@ -431,7 +434,7 @@ def pricing():
 <details><summary>When am I charged?</summary><p>Only after we activate the subscription. Back office: after a call and your Microsoft 365 administrator's approval. Software development: after we agree the term with you. Nothing is charged before.</p></details>
 <details><summary>Is AI included?</summary><p>In the back office plans, yes. In the software development plans, AI tokens are paid on your own Anthropic account (an API key), on top of the plan.</p></details>
 <details><summary>Can I try it first?</summary><p>Contact us. We can show you a worker running on sample data and talk about a first small job.</p></details>
-<details><summary>Can it run in our own Azure?</summary><p><!-- HOSTING -->Yes. Connect your Azure subscription in the app (Connect Azure); we get access to one resource group only. We set up and look after the virtual machine there, and you pay Microsoft for the machine directly. The plan price does not change.<!-- /HOSTING --></p></details>
+<details><summary>Can it run in our own Azure?</summary><p><!-- HOSTING -->Yes. Connect your Azure subscription in the app (Connect Azure); we get access to one resource group only. We set up and look after the virtual machine there, and you pay Microsoft for the machine directly. For back office the plan price does not change; software development always runs in your own Azure, or your IT provider's.<!-- /HOSTING --></p></details>
 <details><summary>Can I buy through my IT partner?</summary><p>IT providers can use one back office plan for their own clients. <a href="/partners.html">Partners</a> and their clients buy through Microsoft Marketplace too.</p></details>
 <details><summary>What about refunds?</summary><p>Refunds follow Microsoft Marketplace rules.</p></details>
 </div></div></section>
@@ -502,7 +505,7 @@ def software_development():
 <section class="bg-soft"><div class="wrap"><div class="grid g3">
 <div class="card rv"><div class="ico">{icon('brief')}</div><h3>What you need</h3><ul class="checks"><li>Your code in a Git repository (GitHub or Bitbucket)</li><li>Tasks in Jira or our task tracker</li><li>Your own Anthropic account (an API key) for the AI tokens</li></ul></div>
 <div class="card rv d1"><div class="ico">{icon('coin')}</div><h3>AI</h3><p>{DEV_AI_LINE}</p></div>
-<div class="card rv d2"><div class="ico">{icon('server')}</div><h3>Where it runs</h3><p>{HOSTING_LINE}</p></div>
+<div class="card rv d2"><div class="ico">{icon('server')}</div><h3>Where it runs</h3><p>{HOSTING_DEV}</p></div>
 </div></div></section>
 <section><div class="wrap">
 <div class="sec-head"><div class="stack"><span class="eyebrow">How you start</span><h2>Four steps to your first pull request.</h2></div></div>
@@ -536,7 +539,7 @@ def home():
 <section class="hero home-hero"><div class="wrap wide hero-grid">
 <div><span class="eyebrow">Ready digital workers, set up for you</span>
 <h1>Ready digital workers.<br><em class="r">Set up for you, on&nbsp;your&nbsp;systems.</em></h1>
-<p class="lead">Temy Digital Workers are AI agents that finish whole jobs: back-office work in Outlook and Business Central, and tickets in your Git repository. We set them up with you, a person approves what matters, and every step is on the record. {HOSTING_LINE}</p>
+<p class="lead">Temy Digital Workers are AI agents that finish whole jobs: back-office work in Outlook and Business Central, and tickets in your Git repository. We set them up with you, a person approves what matters, and every step is on the record. {HOSTING_BOTH}</p>
 <div class="cta"><a class="btn red big" href="/contact.html">Contact us {ARROW}</a><a class="btn ghost big" href="/workers.html">See the workers</a></div>
 <div class="trust-line"><span>We set it up with you</span><span>Only a person can approve</span></div></div>
 <div class="vid hero-vid">{video("ready-workers-overview", hero=True)}<button type="button" class="vid-btn" data-replay>Watch from the start <b>0:40</b></button></div>
@@ -694,10 +697,10 @@ def how():
 <div class="card rv d2"><div class="ico">{icon('hand')}</div><h3>Approval gates</h3><p>Any step can wait for a person. Only a person can approve. The run pauses, keeps its place and continues on approval.</p></div>
 <div class="card rv"><div class="ico">{icon('lock')}</div><h3>Its own identity</h3><p>Each worker uses its own credentials, injected for one run only and encrypted at rest.</p></div>
 <div class="card rv d1"><div class="ico">{icon('eye')}</div><h3>Everything recorded</h3><p>Logs, reports, artefacts and cost for every run, kept with the run and visible in the worker's portal.</p></div>
-<div class="card rv d2"><div class="ico">{icon('server')}</div><h3>Runs on Microsoft Azure</h3><p>{HOSTING_LINE} We watch the runs and fix what fails.</p></div>
+<div class="card rv d2"><div class="ico">{icon('server')}</div><h3>Runs on Microsoft Azure</h3><p>{HOSTING_BOTH} We watch the runs and fix what fails.</p></div>
 </div></div></section>
 <section class="bg-soft"><div class="wrap"><div class="sec-head"><div class="stack"><span class="eyebrow">Architecture</span><h2>How data flows through a worker.</h2>
-<p class="lead">A trigger starts a run. The control plane freezes the flow, its prompts and its identity into the run; <!-- HOSTING -->a worker server on Microsoft Azure (Temy's, or your own Azure subscription)<!-- /HOSTING --> carries out every step and reports each result back.</p></div></div>
+<p class="lead">A trigger starts a run. The control plane freezes the flow, its prompts and its identity into the run; <!-- HOSTING -->a worker server on Microsoft Azure (Temy's or your own Azure subscription for back office; always your own for software development)<!-- /HOSTING --> carries out every step and reports each result back.</p></div></div>
 <div class="frame rv"><img src="/assets/img/architecture.jpg" alt="Architecture: triggers, control plane, execution sandbox, models, connectors and results" loading="lazy"></div></div></section>
 <section><div class="wrap split"><div class="stack"><span class="eyebrow">Pricing</span><h2>Plans on Microsoft Marketplace.</h2>
 <p class="lead">{BUY_LINE}</p>
@@ -717,7 +720,7 @@ def trust():
 <div class="card rv d1"><div class="ico">{icon('lock')}</div><h3>Least privilege</h3><p>Each worker has its own account in each system, with only the permissions its job needs. Read-only wherever the job allows it.</p></div>
 <div class="card rv"><div class="ico">{icon('eye')}</div><h3>A full audit trail</h3><p>Every run records its inputs, the steps it took, the decisions it made, who approved them and what changed.</p></div>
 <div class="card rv d1"><div class="ico">{icon('shield')}</div><h3>Your data is not training data</h3><p>Customer content is used only to do the job. It is never used to train AI models.</p></div>
-<div class="card rv"><div class="ico">{icon('server')}</div><h3>Your workers and hub run on Microsoft Azure</h3><p>{HOSTING_LINE} <!-- HOSTING -->Our control plane, sign-in and this website run on DigitalOcean in Frankfurt.<!-- /HOSTING --></p></div>
+<div class="card rv"><div class="ico">{icon('server')}</div><h3>Your workers and hub run on Microsoft Azure</h3><p>{HOSTING_BOTH} <!-- HOSTING -->Our control plane, sign-in and this website run on DigitalOcean in Frankfurt.<!-- /HOSTING --></p></div>
 <div class="card rv d1"><div class="ico">{icon('check')}</div><h3>We use our own workers on ourselves</h3><p>Our Compliance Evidence and security workers run on Temy's own infrastructure, so we find our own gaps first.</p></div>
 </div></div></section>
 <section class="bg-soft tight"><div class="wrap center"><h2>Have a security questionnaire?</h2><p class="lead" style="margin:14px auto 24px">Send it over. We answer them for every pilot.</p><a class="btn red" href="mailto:{SUPPORT}?subject=Security%20questionnaire">{SUPPORT}</a></div></section>
@@ -798,14 +801,14 @@ PRIVACY = f"""<h1>Privacy policy</h1><p class="muted">Last updated: 21 December 
 <h2>3. Why we use it and our legal basis</h2><ul><li>To provide the service and support (performance of a contract).</li><li>To bill and keep accounting records (legal obligation).</li><li>To keep the service secure and reliable (legitimate interests).</li><li>To answer people who sign in or contact us, arrange meetings and decide on access (legitimate interests, or steps before a contract).</li><li>To reply to enquiries and, where you agree, send product news (legitimate interests or consent; you can opt out at any time).</li></ul>
 <p>We do not sell personal data and we do not use customer content to train AI models.</p>
 <h2>4. Who we share it with</h2><p>These services process data for us (our sub-processors), each under a contract:</p><ul>
-<!-- HOSTING --><li><b>Microsoft Azure:</b> hosting of every customer's digital workers and hubs, either in Temy's Azure subscription (Spain Central unless the contract names another region) or in an Azure subscription of the customer or its IT provider, as the customer chooses.</li><!-- /HOSTING -->
+<!-- HOSTING --><li><b>Microsoft Azure:</b> hosting of every customer's digital workers and hubs, either in Temy's Azure subscription (Spain Central unless the contract names another region) or in an Azure subscription of the customer or its IT provider, as the customer chooses; for {DEV}, always in an Azure subscription of the customer or its IT provider.</li><!-- /HOSTING -->
 <!-- HOSTING --><li><b>DigitalOcean (Frankfurt, fra1):</b> our control plane (flow definitions, scheduling, run history), sign-in and this website.</li><!-- /HOSTING -->
 <li><b>Anthropic:</b> AI models that read and write text for the digital workers. For {DEV}, the AI runs on the customer's own Anthropic account (the customer's API key), under the customer's own agreement with Anthropic.</li>
 <li><b>Cloudflare:</b> network and protection of our web traffic.</li>
 <li><b>Microsoft and Google:</b> sign-in, when you choose to sign in with them.</li>
 <li><b>Microsoft Marketplace or the reseller</b> you bought through: orders, subscriptions and billing.</li></ul>
 <p>We also share data with professional advisers when needed. We disclose data to authorities only where the law requires it.</p>
-<h2>5. Where data is stored</h2><p><!-- HOSTING -->Every customer's digital workers and hubs run on Microsoft Azure, either in Temy's Azure subscription (Spain Central unless the contract names another region) or in an Azure subscription of the customer or its IT provider, as the customer chooses. Our control plane (flow definitions, scheduling, run history), sign-in and this website run on DigitalOcean in Frankfurt, Germany (region fra1).<!-- /HOSTING --></p>
+<h2>5. Where data is stored</h2><p><!-- HOSTING -->Every customer's digital workers and hubs run on Microsoft Azure, either in Temy's Azure subscription (Spain Central unless the contract names another region) or in an Azure subscription of the customer or its IT provider, as the customer chooses; for {DEV}, always in an Azure subscription of the customer or its IT provider. Our control plane (flow definitions, scheduling, run history), sign-in and this website run on DigitalOcean in Frankfurt, Germany (region fra1).<!-- /HOSTING --></p>
 <h2>6. Data processing agreement</h2><p>We offer a data processing agreement (DPA) on request. Email <a href="mailto:{SUPPORT}">{SUPPORT}</a>.</p>
 <h2>7. International transfers</h2><p>Where data is transferred outside the UK or EEA, we use adequacy decisions or standard contractual clauses, including the UK International Data Transfer Addendum.</p>
 <h2>8. How long we keep it</h2><p>Account and billing data for as long as the subscription runs and then as long as tax and accounting law requires (normally six years). Customer content and run logs are deleted within 30 days after the subscription ends, unless the contract says otherwise. Details of leads for 24 months after our last contact, or until you ask us to delete them if that is sooner. A short record of who was given access is kept for security.</p>
@@ -827,6 +830,7 @@ TERMS = f"""<h1>Terms of service</h1><p class="muted">Last updated: 21 December 
 <li>AI usage is included in the price.</li></ul>
 <h2>6. Software development</h2><ul>
 <li>Plans are priced by the number of flows that run in parallel.</li>
+<li><!-- HOSTING -->The workers run on your own Microsoft Azure subscription, or your IT provider's. We set up and look after the virtual machine there, and you pay Microsoft for it directly; it is never part of our fees.<!-- /HOSTING --></li>
 <li>The term is agreed with you in a private offer before we activate the subscription: at least 3 months, paid in advance. A term of 6 months costs 5% less and a term of 12 months 10% less. {DEV_BUY_LINE}</li>
 <li>You can add flows at any time. You can reduce flows only at the end of the term.</li>
 <li>Extra flows above your plan are agreed with you first. After a month ends, we charge only the extra flows that really ran at the same time in that month, at the price in your plan or offer.</li>
