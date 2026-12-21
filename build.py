@@ -42,8 +42,7 @@ NAV = [("/workers.html", "Back office"), ("/software-development.html", "Softwar
        ("/pricing.html", "Pricing"), ("/trust.html", "Security"), ("/partners.html", "Partners"), ("/about.html", "About")]
 BO = "Temy Digital Workers for Back Office"
 DEV = "Temy Digital Workers for Software Development"
-SETUP_LINE = ("Setup and any extra work are agreed with you before we start and priced in your Microsoft private offer. "
-              "Nothing is sold outside Microsoft Marketplace.")
+SETUP_LINE = "Setup and any extra work are agreed with you before we start and priced in your Microsoft private offer."
 BUY_LINE = ("Buy a plan on Microsoft Marketplace, or accept a private offer from us. We activate it after a call and your "
             "Microsoft 365 administrator's approval; nothing is charged before.")
 DEV_BUY_LINE = "A purchase of a public plan is activated only after we agree the term with you; nothing is charged before."
@@ -71,7 +70,7 @@ def layout(path, title, desc, body, active=""):
 <meta property="og:description" content="{H.escape(desc)}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://diworkers.com{path}">
-<meta property="og:image" content="https://diworkers.com/assets/video/digital-workers-60s.jpg">
+<meta property="og:image" content="https://diworkers.com/assets/video/ready-workers-overview.jpg">
 <link rel="canonical" href="https://diworkers.com{path}">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/img/favicon-192.png">
@@ -128,9 +127,7 @@ LOGO_NAMES = {"quickbooks": "QuickBooks Online", "google-chat": "Google Chat", "
               "teams": "Microsoft Teams", "sharepoint": "SharePoint"}
 
 FLOWS = [
-    ("flow-ap-clerk", "AP Clerk", "The real AP Clerk flow, in its QuickBooks version: a Google Chat message starts it, the hub records the invoice, the AI agent codes it, QuickBooks receives the bill, and the chat gets a report. It loops for up to 30 rounds and parks for a person if something is off."),
     ("flow-client-briefs", "Client Briefs", "The real Client Briefs flow: on a schedule it collects tickets and contracts from HaloPSA and documentation from Hudu, joins them, has the AI write five briefs and publishes them to the worker's hub."),
-    ("flow-threat-hunting", "Threat Hunter", "The real Threat Hunter flow: it collects fresh threat intelligence, an AI agent correlates it with what we already know, a second pass writes hunt queries, and the results go to the security hub and to chat."),
 ]
 
 # ------------------------------------------------------------------ workers
@@ -154,7 +151,7 @@ WORKERS = [
         case_title="Case: 25 supplier emails into Business Central",
         case="We emailed 25 UK supplier documents to an AP mailbox and ran the AP Clerk against a Dynamics 365 Business Central company (the CRONUS UK demo). 17 were entered as draft purchase invoices with the right G/L accounts and the PDF attached, with no human touch. 5 went to a person: a blurry phone photo, a vague \"services as agreed\" line, an invoice whose lines did not add up, and 2 new suppliers. It stopped a byte-identical resend and a reused invoice number, and recognised a statement as not an invoice. On 7 drafts Business Central's VAT total differed from the printed one because those suppliers were set up without UK VAT, and the worker flagged each before posting.",
         media=("img", "/assets/img/bc-ap-drafts.jpg", "The 17 draft purchase invoices the AP Clerk entered in Business Central from 25 supplier emails (CRONUS UK demo company)."),
-        video="example-ap-clerk",
+        video=None,
         systems=["outlook", "business-central", "quickbooks", "google-chat", "gmail"],
         next_note="Runs on Dynamics 365 Business Central and QuickBooks Online today. Invoices arrive through Outlook, Google Chat or Gmail.",
         faq=[("Does it post anything without approval?", "In Business Central it creates drafts only; a person reviews and posts them. You set the confidence threshold and which suppliers or amounts must be approved before a draft is made."),
@@ -315,14 +312,13 @@ def flows_block(dark=True, heading=True):
 <div class="frame rv"><div class="chrome"><i></i><i></i><i></i><span data-title>{f0[1]}</span></div>
 <video src="/assets/video/{f0[0]}.mp4" poster="/assets/video/{f0[0]}.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Recording of a digital worker flow running"></video></div>
 <p class="muted" style="margin-top:16px" data-cap>{H.escape(f0[2])}</p>
-<div class="legend"><span><i style="background:#e9f7ef;border:1px solid #9bd8b5"></i>Connector step (Google Chat, QuickBooks, HaloPSA)</span><span><i style="background:#fbe9e5;border:1px solid #f0b5a6"></i>AI agent step</span><span><i style="background:#fdecec;border:1px solid #f3a9a9"></i>Worker hub step</span></div>
+<div class="legend"><span><i style="background:#e9f7ef;border:1px solid #9bd8b5"></i>Connector step (HaloPSA, Hudu)</span><span><i style="background:#fbe9e5;border:1px solid #f0b5a6"></i>AI agent step</span><span><i style="background:#fdecec;border:1px solid #f3a9a9"></i>Worker hub step</span></div>
 </div></section>"""
 
 
 # ------------------------------------------------------------------ media
 VIDEOS = {
-    "digital-workers-60s": "Temy Digital Workers overview",
-    "example-ap-clerk": "AP Clerk for Business Central",
+    "ready-workers-overview": "Ready digital workers, set up for you",
 }
 
 SHOTS = [
@@ -477,7 +473,7 @@ def software_development():
     body = f"""<section class="hero w-hero"><div class="wrap hero-grid">
 <div><span class="eyebrow">{DEV}</span>
 <h1>Digital workers that <em class="r">take your tickets and finish them</em>.</h1>
-<p class="lead" style="margin-top:20px">Put a ticket on the board. A Temy digital worker plans the change, writes the code, runs your tests, reviews its own work and opens a pull request in your repository. If you want, it merges when everything is green and deploys to your stage server. A person decides what gets merged, and every step of every run is recorded.</p>
+<p class="lead" style="margin-top:20px">Put a ticket on the board. A Temy digital worker plans the change, writes the code, runs your tests, reviews its own work and opens a pull request in your repository. If you want, it merges when everything is green and, if your setup includes it, deploys to your stage server. A person decides what gets merged, and every step of every run is recorded.</p>
 <div class="cta" style="margin-top:28px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn red" href="/contact.html?topic=software-development">Contact us {ARROW}</a><a class="btn ghost" href="/pricing.html#dev">Prices</a></div>
 <div class="facts"><div class="fact"><b>1-10</b><span>flows working in parallel</span></div><div class="fact"><b>$600</b><span>a month for 1 flow</span></div><div class="fact"><b>Every</b><span>step of every run on the record</span></div></div></div>
 <div class="rv"><a class="shot" href="/assets/img/dev/1-the-board.png" data-cap="The board: a flow on every ticket in progress. Sample data."><img src="/assets/img/dev/1-the-board.png" alt="The board: a flow on every ticket in progress (sample data)" width="1280" height="720" style="width:100%;height:auto;border-radius:16px;box-shadow:var(--shadow)"></a>
@@ -499,7 +495,7 @@ def software_development():
 <a class="btn ghost" href="/pricing.html#dev">All pricing {ARROW}</a></div>
 <div>{dev_table()}<div style="margin-top:24px">{DEV_NOTES}</div><p class="muted" style="margin-top:14px">{DEV_BUY_LINE}</p></div></div></section>
 <section class="bg-soft"><div class="wrap"><div class="grid g3">
-<div class="card rv"><div class="ico">{icon('brief')}</div><h3>What you need</h3><ul class="checks"><li>Your code in a Git repository</li><li>Tasks in Jira or our task tracker</li><li>Your own Anthropic account (an API key) for the AI tokens</li></ul></div>
+<div class="card rv"><div class="ico">{icon('brief')}</div><h3>What you need</h3><ul class="checks"><li>Your code in a Git repository (GitHub or Bitbucket)</li><li>Tasks in Jira or our task tracker</li><li>Your own Anthropic account (an API key) for the AI tokens</li></ul></div>
 <div class="card rv d1"><div class="ico">{icon('coin')}</div><h3>AI</h3><p>{DEV_AI_LINE}</p></div>
 <div class="card rv d2"><div class="ico">{icon('server')}</div><h3>Where it runs</h3><p>{HOSTING_LINE}</p></div>
 </div></div></section>
@@ -515,7 +511,7 @@ def software_development():
 <section class="tight bg-soft"><div class="wrap split" style="align-items:start"><div class="stack"><span class="eyebrow">Questions</span><h2>What teams ask.</h2></div><div class="faq">
 <details open><summary>Will it merge code on its own?</summary><p>Only if you want it to, and only when everything is green. Otherwise it opens a pull request and a person decides.</p></details>
 <details><summary>Which AI does it use?</summary><p>{DEV_AI_LINE} AI can be wrong, so you set the limits: reviews, tests and who may merge.</p></details>
-<details><summary>Which tools does it work with?</summary><p>Your code in a Git repository and tasks in Jira or our task tracker. Ask us about the rest of your stack on the discovery call.</p></details>
+<details><summary>Which tools does it work with?</summary><p>Your code in a Git repository (GitHub or Bitbucket) and tasks in Jira or our task tracker. Ask us about the rest of your stack on the discovery call.</p></details>
 <details><summary>What does basic support cover?</summary><p>If something in our system breaks, we fix it. It does not cover bugs in your own code, outages of third-party services, or new flows.</p></details>
 </div></div></section>
 {band()}"""
@@ -538,7 +534,7 @@ def home():
 <p class="lead">Temy Digital Workers are AI agents that finish whole jobs: back-office work in Outlook and Business Central, and tickets in your Git repository. We set them up with you, a person approves what matters, and every step is on the record. {HOSTING_LINE}</p>
 <div class="cta"><a class="btn red big" href="/contact.html">Contact us {ARROW}</a><a class="btn ghost big" href="/workers.html">See the workers</a></div>
 <div class="trust-line"><span>We set it up with you</span><span>Only a person can approve</span></div></div>
-<div class="vid hero-vid">{video("digital-workers-60s", hero=True)}<button type="button" class="vid-btn" data-replay>Watch from the start <b>0:44</b></button></div>
+<div class="vid hero-vid">{video("ready-workers-overview", hero=True)}<button type="button" class="vid-btn" data-replay>Watch from the start <b>0:40</b></button></div>
 </div></section>
 
 <section class="tight ms"><div class="wrap center"><p class="muted" style="margin-bottom:18px">Works inside your Microsoft 365 tenant</p><div class="chips">{ms}</div></div></section>
@@ -568,7 +564,7 @@ def home():
 <section class="bg-soft" id="examples"><div class="wrap">
 <div class="sec-head"><div class="stack"><span class="eyebrow">Ready workers</span><h2>Two of our back-office workers.</h2>
 <p class="lead">Ready workers that we set up on your systems with you. Other jobs are set up on the same platform after a call.</p></div></div>
-<div class="split ex"><div class="vid rv">{video("example-ap-clerk")}</div>
+<div class="split ex"><div class="vid rv"><img src="/assets/img/shots/example-ap-clerk.webp" alt="AP Clerk home: supplier invoices from Outlook, checked by AI, waiting for an approver or drafted in Business Central (sample data)" width="1280" height="653" loading="lazy" style="width:100%;height:auto"></div>
 <div class="stack"><span class="tag">Finance</span><h3 class="h">AP Clerk for Business Central</h3>
 <p class="muted">Reads supplier invoices from the AP mailbox, matches the vendor, codes each line, catches duplicates and VAT differences, and drafts the purchase invoice with the PDF attached.</p>
 <ul class="checks"><li>Anything new, unsure or over your limit waits for an approver</li><li>Nothing is posted in Business Central without a person</li></ul>
@@ -715,7 +711,7 @@ def trust():
 <div class="card rv d1"><div class="ico">{icon('lock')}</div><h3>Least privilege</h3><p>Each worker has its own account in each system, with only the permissions its job needs. Read-only wherever the job allows it.</p></div>
 <div class="card rv"><div class="ico">{icon('eye')}</div><h3>A full audit trail</h3><p>Every run records its inputs, the steps it took, the decisions it made, who approved them and what changed.</p></div>
 <div class="card rv d1"><div class="ico">{icon('shield')}</div><h3>Your data is not training data</h3><p>Customer content is used only to do the job. It is never used to train AI models.</p></div>
-<div class="card rv"><div class="ico">{icon('server')}</div><h3>Your workers run on Microsoft Azure</h3><p>{HOSTING_LINE} <!-- HOSTING -->Our control plane, sign-in and this website run on DigitalOcean in Frankfurt.<!-- /HOSTING --></p></div>
+<div class="card rv"><div class="ico">{icon('server')}</div><h3>Your workers and hub run on Microsoft Azure</h3><p>{HOSTING_LINE} <!-- HOSTING -->Our control plane, sign-in and this website run on DigitalOcean in Frankfurt.<!-- /HOSTING --></p></div>
 <div class="card rv d1"><div class="ico">{icon('check')}</div><h3>We use our own workers on ourselves</h3><p>Our Compliance Evidence and security workers run on Temy's own infrastructure, so we find our own gaps first.</p></div>
 </div></div></section>
 <section class="bg-soft tight"><div class="wrap center"><h2>Have a security questionnaire?</h2><p class="lead" style="margin:14px auto 24px">Send it over. We answer them for every pilot.</p><a class="btn red" href="mailto:{SUPPORT}?subject=Security%20questionnaire">{SUPPORT}</a></div></section>
@@ -766,7 +762,7 @@ def contact():
     opts = "".join(f'<option data-k="{k}">{n}</option>' for k, n in topics)
     body = f"""<section class="hero"><div class="wrap split" style="align-items:start">
 <div class="stack"><span class="eyebrow">Contact us</span><h1>Tell us about <em class="r">the job</em>.</h1>
-<p class="lead">Describe the process you want a worker for. We reply within one working day.</p>
+<p class="lead">Tell us the job you want done. We reply within one working day.</p>
 <ul class="checks"><li>A ready worker for a back-office job</li><li>Software development flows for your team</li><li>A plan or a private offer on Microsoft Marketplace</li></ul>
 <p class="muted" style="margin-top:20px">Prefer email? <a href="mailto:{HELLO}">{HELLO}</a>. Already a customer? <a href="mailto:{SUPPORT}">{SUPPORT}</a></p></div>
 <form class="card form rv" data-mailto="{HELLO}" style="padding:32px">
