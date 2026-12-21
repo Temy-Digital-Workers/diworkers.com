@@ -50,10 +50,15 @@ DEV_AI_LINE = "Flows run on Claude (Anthropic). AI tokens are paid on your own A
 HOSTING_LINE = "<!-- HOSTING -->You choose where it runs. On Temy's Azure, hosting included: your workers and hub run on Microsoft Azure servers we set up and pay for. Or on your own Azure subscription, or your IT provider's: we set up and look after an Azure virtual machine there, and you pay Microsoft for it directly. The plan price is the same either way.<!-- /HOSTING -->"  # WORDING item 2 long (2026-12-21)
 HOSTING_SHORT = "<!-- HOSTING -->Runs on Microsoft Azure: ours, hosting included, or your own Azure subscription (you pay Microsoft for the machine).<!-- /HOSTING -->"
 DATA_PROVIDER = "a contact-data provider you choose (your own account)"
-BO_PLANS = [("Starter", "$345", 1, (100, 30, 7), "$3,450"), ("Standard", "$655", 2, (400, 130, 40), "$6,550"),
-            ("Pro", "$1,320", 4, (900, 300, 90), "$13,200")]
-TASK_PRICES = [("Micro", "$0.20"), ("Simple", "$0.87"), ("Medium", "$1.35"), ("Complex", "$3.35"), ("Large", "$6.70"),
-               ("Extra-large", "$15")]
+BO_PLANS = [("Starter", "$345", 1, (100, 30, 7), "$3,450", "$150.95"), ("Standard", "$655", 2, (400, 130, 40), "$6,550", "$657.50"),
+            ("Pro", "$1,320", 4, (900, 300, 90), "$13,200", "$1,489.50")]
+# 2026-12-21 (Andrew): task sizes explained everywhere, same words as the Partner Center listing.
+TASK_PRICES = [("Micro", "$0.20", "One quick check, for example a status lookup"),
+               ("Simple", "$0.87", "One document read and filed, for example an invoice from a known supplier"),
+               ("Medium", "$1.35", "Read, check and decide, for example an invoice matched to its order"),
+               ("Complex", "$3.35", "Several steps or systems, for example a new supplier's invoice with a mismatch"),
+               ("Large", "$6.70", "A long job, for example a full review of security settings"),
+               ("Extra-large", "$15", "The biggest jobs, for example a monthly report from many sources")]
 DEV_PLANS = [(1, "$600", "$340"), (2, "$940", "$260"), (3, "$1,200", "$230"), (5, "$1,600", "$230"), (10, "$2,270", "$230")]
 
 
@@ -364,18 +369,17 @@ def setup_cards():
 
 def bo_plan_cards():
     out = []
-    for i, (name, price, workers, (s, m, c), year) in enumerate(BO_PLANS):
+    for i, (name, price, workers, (s, m, c), year, worth) in enumerate(BO_PLANS):
         hot = " hot" if name == "Standard" else ""
         out.append(f"""<div class="card plan{hot} rv d{i}"><span class="tag">{name}</span><div class="price">{price}<small>a month, or {year} a year</small></div>
-<ul class="checks"><li>{workers} digital worker{'s' if workers > 1 else ''}</li><li>{s} simple, {m} medium and {c} complex tasks a month included</li><li>AI, run watching and fixes, and <!-- HOSTING -->hosting on Temy's Azure<!-- /HOSTING --> included</li><li>{HOSTING_SHORT}</li></ul>
+<ul class="checks"><li>{workers} digital worker{'s' if workers > 1 else ''}</li><li>{s} simple, {m} medium and {c} complex tasks a month included: {worth} of tasks at the task prices, shared by tasks of any size</li><li>AI, run watching and fixes, and <!-- HOSTING -->hosting on Temy's Azure<!-- /HOSTING --> included</li><li>{HOSTING_SHORT}</li></ul>
 <a class="btn ghost" href="/contact.html?topic=price">Contact us to buy {ARROW}</a></div>""")
     return "".join(out)
 
 
 def task_table():
-    head = "".join(f"<th>{n}</th>" for n, _ in TASK_PRICES)
-    row = "".join(f"<td><b>{p}</b></td>" for _, p in TASK_PRICES)
-    return f'<div class="tscroll"><table class="ptable"><tr>{head}</tr><tr>{row}</tr></table></div>'
+    rows = "".join(f"<tr><td><b>{n}</b></td><td><b>{p}</b></td><td>{e}</td></tr>" for n, p, e in TASK_PRICES)
+    return f'<div class="tscroll"><table class="ptable"><tr><th>Task size</th><th>Price per task</th><th>What it is</th></tr>{rows}</table></div>'
 
 
 def dev_table():
@@ -385,8 +389,8 @@ def dev_table():
 
 
 BO_NOTES = f"""<ul class="checks">
-<li>Included tasks are shared by value: tasks of any size use them, up to their value at the prices above.</li>
-<li>Tasks above the included ones are charged at the prices above, up to a monthly limit you choose (by default $100, $200 or $400). Tasks above the limit are still finished and not billed.</li>
+<li>Included tasks are shared: Starter includes $150.95 of tasks a month (100 simple, 30 medium, 7 complex), Standard $657.50 (400/130/40), Pro $1,489.50 (900/300/90). Tasks of any size use them up at the prices above; you pay only above that, up to the monthly limit you choose (by default $100, $200 or $400). Tasks above the limit are still finished and not billed.</li>
+<li>Example: a Starter month with 60 simple and 10 large tasks uses $119.20 of it, so nothing extra is charged.</li>
 <li>One plan can run several of our digital workers. Each further digital worker: $75 for each month in which it finished at least one task. All workers on a plan share its included tasks.</li>
 <li>IT providers can use one plan for their own clients. The first client organisation is included; each further one is $30 for each month in which it had at least one finished task.</li>
 <li>No charge for users, runs or failed attempts. If a worker needs paid outside data (for example contact-data credits), you use your own account with that provider.</li></ul>"""
@@ -408,7 +412,8 @@ def pricing():
 <div class="sec-head"><div class="stack"><span class="eyebrow">Back office</span><h2>{BO}</h2>
 <p class="lead">A monthly fee that includes digital workers and a number of finished tasks, then a set price per task with a monthly limit you choose.</p></div></div>
 <div class="grid g3">{bo_plan_cards()}</div>
-<h3 style="margin:40px 0 16px">Tasks above the included ones, per task</h3>{task_table()}
+<h3 style="margin:40px 0 8px">Task sizes</h3>
+<p class="muted" style="margin-bottom:16px">Each kind of task a worker does has one size, agreed with you before we start and shown on every task. Price per task above the included ones:</p>{task_table()}
 <div style="margin-top:28px">{BO_NOTES}</div>
 <p class="muted" style="margin-top:18px">{BUY_LINE} Sign in with your work or personal Microsoft account.</p></div></section>
 <section class="bg-soft" id="dev"><div class="wrap">
@@ -599,6 +604,7 @@ def home():
 
 <section><div class="wrap split" style="align-items:start"><div class="stack"><span class="eyebrow">Pricing</span><h2>Plans on Microsoft Marketplace.</h2>
 <p class="lead">Back office from $345 a month, software development from $600 a month. Nothing is charged before we activate your plan.</p>
+<p class="muted">Back office plans include tasks worth $150.95 to $1,489.50 a month, shared by tasks of any size. Each kind of task has one size, agreed before we start; above the included ones a task costs $0.20 (micro) to $15 (extra-large).</p>
 <a class="btn ghost" href="/pricing.html">See the plans {ARROW}</a></div>
 <div class="faq">
 <details open><summary>What do I need to start?</summary><p>For back-office work, a Microsoft 365 tenant, Business Central for finance workers, and an administrator who can approve the connection. For software development, your code in a Git repository, tasks in Jira or our task tracker, and your own Anthropic API key.</p></details>
