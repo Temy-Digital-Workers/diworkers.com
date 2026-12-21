@@ -48,7 +48,8 @@ BUY_LINE = ("Buy a plan on Microsoft Marketplace, or accept a private offer from
             "Microsoft 365 administrator's approval; nothing is charged before.")
 DEV_BUY_LINE = "A purchase of a public plan is activated only after we agree the term with you; nothing is charged before."
 DEV_AI_LINE = "Flows run on Claude (Anthropic). AI tokens are paid on your own Anthropic account (an API key), on top of the plan."
-HOSTING_LINE = "<!-- HOSTING -->Your workers run on Microsoft Azure.<!-- /HOSTING -->"  # final wording pending (2026-12-21 hosting change)
+HOSTING_LINE = "<!-- HOSTING -->You choose where it runs. On Temy's Azure, hosting included: your workers and hub run on Microsoft Azure servers we set up and pay for. Or on your own Azure subscription, or your IT provider's: we set up and look after an Azure virtual machine there, and you pay Microsoft for it directly. The plan price is the same either way.<!-- /HOSTING -->"  # WORDING item 2 long (2026-12-21)
+HOSTING_SHORT = "<!-- HOSTING -->Runs on Microsoft Azure: ours, hosting included, or your own Azure subscription (you pay Microsoft for the machine).<!-- /HOSTING -->"
 DATA_PROVIDER = "a contact-data provider you choose (your own account)"
 BO_PLANS = [("Starter", "$345", 1, (100, 30, 7), "$3,450"), ("Standard", "$655", 2, (400, 130, 40), "$6,550"),
             ("Pro", "$1,320", 4, (900, 300, 90), "$13,200")]
@@ -370,7 +371,7 @@ def bo_plan_cards():
     for i, (name, price, workers, (s, m, c), year) in enumerate(BO_PLANS):
         hot = " hot" if name == "Standard" else ""
         out.append(f"""<div class="card plan{hot} rv d{i}"><span class="tag">{name}</span><div class="price">{price}<small>a month, or {year} a year</small></div>
-<ul class="checks"><li>{workers} digital worker{'s' if workers > 1 else ''}</li><li>{s} simple, {m} medium and {c} complex tasks a month included</li><li>AI, run watching and fixes included</li><!-- HOSTING --><!-- /HOSTING --></ul>
+<ul class="checks"><li>{workers} digital worker{'s' if workers > 1 else ''}</li><li>{s} simple, {m} medium and {c} complex tasks a month included</li><li>AI, run watching and fixes, and <!-- HOSTING -->hosting on Temy's Azure<!-- /HOSTING --> included</li><li>{HOSTING_SHORT}</li></ul>
 <a class="btn ghost" href="/contact.html?topic=price">Contact us to buy {ARROW}</a></div>""")
     return "".join(out)
 
@@ -429,6 +430,7 @@ def pricing():
 <details><summary>When am I charged?</summary><p>Only after we activate the subscription. Back office: after a call and your Microsoft 365 administrator's approval. Software development: after we agree the term with you. Nothing is charged before.</p></details>
 <details><summary>Is AI included?</summary><p>In the back office plans, yes. In the software development plans, AI tokens are paid on your own Anthropic account (an API key), on top of the plan.</p></details>
 <details><summary>Can I try it first?</summary><p>Contact us. We can show you a worker running on sample data and talk about a first small job.</p></details>
+<details><summary>Can it run in our own Azure?</summary><p><!-- HOSTING -->Yes. Connect your Azure subscription in the app (Connect Azure); we get access to one resource group only. We set up and look after the virtual machine there, and you pay Microsoft for the machine directly. The plan price does not change.<!-- /HOSTING --></p></details>
 <details><summary>Can I buy through my IT partner?</summary><p>IT providers can use one back office plan for their own clients. <a href="/partners.html">Partners</a> and their clients buy through Microsoft Marketplace too.</p></details>
 <details><summary>What about refunds?</summary><p>Refunds follow Microsoft Marketplace rules.</p></details>
 </div></div></section>
@@ -693,7 +695,7 @@ def how():
 <div class="card rv d2"><div class="ico">{icon('server')}</div><h3>Runs on Microsoft Azure</h3><p>{HOSTING_LINE} We watch the runs and fix what fails.</p></div>
 </div></div></section>
 <section class="bg-soft"><div class="wrap"><div class="sec-head"><div class="stack"><span class="eyebrow">Architecture</span><h2>How data flows through a worker.</h2>
-<p class="lead">A trigger starts a run. The control plane freezes the flow, its prompts and its identity into the run; <!-- HOSTING -->a worker server on Microsoft Azure<!-- /HOSTING --> carries out every step and reports each result back.</p></div></div>
+<p class="lead">A trigger starts a run. The control plane freezes the flow, its prompts and its identity into the run; <!-- HOSTING -->a worker server on Microsoft Azure (Temy's, or your own Azure subscription)<!-- /HOSTING --> carries out every step and reports each result back.</p></div></div>
 <div class="frame rv"><img src="/assets/img/architecture.jpg" alt="Architecture: triggers, control plane, execution sandbox, models, connectors and results" loading="lazy"></div></div></section>
 <section><div class="wrap split"><div class="stack"><span class="eyebrow">Pricing</span><h2>Plans on Microsoft Marketplace.</h2>
 <p class="lead">{BUY_LINE}</p>
@@ -794,14 +796,14 @@ PRIVACY = f"""<h1>Privacy policy</h1><p class="muted">Last updated: 21 December 
 <h2>3. Why we use it and our legal basis</h2><ul><li>To provide the service and support (performance of a contract).</li><li>To bill and keep accounting records (legal obligation).</li><li>To keep the service secure and reliable (legitimate interests).</li><li>To answer people who sign in or contact us, arrange meetings and decide on access (legitimate interests, or steps before a contract).</li><li>To reply to enquiries and, where you agree, send product news (legitimate interests or consent; you can opt out at any time).</li></ul>
 <p>We do not sell personal data and we do not use customer content to train AI models.</p>
 <h2>4. Who we share it with</h2><p>These services process data for us (our sub-processors), each under a contract:</p><ul>
-<!-- HOSTING --><li><b>Microsoft Azure:</b> hosting of every customer's digital workers (worker servers).</li><!-- /HOSTING -->
+<!-- HOSTING --><li><b>Microsoft Azure:</b> hosting of every customer's digital workers and hubs, either in Temy's Azure subscription (Spain Central unless the contract names another region) or in an Azure subscription of the customer or its IT provider, as the customer chooses.</li><!-- /HOSTING -->
 <!-- HOSTING --><li><b>DigitalOcean (Frankfurt, fra1):</b> our control plane (flow definitions, scheduling, run history), sign-in and this website.</li><!-- /HOSTING -->
 <li><b>Anthropic:</b> AI models that read and write text for the digital workers. For {DEV}, the AI runs on the customer's own Anthropic account (the customer's API key), under the customer's own agreement with Anthropic.</li>
 <li><b>Cloudflare:</b> network and protection of our web traffic.</li>
 <li><b>Microsoft and Google:</b> sign-in, when you choose to sign in with them.</li>
 <li><b>Microsoft Marketplace or the reseller</b> you bought through: orders, subscriptions and billing.</li></ul>
 <p>We also share data with professional advisers when needed. We disclose data to authorities only where the law requires it.</p>
-<h2>5. Where data is stored</h2><p><!-- HOSTING -->Every customer's digital workers run on Microsoft Azure. Our control plane (flow definitions, scheduling, run history), sign-in and this website run on DigitalOcean in Frankfurt, Germany (region fra1).<!-- /HOSTING --></p>
+<h2>5. Where data is stored</h2><p><!-- HOSTING -->Every customer's digital workers and hubs run on Microsoft Azure, either in Temy's Azure subscription (Spain Central unless the contract names another region) or in an Azure subscription of the customer or its IT provider, as the customer chooses. Our control plane (flow definitions, scheduling, run history), sign-in and this website run on DigitalOcean in Frankfurt, Germany (region fra1).<!-- /HOSTING --></p>
 <h2>6. Data processing agreement</h2><p>We offer a data processing agreement (DPA) on request. Email <a href="mailto:{SUPPORT}">{SUPPORT}</a>.</p>
 <h2>7. International transfers</h2><p>Where data is transferred outside the UK or EEA, we use adequacy decisions or standard contractual clauses, including the UK International Data Transfer Addendum.</p>
 <h2>8. How long we keep it</h2><p>Account and billing data for as long as the subscription runs and then as long as tax and accounting law requires (normally six years). Customer content and run logs are deleted within 30 days after the subscription ends, unless the contract says otherwise. Details of leads for 24 months after our last contact, or until you ask us to delete them if that is sooner. A short record of who was given access is kept for security.</p>
